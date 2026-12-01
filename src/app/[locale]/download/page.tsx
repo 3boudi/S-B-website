@@ -2,7 +2,6 @@ import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import MobileBottomDock from "@/components/layout/MobileBottomDock";
 import Pricing from "@/components/sections/Pricing";
 import { Button } from "@/components/ui/button";
 import { Download, Sparkles, ShieldCheck, AlertCircle, Laptop } from "lucide-react";
@@ -27,7 +26,6 @@ export default async function DownloadPage({
         <DownloadContent />
       </main>
       <Footer />
-      <MobileBottomDock />
     </>
   );
 }

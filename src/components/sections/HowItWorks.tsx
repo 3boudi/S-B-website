@@ -145,11 +145,10 @@ export default function HowItWorks() {
                       )}
 
                       <div
-                        className={`h-10 w-10 md:h-11 md:w-11 rounded-sm border flex items-center justify-center font-mono text-xs font-extrabold transition-all duration-300 ${
-                          isActive || isLast
-                            ? "border-[#25d366] bg-[#25d366] text-[#050505] shadow-[0_0_20px_-4px_rgba(37,211,102,0.75)]"
-                            : "border-black/15 dark:border-white/20 bg-white dark:bg-[#0a0f0c] text-black dark:text-white"
-                        }`}
+                        className={`h-10 w-10 md:h-11 md:w-11 rounded-sm border flex items-center justify-center font-mono text-xs font-extrabold transition-all duration-300 ${isActive || isLast
+                          ? "border-[#25d366] bg-[#25d366] text-[#050505] shadow-[0_0_20px_-4px_rgba(37,211,102,0.75)]"
+                          : "border-black/15 dark:border-white/20 bg-white dark:bg-[#0a0f0c] text-black dark:text-white"
+                          }`}
                       >
                         {step.number}
                       </div>
@@ -203,41 +202,36 @@ function TimelineCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.35, delay: index * 0.06, ease: "easeOut" }}
-      className={`group relative border backdrop-blur-md p-4 sm:p-6 md:p-7 text-start transition-all duration-300 cursor-pointer ${
-        isActive
-          ? "border-[#25d366]/65 bg-white/95 dark:bg-[#08120c]/90 shadow-[0_14px_40px_-14px_rgba(37,211,102,0.22)]"
-          : "border-black/10 dark:border-white/15 bg-white/85 dark:bg-[#070a08]/85 hover:border-[#25d366]/45"
-      }`}
+      className={`group relative border backdrop-blur-md p-4 sm:p-6 md:p-7 text-start transition-all duration-300 cursor-pointer ${isActive
+        ? "border-[#25d366]/65 bg-white/95 dark:bg-[#08120c]/90 shadow-[0_14px_40px_-14px_rgba(37,211,102,0.22)]"
+        : "border-black/10 dark:border-white/15 bg-white/85 dark:bg-[#070a08]/85 hover:border-[#25d366]/45"
+        }`}
     >
       {/* Top 2px Emerald Accent Hairline */}
       <div
         aria-hidden="true"
-        className={`absolute top-0 inset-x-0 h-[2px] bg-[#25d366] transition-opacity duration-300 ${
-          isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-        }`}
+        className={`absolute top-0 inset-x-0 h-[2px] bg-[#25d366] transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+          }`}
       />
 
       {/* Horizontal Hairline Connector Arm on Desktop */}
       <span
         aria-hidden="true"
-        className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-8 h-[1px] transition-colors duration-300 ${
-          side === "start" ? "-end-8" : "-start-8"
-        } ${
-          isActive
+        className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-8 h-[1px] transition-colors duration-300 ${side === "start" ? "-end-8" : "-start-8"
+          } ${isActive
             ? "bg-[#25d366]"
             : "bg-black/15 dark:bg-white/15 group-hover:bg-[#25d366]/60"
-        }`}
+          }`}
       />
 
       {/* Top Metadata Row: Wraps Cleanly on Mobile so Step Tag NEVER Truncates */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-black/[0.08] dark:border-white/[0.1]">
         <div className="flex items-center gap-2.5">
           <div
-            className={`inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-sm border transition-transform duration-300 group-hover:scale-105 ${
-              isActive
-                ? "border-[#25d366]/45 bg-[#25d366]/15 text-emerald-700 dark:text-[#25d366]"
-                : "border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] text-emerald-700 dark:text-[#25d366]"
-            }`}
+            className={`inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-sm border transition-transform duration-300 group-hover:scale-105 ${isActive
+              ? "border-[#25d366]/45 bg-[#25d366]/15 text-emerald-700 dark:text-[#25d366]"
+              : "border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] text-emerald-700 dark:text-[#25d366]"
+              }`}
           >
             <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>

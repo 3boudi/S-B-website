@@ -11,10 +11,6 @@ const Pricing = dynamic(() => import("@/components/sections/Pricing"), { ssr: tr
 const FAQ = dynamic(() => import("@/components/sections/FAQ"), { ssr: true });
 const CTA = dynamic(() => import("@/components/sections/CTA"), { ssr: true });
 const Footer = dynamic(() => import("@/components/layout/Footer"), { ssr: true });
-const MobileBottomDock = dynamic(
-  () => import("@/components/layout/MobileBottomDock"),
-  { ssr: true }
-);
 const DemoButton = dynamic(() => import("@/components/ui/DemoButton"), { ssr: true });
 
 export default async function HomePage({
@@ -50,7 +46,6 @@ export default async function HomePage({
       <div className="cv-auto">
         <Footer />
       </div>
-      <MobileBottomDock />
       <DemoButton />
     </>
   );

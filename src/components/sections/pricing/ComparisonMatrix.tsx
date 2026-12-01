@@ -41,11 +41,10 @@ function MatrixCell({
     return (
       <span
         aria-label="Included"
-        className={`inline-flex h-5 w-5 items-center justify-center rounded-sm ${
-          isVip
-            ? "bg-[#25d366]/15 text-emerald-700 dark:text-[#25d366]"
-            : "text-emerald-600 dark:text-[#25d366]"
-        }`}
+        className={`inline-flex h-5 w-5 items-center justify-center rounded-sm ${isVip
+          ? "bg-[#25d366]/15 text-emerald-700 dark:text-[#25d366]"
+          : "text-emerald-600 dark:text-[#25d366]"
+          }`}
       >
         <Check className="h-4 w-4 stroke-[2.5]" />
       </span>
@@ -65,13 +64,12 @@ function MatrixCell({
 
   return (
     <span
-      className={`inline-flex items-center justify-center px-2 py-0.5 text-[10.5px] sm:text-[11px] font-semibold leading-tight text-center rounded-sm ${
-        isVip
-          ? "border border-[#25d366]/35 bg-[#25d366]/10 text-emerald-800 dark:text-[#25d366]"
-          : isCustom
+      className={`inline-flex items-center justify-center px-2 py-0.5 text-[10.5px] sm:text-[11px] font-semibold leading-tight text-center rounded-sm ${isVip
+        ? "border border-[#25d366]/35 bg-[#25d366]/10 text-emerald-800 dark:text-[#25d366]"
+        : isCustom
           ? "border border-black/15 dark:border-white/20 bg-black/[0.04] dark:bg-white/[0.06] text-black/85 dark:text-white/90"
           : "text-black/75 dark:text-white/75"
-      }`}
+        }`}
     >
       {value}
     </span>
@@ -121,22 +119,20 @@ export default function ComparisonMatrix({
           <button
             type="button"
             onClick={() => setMobileCompareMode("std-vip")}
-            className={`min-h-[42px] px-3 py-2 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
-              mobileCompareMode === "std-vip"
-                ? "bg-[#25d366] text-[#050505]"
-                : "text-black/60 dark:text-white/65"
-            }`}
+            className={`min-h-[42px] px-3 py-2 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${mobileCompareMode === "std-vip"
+              ? "bg-[#25d366] text-[#050505]"
+              : "text-black/60 dark:text-white/65"
+              }`}
           >
             {standard.name} vs {vip.name}
           </button>
           <button
             type="button"
             onClick={() => setMobileCompareMode("custom")}
-            className={`min-h-[42px] px-3 py-2 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
-              mobileCompareMode === "custom"
-                ? "bg-black text-white dark:bg-white dark:text-[#050505]"
-                : "text-black/60 dark:text-white/65"
-            }`}
+            className={`min-h-[42px] px-3 py-2 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${mobileCompareMode === "custom"
+              ? "bg-black text-white dark:bg-white dark:text-[#050505]"
+              : "text-black/60 dark:text-white/65"
+              }`}
           >
             {custom.name}
           </button>
@@ -186,9 +182,8 @@ export default function ComparisonMatrix({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleMobileCat(catIdx)}
-                    className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2.5 bg-zinc-100/85 dark:bg-[#0b0b0b] border-b border-black/10 dark:border-white/15 text-start cursor-pointer ${
-                      catIdx > 0 ? "border-t border-black/10 dark:border-white/15" : ""
-                    }`}
+                    className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3 py-2.5 bg-zinc-100/85 dark:bg-[#0b0b0b] border-b border-black/10 dark:border-white/15 text-start cursor-pointer ${catIdx > 0 ? "border-t border-black/10 dark:border-white/15" : ""
+                      }`}
                   >
                     <span className="text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-black/75 dark:text-white/80">
                       {category.title}
@@ -198,9 +193,8 @@ export default function ComparisonMatrix({
                         {category.rows.length}
                       </span>
                       <ChevronDown
-                        className={`h-4 w-4 text-black/55 dark:text-white/55 transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`h-4 w-4 text-black/55 dark:text-white/55 transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </span>
                   </button>
@@ -268,9 +262,8 @@ export default function ComparisonMatrix({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleMobileCat(catIdx)}
-                    className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 bg-zinc-100/85 dark:bg-[#0b0b0b] border-b border-black/10 dark:border-white/15 text-start cursor-pointer ${
-                      catIdx > 0 ? "border-t border-black/10 dark:border-white/15" : ""
-                    }`}
+                    className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 bg-zinc-100/85 dark:bg-[#0b0b0b] border-b border-black/10 dark:border-white/15 text-start cursor-pointer ${catIdx > 0 ? "border-t border-black/10 dark:border-white/15" : ""
+                      }`}
                   >
                     <span className="text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-black/75 dark:text-white/80">
                       {category.title}
@@ -280,9 +273,8 @@ export default function ComparisonMatrix({
                         {category.rows.length}
                       </span>
                       <ChevronDown
-                        className={`h-4 w-4 text-black/55 dark:text-white/55 transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`h-4 w-4 text-black/55 dark:text-white/55 transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </span>
                   </button>
@@ -417,9 +409,8 @@ export default function ComparisonMatrix({
             {categories.map((category, catIdx) => (
               <div key={category.title}>
                 <div
-                  className={`grid grid-cols-[minmax(220px,1.8fr)_1fr_1fr_1fr] bg-zinc-50/90 dark:bg-[#0a0a0a] border-b border-black/10 dark:border-white/15 ${
-                    catIdx > 0 ? "border-t border-black/10 dark:border-white/15" : ""
-                  }`}
+                  className={`grid grid-cols-[minmax(220px,1.8fr)_1fr_1fr_1fr] bg-zinc-50/90 dark:bg-[#0a0a0a] border-b border-black/10 dark:border-white/15 ${catIdx > 0 ? "border-t border-black/10 dark:border-white/15" : ""
+                    }`}
                 >
                   <div className="px-4 sm:px-5 py-3 bg-zinc-50 dark:bg-[#0a0a0a] text-start">
                     <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-black/55 dark:text-white/55">

@@ -134,9 +134,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar (clears Floating Mobile Bottom Dock cleanly on < md) */}
+      {/* Bottom Bar */}
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pt-4 pb-24 md:pb-5 sm:flex-row md:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 sm:flex-row md:px-6">
           <p className="text-xs text-muted-foreground text-center sm:text-start">
             {t("copyright")}
           </p>

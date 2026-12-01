@@ -42,8 +42,8 @@ function FeatureCategoryList({
     accent === "vip"
       ? "bg-[#25d366]"
       : accent === "custom"
-      ? "bg-black/75 dark:bg-white/80"
-      : "bg-black/35 dark:bg-white/40";
+        ? "bg-black/75 dark:bg-white/80"
+        : "bg-black/35 dark:bg-white/40";
 
   return (
     <div className="mt-6 sm:mt-7">
@@ -88,11 +88,10 @@ function FeatureCategoryList({
                                 prev === itemKey ? null : itemKey
                               )
                             }
-                            className={`-my-1 inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366] ${
-                              noteOpen
-                                ? "bg-[#25d366]/15 text-emerald-700 dark:text-[#25d366]"
-                                : "text-black/40 dark:text-white/40 hover:text-black/85 dark:hover:text-white/85"
-                            }`}
+                            className={`-my-1 inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366] ${noteOpen
+                              ? "bg-[#25d366]/15 text-emerald-700 dark:text-[#25d366]"
+                              : "text-black/40 dark:text-white/40 hover:text-black/85 dark:hover:text-white/85"
+                              }`}
                           >
                             <Info className="h-3.5 w-3.5" />
                           </button>
@@ -150,13 +149,12 @@ function InlineCycleSelector({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(cycle)}
-            className={`min-h-[38px] sm:min-h-[32px] px-2 py-1.5 text-[11px] font-semibold tracking-tight transition-colors rounded-[2px] cursor-pointer truncate ${
-              active
-                ? isVip
-                  ? "bg-[#25d366] text-[#050505] font-bold"
-                  : "bg-black text-white dark:bg-white dark:text-[#050505] font-bold"
-                : "text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white"
-            }`}
+            className={`min-h-[38px] sm:min-h-[32px] px-2 py-1.5 text-[11px] font-semibold tracking-tight transition-colors rounded-[2px] cursor-pointer truncate ${active
+              ? isVip
+                ? "bg-[#25d366] text-[#050505] font-bold"
+                : "bg-black text-white dark:bg-white dark:text-[#050505] font-bold"
+              : "text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white"
+              }`}
           >
             {cycleLabels[cycle]}
           </button>
@@ -213,13 +211,12 @@ export default function PricingGrid({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setMobileTier(tab.id)}
-                className={`min-h-[46px] px-1.5 py-1.5 rounded-lg text-[11px] leading-[1.2] font-extrabold transition-all cursor-pointer flex items-center justify-center text-center ${
-                  active
-                    ? tab.highlight
-                      ? "bg-[#25d366] text-[#050505] shadow-xs"
-                      : "bg-black text-white dark:bg-white dark:text-[#050505] shadow-xs"
-                    : "text-black/60 dark:text-white/65 hover:text-black dark:hover:text-white"
-                }`}
+                className={`min-h-[46px] px-1.5 py-1.5 rounded-lg text-[11px] leading-[1.2] font-extrabold transition-all cursor-pointer flex items-center justify-center text-center ${active
+                  ? tab.highlight
+                    ? "bg-[#25d366] text-[#050505] shadow-xs"
+                    : "bg-black text-white dark:bg-white dark:text-[#050505] shadow-xs"
+                  : "text-black/60 dark:text-white/65 hover:text-black dark:hover:text-white"
+                  }`}
               >
                 {tab.label}
               </button>
@@ -236,9 +233,8 @@ export default function PricingGrid({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.35 }}
-          className={`${
-            mobileTier === "standard" ? "flex" : "hidden md:flex"
-          } relative flex-col justify-between p-5 sm:p-8 bg-white dark:bg-[#050505]`}
+          className={`${mobileTier === "standard" ? "flex" : "hidden md:flex"
+            } relative flex-col justify-between p-5 sm:p-8 bg-white dark:bg-[#050505]`}
         >
           <div>
             {/* Eyebrow & Name */}
@@ -323,9 +319,8 @@ export default function PricingGrid({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.35, delay: 0.06 }}
-          className={`${
-            mobileTier === "vip" ? "flex" : "hidden md:flex"
-          } relative flex-col justify-between p-5 sm:p-8 bg-[#f4fbf7] dark:bg-[#08100b] overflow-hidden`}
+          className={`${mobileTier === "vip" ? "flex" : "hidden md:flex"
+            } relative flex-col justify-between p-5 sm:p-8 bg-[#f4fbf7] dark:bg-[#08100b] overflow-hidden`}
         >
           {/* Crisp 2px Top Emerald Hairline Accent */}
           <div
@@ -429,9 +424,8 @@ export default function PricingGrid({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.35, delay: 0.12 }}
-          className={`${
-            mobileTier === "custom" ? "flex" : "hidden md:flex"
-          } relative flex-col justify-between p-5 sm:p-8 bg-zinc-50/85 dark:bg-[#0a0a0a]`}
+          className={`${mobileTier === "custom" ? "flex" : "hidden md:flex"
+            } relative flex-col justify-between p-5 sm:p-8 bg-zinc-50/85 dark:bg-[#0a0a0a]`}
         >
           <div>
             {/* Eyebrow & Bespoke Accent Badge */}
