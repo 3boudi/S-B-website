@@ -22,17 +22,31 @@ import {
   BarChart3,
   CheckCircle2,
   Globe,
-  Monitor
+  Monitor,
+  ShieldCheck,
+  LayoutDashboard,
+  Wallet,
+  Tv,
+  CalendarCheck,
+  Briefcase,
+  ArrowUpRight
 } from "lucide-react";
 
 export default function GuidePdfViewer() {
   const t = useTranslations("guidePage");
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [viewerMode, setViewerMode] = useState<"native" | "google">("native");
+  const [activePage, setActivePage] = useState<number>(1);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const pdfUrl = "/salon%20guide.pdf";
   const [fullDomainUrl, setFullDomainUrl] = useState<string>("");
+
+  const jumpToPdfPage = (pageNum: number) => {
+    setViewerMode("native");
+    setActivePage(pageNum);
+    containerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -69,37 +83,85 @@ export default function GuidePdfViewer() {
       icon: Laptop,
       title: t("chapter1Title"),
       desc: t("chapter1Desc"),
-      color: "from-emerald-500/20 to-emerald-500/5 text-emerald-500 border-emerald-500/30",
+      page: 6,
+      pageRange: "6–8",
+    },
+    {
+      icon: ShieldCheck,
+      title: t("chapter2Title"),
+      desc: t("chapter2Desc"),
+      page: 9,
+      pageRange: "9–10",
+    },
+    {
+      icon: LayoutDashboard,
+      title: t("chapter3Title"),
+      desc: t("chapter3Desc"),
+      page: 11,
+      pageRange: "11",
     },
     {
       icon: CreditCard,
-      title: t("chapter2Title"),
-      desc: t("chapter2Desc"),
-      color: "from-blue-500/20 to-blue-500/5 text-blue-500 border-blue-500/30",
-    },
-    {
-      icon: MessageSquareCode,
-      title: t("chapter3Title"),
-      desc: t("chapter3Desc"),
-      color: "from-brand-green/20 to-brand-green/5 text-brand-green border-brand-green/30",
-    },
-    {
-      icon: Users,
       title: t("chapter4Title"),
       desc: t("chapter4Desc"),
-      color: "from-amber-500/20 to-amber-500/5 text-amber-500 border-amber-500/30",
+      page: 12,
+      pageRange: "12",
+    },
+    {
+      icon: Wallet,
+      title: t("chapter5Title"),
+      desc: t("chapter5Desc"),
+      page: 13,
+      pageRange: "13",
+    },
+    {
+      icon: Tv,
+      title: t("chapter6Title"),
+      desc: t("chapter6Desc"),
+      page: 14,
+      pageRange: "14–15",
+    },
+    {
+      icon: CalendarCheck,
+      title: t("chapter7Title"),
+      desc: t("chapter7Desc"),
+      page: 16,
+      pageRange: "16",
     },
     {
       icon: Package,
-      title: t("chapter5Title"),
-      desc: t("chapter5Desc"),
-      color: "from-purple-500/20 to-purple-500/5 text-purple-500 border-purple-500/30",
+      title: t("chapter8Title"),
+      desc: t("chapter8Desc"),
+      page: 17,
+      pageRange: "17–18",
+    },
+    {
+      icon: Users,
+      title: t("chapter9Title"),
+      desc: t("chapter9Desc"),
+      page: 19,
+      pageRange: "19",
+    },
+    {
+      icon: Briefcase,
+      title: t("chapter10Title"),
+      desc: t("chapter10Desc"),
+      page: 20,
+      pageRange: "20",
     },
     {
       icon: BarChart3,
-      title: t("chapter6Title"),
-      desc: t("chapter6Desc"),
-      color: "from-cyan-500/20 to-cyan-500/5 text-cyan-500 border-cyan-500/30",
+      title: t("chapter11Title"),
+      desc: t("chapter11Desc"),
+      page: 21,
+      pageRange: "21–22",
+    },
+    {
+      icon: MessageSquareCode,
+      title: t("chapter12Title"),
+      desc: t("chapter12Desc"),
+      page: 23,
+      pageRange: "23–25",
     },
   ];
 
@@ -184,6 +246,15 @@ export default function GuidePdfViewer() {
 
           {/* Right: Controls & Engine Selector */}
           <div className="flex items-center gap-2">
+            {/* Quick Jump to PDF Table of Contents (Page 4) */}
+            <button
+              type="button"
+              onClick={() => jumpToPdfPage(4)}
+              className="px-3 py-1.5 rounded-full apple-glass apple-press border border-brand-green/30 text-brand-green text-xs font-bold hover:bg-brand-green/10 transition-colors cursor-pointer hidden md:inline-flex items-center gap-1.5"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>{t("tocQuickJump")}</span>
+            </button>
             {/* Apple Segmented Control for Engine */}
             <div className="relative inline-flex p-1 rounded-full apple-glass border border-black/[0.08] dark:border-white/[0.1] shadow-xs">
               <button
@@ -263,7 +334,8 @@ export default function GuidePdfViewer() {
         >
           {viewerMode === "native" ? (
             <iframe
-              src={`${pdfUrl}#toolbar=1&navpanes=1&view=FitH`}
+              key={`pdf-page-${activePage}`}
+              src={`${pdfUrl}#page=${activePage}&toolbar=1&navpanes=1&view=FitH`}
               className="w-full h-full border-none"
               title="salondztech PDF User Guide - Native Engine"
             />
@@ -290,30 +362,50 @@ export default function GuidePdfViewer() {
         </div>
       </div>
 
-      {/* Chapters Grid Section */}
+      {/* Interactive 12-Chapter Clickable TOC Grid Section */}
       <div className="mt-14 mb-14">
-        <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] text-center mb-8 font-[var(--font-display)] tracking-tight">
-          {t("chaptersTitle")}
-        </h2>
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-2 font-[var(--font-display)] tracking-tight">
+            {t("chaptersTitle")}
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+            {t("chaptersSubtitle")}
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {chapters.map((ch, idx) => {
             const Icon = ch.icon;
+            const isActive = activePage === ch.page;
             return (
-              <div
+              <button
                 key={idx}
-                className="apple-card apple-press apple-specular-edge group p-6 rounded-3xl border border-black/[0.08] dark:border-white/[0.1] hover:border-brand-green/50 transition-all duration-300 shadow-sm hover:shadow-xl relative overflow-hidden"
+                type="button"
+                onClick={() => jumpToPdfPage(ch.page)}
+                className={`text-start apple-card apple-press apple-specular-edge group p-6 rounded-3xl border transition-all duration-300 shadow-sm hover:shadow-xl relative overflow-hidden cursor-pointer flex flex-col justify-between ${
+                  isActive
+                    ? "border-brand-green ring-2 ring-brand-green/25"
+                    : "border-black/[0.08] dark:border-white/[0.1] hover:border-brand-green/50"
+                }`}
               >
-                <div className="inline-flex p-3 rounded-2xl apple-glass text-brand-green border border-brand-green/30 mb-4 shadow-xs">
-                  <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="inline-flex p-3 rounded-2xl apple-glass text-brand-green border border-brand-green/30 shadow-xs">
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                    </div>
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-brand-green/10 text-brand-green border border-brand-green/25">
+                      <span>{t("pageLabel")} {ch.pageRange}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] mb-2 group-hover:text-brand-green transition-colors font-[var(--font-display)]">
+                    {ch.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {ch.desc}
+                  </p>
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] mb-2 group-hover:text-brand-green transition-colors font-[var(--font-display)]">
-                  {ch.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {ch.desc}
-                </p>
-              </div>
+              </button>
             );
           })}
         </div>
