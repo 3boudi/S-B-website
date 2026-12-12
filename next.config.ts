@@ -41,7 +41,6 @@ const nextConfig: NextConfig = {
       { source: '/videos/:path*', headers: IMMUTABLE_CACHE },
       { source: '/loading.gif', headers: IMMUTABLE_CACHE },
       { source: '/logo.png', headers: IMMUTABLE_CACHE },
-      { source: '/wallet-badge.png', headers: IMMUTABLE_CACHE },
       { source: '/download/:path*', headers: IMMUTABLE_CACHE },
     ];
   },
