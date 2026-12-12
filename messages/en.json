@@ -830,7 +830,8 @@
       "faq": "FAQ",
       "downloadPage": "Download App",
       "guide": "User Guide",
-      "tutorials": "Tutorials"
+      "tutorials": "Tutorials",
+      "support": "Support"
     },
     "contact": {
       "title": "Contact",
@@ -1021,5 +1022,46 @@
         "youtubeUrl": "https://youtu.be/L3l-Fkgsf9k"
       }
     ]
+  },
+  "supportPage": {
+    "badge": "Help Center & Support",
+    "title": "salondztech Technical Support",
+    "subtitle": "Need help with installation, license activation, thermal printers, or WhatsApp integration? Send us a message and we will reply via email or WhatsApp.",
+    "formTitle": "Send a Support Email",
+    "formSubtitle": "Your ticket is delivered directly to our support team at salonalgerian@gmail.com.",
+    "nameLabel": "Full Name / Salon Name",
+    "namePlaceholder": "e.g. Elegance Salon",
+    "emailLabel": "Reply Email Address",
+    "emailPlaceholder": "you@gmail.com",
+    "phoneLabel": "Phone / WhatsApp (optional)",
+    "phonePlaceholder": "0550 12 34 56",
+    "subjectLabel": "Subject",
+    "subjectOptions": [
+      "License activation or code issue",
+      "Installation or startup issue",
+      "WhatsApp bot connection",
+      "Thermal printer or Lounge TV setup",
+      "General question or feature request"
+    ],
+    "messageLabel": "Message Details",
+    "messagePlaceholder": "Describe your issue or question in detail...",
+    "submitBtn": "Send Support Message",
+    "sendingBtn": "Sending...",
+    "successTitle": "Support Message Sent!",
+    "successDesc": "We received your support request and our team will reply to your email shortly.",
+    "sendAnother": "Send another message",
+    "fallbackNotice": "Automated server delivery is not configured yet — you can send this directly using your email client:",
+    "openMailApp": "Open Email App",
+    "errorRequired": "Please fill in your name, email, and message.",
+    "errorCaptcha": "Please complete the Cloudflare security verification first.",
+    "errorGeneric": "Unable to send message right now. Please reach out via email or WhatsApp.",
+    "directTitle": "Direct Support Channels",
+    "emailCardTitle": "Official Support Email",
+    "emailCardDesc": "Email us anytime",
+    "whatsappCardTitle": "WhatsApp Support",
+    "whatsappCardDesc": "Fast direct chat support",
+    "guideCardTitle": "User Guide & Tutorials",
+    "guideCardDesc": "Illustrated step-by-step manuals",
+    "viewGuide": "Open Guide"
   }
 }

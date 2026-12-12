@@ -16,6 +16,7 @@ const FOOTER_NAV = [
   { key: "downloadPage", href: "download" },
   { key: "guide", href: "guide" },
   { key: "tutorials", href: "tutorials" },
+  { key: "support", href: "support" },
 ] as const;
 
 export default function Footer() {

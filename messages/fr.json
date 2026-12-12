@@ -830,7 +830,8 @@
       "faq": "FAQ",
       "downloadPage": "Télécharger l'app",
       "guide": "Guide de l'utilisateur",
-      "tutorials": "Tutoriels"
+      "tutorials": "Tutoriels",
+      "support": "Support"
     },
     "contact": {
       "title": "Contact",
@@ -1021,5 +1022,46 @@
         "youtubeUrl": "https://youtu.be/L3l-Fkgsf9k"
       }
     ]
+  },
+  "supportPage": {
+    "badge": "Centre d'aide & Support",
+    "title": "Support Technique salondztech",
+    "subtitle": "Un souci avec l'installation, l'activation, l'imprimante thermique ou WhatsApp ? Envoyez-nous un message et nous vous répondrons par e-mail ou WhatsApp.",
+    "formTitle": "Envoyer un message au support",
+    "formSubtitle": "Votre demande est transmise directement à notre équipe sur salonalgerian@gmail.com.",
+    "nameLabel": "Nom complet / Nom du salon",
+    "namePlaceholder": "Ex: Salon Élégance",
+    "emailLabel": "Adresse e-mail de réponse",
+    "emailPlaceholder": "exemple@gmail.com",
+    "phoneLabel": "Téléphone / WhatsApp (optionnel)",
+    "phonePlaceholder": "0550 12 34 56",
+    "subjectLabel": "Sujet de la demande",
+    "subjectOptions": [
+      "Activation de licence ou code",
+      "Problème d'installation ou de démarrage",
+      "Connexion du bot WhatsApp",
+      "Configuration imprimante thermique ou TV",
+      "Question générale ou suggestion"
+    ],
+    "messageLabel": "Détails du message",
+    "messagePlaceholder": "Décrivez votre demande ou problème en détail...",
+    "submitBtn": "Envoyer le message",
+    "sendingBtn": "Envoi en cours...",
+    "successTitle": "Message envoyé avec succès !",
+    "successDesc": "Votre demande de support a bien été reçue. Notre équipe vous répondra par e-mail très prochainement.",
+    "sendAnother": "Envoyer un autre message",
+    "fallbackNotice": "L'envoi automatique côté serveur n'est pas encore configuré — vous pouvez envoyer directement via votre messagerie :",
+    "openMailApp": "Ouvrir l'application Mail",
+    "errorRequired": "Veuillez remplir votre nom, e-mail et message.",
+    "errorCaptcha": "Veuillez compléter la vérification de sécurité (Cloudflare).",
+    "errorGeneric": "Impossible d'envoyer le message pour le moment. Contactez-nous par e-mail ou WhatsApp.",
+    "directTitle": "Canaux d'assistance directe",
+    "emailCardTitle": "E-mail officiel",
+    "emailCardDesc": "Écrivez-nous à tout moment",
+    "whatsappCardTitle": "Support WhatsApp",
+    "whatsappCardDesc": "Assistance rapide en direct",
+    "guideCardTitle": "Guide & Tutoriels",
+    "guideCardDesc": "Manuels illustrés étape par étape",
+    "viewGuide": "Ouvrir le guide"
   }
 }
