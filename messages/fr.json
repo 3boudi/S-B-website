@@ -134,7 +134,7 @@
     "offlineBadge": "100% Hors ligne",
     "includedBadge": "Inclus ✓",
     "tabs": {
-      "all": "Tous les outils (11)",
+      "all": "Tous les outils (12)",
       "operations": "Caisse, File & Équipe",
       "growth": "WhatsApp & Analyses"
     },
@@ -162,7 +162,7 @@
       {
         "key": "payroll",
         "title": "Paie automatisée",
-        "description": "Pointage en un clic. Le système calcule le salaire journalier, suit les avances et gère les retraits sans erreur."
+        "description": "Pointage en un clic, calcul précis des salaires, commissions et avances, avec notification WhatsApp automatique à l'employé lors d'un retrait (VIP)."
       },
       {
         "key": "inventory",
@@ -190,9 +190,15 @@
         "description": "Un robot répondeur intelligent qui discute avec vos clients sur WhatsApp, propose des créneaux libres et enregistre automatiquement les réservations (VIP & Abonnement)."
       },
       {
+        "key": "remoteAccess",
+        "title": "Accès & Pilotage à Distance (Mobile / Tablette)",
+        "description": "Suivez votre salon en temps réel depuis votre téléphone ou tablette via QR code protégé par mot de passe : revenus, dépenses, rendez-vous, stock et clients — vos données restent 100% locales sans frais cloud (VIP).",
+        "badge": "100% données locales"
+      },
+      {
         "key": "multilang",
         "title": "Arabe, Français & Anglais",
-        "description": "Changez la langue de l'interface instantanément. Mise en page RTL complète en arabe. Mode sombre et clair inclus."
+        "description": "Changez la langue de l'interface instantanément (RTL complet en arabe), mode clair et sombre, et affichage adapté à toutes les tailles d'écrans PC."
       }
     ]
   },
@@ -258,7 +264,7 @@
         "id": "standard",
         "eyebrow": "OFFRE 01 · ESSENTIEL",
         "name": "Standard",
-        "subtitle": "Tout ce qu'un salon moderne requiert pour gérer la caisse hors ligne, les rendez-vous, la file d'attente et le personnel.",
+        "subtitle": "Tout ce qu'un salon moderne requiert pour gérer la caisse hors ligne, les rendez-vous, la file d'attente, la fidélité et le personnel.",
         "cta": "Commencer",
         "pricing": {
           "DZD": {
@@ -324,6 +330,10 @@
               },
               {
                 "label": "Gestion du stock & alertes produits"
+              },
+              {
+                "label": "Programme de fidélité & historique clients",
+                "tooltip": "Cumul automatique de points à chaque visite et suivi complet de la clientèle."
               }
             ]
           },
@@ -358,7 +368,7 @@
         "id": "vip",
         "eyebrow": "OFFRE 02 · PHARE",
         "name": "VIP",
-        "subtitle": "Automatisation complète pour salons ambitieux : équipe illimitée, Chatbot WhatsApp intelligent, fidélité et bilans PDF.",
+        "subtitle": "Automatisation complète pour salons ambitieux : équipe illimitée, Chatbot WhatsApp intelligent, accès à distance mobile en temps réel et bilans PDF.",
         "recommendedBadge": "Recommandé",
         "cta": "Passer au VIP",
         "pricing": {
@@ -420,8 +430,12 @@
                 "tooltip": "Suivi précis des pourcentages, avances sur salaire et bilans par employé."
               },
               {
-                "label": "Programme fidélité & rapports financiers PDF",
-                "tooltip": "Fidélisez vos clients par points et exportez vos bilans mensuels profits & pertes."
+                "label": "Déduction auto du stock & rapports financiers PDF",
+                "tooltip": "Déduction automatique des consommables et export des bilans mensuels profits & pertes en PDF."
+              },
+              {
+                "label": "Accès & contrôle à distance en temps réel (Mobile/Tablette)",
+                "tooltip": "Suivez vos revenus et gérez dépenses, rendez-vous, produits et clients depuis votre téléphone via QR code."
               }
             ]
           },
@@ -441,7 +455,7 @@
                 "tooltip": "Rappelez automatiquement vos anciens clients chaque semaine pour augmenter la récurrence."
               },
               {
-                "label": "Alertes WhatsApp équipe (présence & RDV)"
+                "label": "Alertes WhatsApp équipe (RDV & retraits salaire)"
               }
             ]
           },
@@ -570,6 +584,13 @@
               "standard": true,
               "vip": true,
               "custom": "Local / Cloud"
+            },
+            {
+              "feature": "Accès & gestion à distance (Mobile / Tablette)",
+              "subtitle": "Suivi en temps réel des revenus, dépenses, RDV, stock et clients via QR sans cloud",
+              "standard": false,
+              "vip": "Temps réel (QR)",
+              "custom": "App dédiée"
             }
           ]
         },
@@ -618,7 +639,7 @@
             },
             {
               "feature": "Alertes WhatsApp pour l'équipe",
-              "subtitle": "Notifications instantanées de nouveaux RDV aux coiffeurs",
+              "subtitle": "Notifications instantanées aux coiffeurs pour chaque nouveau RDV ou retrait de salaire",
               "standard": false,
               "vip": true,
               "custom": true
@@ -645,7 +666,7 @@
             {
               "feature": "Programme de fidélité & points clients",
               "subtitle": "Récompenses automatiques et historique complet",
-              "standard": false,
+              "standard": true,
               "vip": true,
               "custom": "Carte mobile"
             },
@@ -756,7 +777,7 @@
       {
         "category": "plans",
         "q": "Quelle est la différence exacte entre Standard et VIP ?",
-        "a": "Standard (1 500 DA/mois · 10 990 DA/an · 31 000 DA à vie) est une version bureau légère hors ligne jusqu'à 5 employés : caisse POS, rendez-vous, file d'attente en direct, écran TV salle, stock manuel, paie basique et statistiques à l'écran. VIP (2 000 DA/mois · 13 990 DA/an · 35 500 DA à vie) ajoute : employés illimités, Chatbot WhatsApp réservation 24h/24, reçus et relances hebdomadaires auto, alertes équipe WhatsApp, programme fidélité, déduction auto des consommables, paie avancée (avances/retraits) et bilans PDF P&L (plus thème personnalisé et site vitrine offerts en VIP À vie)."
+        "a": "Standard (1 500 DA/mois · 10 990 DA/an · 31 000 DA à vie) est une version bureau légère hors ligne jusqu'à 5 employés : caisse POS, rendez-vous, file d'attente en direct, écran TV salle, programme de fidélité par points, stock manuel, paie basique et statistiques à l'écran. VIP (2 000 DA/mois · 13 990 DA/an · 35 500 DA à vie) ajoute : employés illimités, accès et contrôle à distance en temps réel depuis mobile et tablette via QR, Chatbot WhatsApp réservation 24h/24, reçus et relances hebdomadaires auto, alertes équipe WhatsApp (RDV et retraits salaire), déduction auto des consommables, paie avancée (avances/retraits) et bilans PDF P&L (plus thème personnalisé et site vitrine offerts en VIP À vie)."
       },
       {
         "category": "plans",
@@ -771,7 +792,7 @@
       {
         "category": "features",
         "q": "Le logiciel fonctionne-t-il hors ligne sans connexion internet ?",
-        "a": "Oui, 100% hors ligne au quotidien ! La caisse, les rendez-vous, la file d'attente, le stock et la base SQLite locale tournent directement sur votre PC Windows 10/11 sans frais cloud ni lenteurs. Internet est uniquement requis pour activer la licence et (en VIP) pour envoyer les messages WhatsApp."
+        "a": "Oui, 100% hors ligne au quotidien ! La caisse, les rendez-vous, la file d'attente, le stock et votre base de données locale tournent directement sur votre PC Windows 10/11 sans frais cloud ni lenteurs. Internet est uniquement requis pour activer la licence et (en VIP) pour WhatsApp ou lorsque vous activez l'accès à distance mobile."
       },
       {
         "category": "features",
@@ -781,7 +802,12 @@
       {
         "category": "features",
         "q": "Comment fonctionne le Chatbot WhatsApp automatique en version VIP ?",
-        "a": "Dans la version VIP, reliez le WhatsApp du salon une seule fois par QR code dans les Paramètres. L'assistant répond automatiquement 24h/24 selon vos horaires, enregistre les rendez-vous dans l'agenda, envoie les rappels 1h avant, transmet les reçus après paiement, alerte les coiffeurs et relance vos clients chaque semaine."
+        "a": "Dans la version VIP, reliez le WhatsApp du salon une seule fois par QR code dans les Paramètres. L'assistant répond automatiquement 24h/24 selon vos horaires, enregistre les rendez-vous dans l'agenda, envoie les rappels 1h avant, transmet les reçus après paiement, alerte les coiffeurs lors d'un nouveau RDV ou d'un retrait de salaire et relance vos clients chaque semaine."
+      },
+      {
+        "category": "features",
+        "q": "Comment fonctionne l'accès à distance depuis mobile et tablette en VIP ?",
+        "a": "En un clic depuis la section « Accès à distance » sur le PC du salon, un lien sécurisé et un QR code protégé par votre mot de passe sont générés. Scannez-le depuis n'importe quel smartphone (Android ou iPhone) ou tablette sans installer d'application : suivez vos recettes et bénéfices en temps réel et gérez dépenses, rendez-vous, produits et clients tout en gardant vos données 100% locales sans aucun abonnement cloud."
       },
       {
         "category": "custom",
@@ -796,7 +822,7 @@
       {
         "category": "features",
         "q": "Le support arabe (RTL), français, anglais et les imprimantes thermiques sont-ils pris en charge ?",
-        "a": "Oui. Changez instantanément toute l'interface entre arabe (RTL automatique), français et anglais, passez du mode clair au mode sombre, et imprimez sur les imprimantes thermiques 58 mm / 80 mm ainsi qu'en A4."
+        "a": "Oui. Changez instantanément toute l'interface entre arabe (RTL automatique), français et anglais, passez du mode clair au mode sombre, profitez d'un affichage fluide sur toutes les tailles d'écrans PC (des petits ordinateurs portables aux grands écrans), et imprimez sur imprimantes thermiques 58 mm / 80 mm ainsi qu'en A4."
       },
       {
         "category": "plans",
@@ -864,11 +890,11 @@
     "title": "Télécharger le logiciel salondztech",
     "subtitle": "Choisissez la version adaptée à votre PC et démarrez immédiatement.",
     "vipTitle": "Licence Premium VIP (Essai 7 jours)",
-    "vipDesc": "Version complète à télécharger et à essayer gratuitement pendant 7 jours avec toutes les fonctionnalités avancées activées (WhatsApp, stocks, employés). Contactez-nous après l'essai pour acheter un code d'activation.",
+    "vipDesc": "Version complète à télécharger et à essayer gratuitement pendant 7 jours avec toutes les fonctionnalités avancées activées (WhatsApp, accès à distance mobile/tablette, stocks, employés). Contactez-nous après l'essai pour acheter un code d'activation.",
     "vipCta": "Télécharger l'essai (7 jours gratuit)",
     "downloadLinkVip": "/download/salondztech-vip-setup.exe",
     "standardTitle": "Version Standard (Essai 7 jours gratuit)",
-    "standardDesc": "Version bureau légère hors ligne pour salons (jusqu’à 5 employés) — caisse POS, rendez-vous, file d’attente & écran TV. Essai gratuit 7 jours inclus avant activation par code Standard.",
+    "standardDesc": "Version bureau légère hors ligne pour salons (jusqu’à 5 employés) — caisse POS, rendez-vous, file d’attente, écran TV et points de fidélité. Essai gratuit 7 jours inclus avant activation par code Standard.",
     "standardCta": "Télécharger Standard (Essai 7 jours)",
     "downloadLinkStandard": "/download/salondztech-standard-setup.exe",
     "pricingTitle": "Bans de Tarifs & Activation de la licence",
@@ -889,7 +915,7 @@
     "androidComingSoonNote": "Une fois publiée, vous pourrez la télécharger directement sur le Google Play Store ou sous forme de fichier APK autonome.",
     "nailsBadge": "Édition Spéciale Grossiste Press-on Nails",
     "nailsTitle": "Application SHEYMSS — Gestion Press-on Nails & Beauté",
-    "nailsDesc": "Logiciel Windows complet pour la gestion des commandes, stock capsules & vernis UV, et étiquettes colis multi-transporteurs 58 Wilayas.",
+    "nailsDesc": "Logiciel Windows complet pour la gestion des commandes, stock capsules & vernis UV, étiquettes colis multi-transporteurs 58 Wilayas et accès à distance mobile en temps réel avec caméra.",
     "nailsCta": "Télécharger SHEYMSS (Windows)"
   },
   "guidePage": {

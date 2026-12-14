@@ -26,6 +26,7 @@ import {
   Palette,
   Laptop,
   Bell,
+  Smartphone,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -595,7 +596,7 @@ export default async function SheymssAppDealPage({
               </div>
 
               {/* 11. Custom Theme & Logo on Demand */}
-              <div className="hairline-card p-6 rounded-2xl relative overflow-hidden group space-y-3 md:col-span-2 lg:col-span-1 border-pink-500/40">
+              <div className="hairline-card p-6 rounded-2xl relative overflow-hidden group space-y-3 border-pink-500/40">
                 <span className="hairline-corner -top-1.5 -left-1.5 text-pink-400">+</span>
                 <span className="hairline-corner -top-1.5 -right-1.5 text-pink-400">+</span>
                 <div className="flex items-center justify-between">
@@ -616,6 +617,28 @@ export default async function SheymssAppDealPage({
                 </p>
               </div>
 
+              {/* 12. Real-Time Mobile & Tablet Remote Access */}
+              <div className="hairline-card-pink p-6 rounded-2xl relative overflow-hidden group space-y-3">
+                <span className="hairline-corner -top-1.5 -left-1.5 text-pink-400/60">+</span>
+                <span className="hairline-corner -top-1.5 -right-1.5 text-pink-400/60">+</span>
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
+                    <Smartphone className="w-5 h-5" />
+                  </div>
+                  <span className="font-mono text-[10px] text-pink-600 dark:text-pink-400 font-bold tracking-wider">
+                    [ MOD-12 // REMOTE_MOBILE ]
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  {isAr ? "12. الوصول والتحكم عن بُعد من الهاتف والتابلت (مباشر)" : "12. Accès & Gestion à Distance Mobile / Tablette"}
+                </h3>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  {isAr
+                    ? "تابع المبيعات والمالية والطلبيات والمخزون لحظياً من هاتفك أو التابلت عبر رمز QR محمي بكلمة مرور، مع إمكانية الإضافة والتعديل والتقاط صور المنتجات والمواد مباشرة من كاميرا الهاتف دون تخزين سحابي."
+                    : "Pilotez vos ventes, finances, commandes, stock et rapports en temps réel depuis votre téléphone ou tablette via QR code protégé, avec ajout/modification et prise de photo directe depuis la caméra."}
+                </p>
+              </div>
+
             </div>
           </div>
 
@@ -629,7 +652,7 @@ export default async function SheymssAppDealPage({
             <span className="hairline-corner -bottom-2 -right-2 text-pink-400">+</span>
 
             <div className="font-mono text-[10px] text-pink-600 dark:text-pink-400 tracking-widest uppercase">
-              [ DEPLOY_PAYLOAD: sheymss-vip-setup.exe // 99_MB // OS: WIN_10_11_X64 ]
+              [ DEPLOY_PAYLOAD: sheymss-vip-setup.exe // 109_MB // OS: WIN_10_11_X64 ]
             </div>
 
             <div className="w-16 h-16 rounded-2xl bg-pink-500/15 text-pink-600 dark:text-pink-400 flex items-center justify-center mx-auto shadow-xs">
@@ -653,7 +676,7 @@ export default async function SheymssAppDealPage({
                 className="px-8 py-4 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-mono font-black text-sm shadow-lg shadow-pink-500/25 flex items-center gap-2.5 transition-all cursor-pointer"
               >
                 <Download className="w-5 h-5" />
-                <span>{isAr ? "تحميل التطبيق للكمبيوتر (99 MB)" : "Télécharger SHEYMSS pour Windows (99 MB)"}</span>
+                <span>{isAr ? "تحميل التطبيق للكمبيوتر (109 MB)" : "Télécharger SHEYMSS pour Windows (109 MB)"}</span>
               </a>
 
               <Link

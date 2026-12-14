@@ -15,6 +15,7 @@ import {
   MessageSquare,
   Bot,
   ListOrdered,
+  Smartphone,
 } from "lucide-react";
 
 type FeatureGroup = "all" | "operations" | "growth";
@@ -30,6 +31,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   analytics: BarChart3,
   whatsapp: MessageSquare,
   chatbot: Bot,
+  remoteAccess: Smartphone,
   multilang: Globe,
 };
 
@@ -45,6 +47,7 @@ const OPERATIONS_KEYS = new Set([
 const GROWTH_KEYS = new Set([
   "whatsapp",
   "chatbot",
+  "remoteAccess",
   "loyalty",
   "analytics",
   "multilang",
@@ -60,6 +63,7 @@ export default function Features() {
     key: string;
     title: string;
     description: string;
+    badge?: string;
   }>;
 
   const filteredList = list.filter((item) => {
@@ -158,7 +162,7 @@ export default function Features() {
                 <div className="mt-4 sm:mt-6 pt-3 sm:pt-3.5 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between text-[11px] sm:text-xs text-[var(--text-muted)] font-medium">
                   <span className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-brand-green/70 group-hover:bg-brand-green transition-colors" />
-                    <span>{t("offlineBadge")}</span>
+                    <span>{item.badge ?? t("offlineBadge")}</span>
                   </span>
                   <span className="text-brand-green font-semibold text-[11px] opacity-85 group-hover:opacity-100 transition-opacity">
                     {t("includedBadge")}

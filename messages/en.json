@@ -134,7 +134,7 @@
     "offlineBadge": "Native Offline",
     "includedBadge": "Included ✓",
     "tabs": {
-      "all": "All Tools (11)",
+      "all": "All Tools (12)",
       "operations": "POS, Queue & Team",
       "growth": "WhatsApp & Analytics"
     },
@@ -162,7 +162,7 @@
       {
         "key": "payroll",
         "title": "Automated Employee Payroll",
-        "description": "One-click attendance marking. The system calculates daily salary, tracks advances, and manages withdrawals with zero math errors."
+        "description": "One-click attendance, accurate salary, commission, and advance tracking, plus automatic WhatsApp notifications to staff on every withdrawal (VIP)."
       },
       {
         "key": "inventory",
@@ -190,9 +190,15 @@
         "description": "An intelligent auto-responder robot that chats with your clients on WhatsApp, proposes open time slots, and automatically saves bookings (Available in VIP & Subscription)."
       },
       {
+        "key": "remoteAccess",
+        "title": "Mobile & Tablet Remote Access",
+        "description": "Monitor and manage your salon in real time from any phone or tablet via a password-protected QR link: live revenue, expenses, appointments, inventory, and clients — with 100% local data and zero cloud fees (VIP).",
+        "badge": "100% Local Data"
+      },
+      {
         "key": "multilang",
         "title": "Arabic, French & English",
-        "description": "Switch the entire interface between three languages instantly. Full RTL layout when Arabic is selected. Dark and light mode included."
+        "description": "Switch the entire interface between three languages instantly with full RTL layout, light & dark modes, and responsive scaling for every PC screen size."
       }
     ]
   },
@@ -258,7 +264,7 @@
         "id": "standard",
         "eyebrow": "TIER 01 · ESSENTIAL",
         "name": "Standard",
-        "subtitle": "Everything a modern barbershop or beauty salon needs to run offline POS, bookings, queue, and payroll cleanly.",
+        "subtitle": "Everything a modern barbershop or beauty salon needs to run offline POS, bookings, queue, loyalty points, and payroll cleanly.",
         "cta": "Get Started",
         "pricing": {
           "DZD": {
@@ -324,6 +330,10 @@
               },
               {
                 "label": "Product inventory & stock reminders"
+              },
+              {
+                "label": "Built-in customer loyalty points & CRM",
+                "tooltip": "Automatic points on every visit with complete client history right inside POS."
               }
             ]
           },
@@ -358,7 +368,7 @@
         "id": "vip",
         "eyebrow": "TIER 02 · FLAGSHIP",
         "name": "VIP",
-        "subtitle": "Full-scale automation for growing salons: unlimited staff, smart WhatsApp AI booking bot, loyalty, and PDF financials.",
+        "subtitle": "Full-scale automation for growing salons: unlimited staff, smart WhatsApp booking bot, real-time mobile remote access, and PDF financials.",
         "recommendedBadge": "Recommended",
         "cta": "Start VIP Now",
         "pricing": {
@@ -420,8 +430,12 @@
                 "tooltip": "Automatically calculate variable commissions, salary advances, and withdrawals."
               },
               {
-                "label": "Loyalty points & PDF P&L financial reports",
-                "tooltip": "Reward repeat clients with points and export clean monthly Profit & Loss PDFs."
+                "label": "Auto inventory deduction & PDF P&L reports",
+                "tooltip": "Automatically deduct consumables per service and export clean monthly Profit & Loss PDFs."
+              },
+              {
+                "label": "Real-time mobile & tablet remote access",
+                "tooltip": "Monitor live revenue and manage expenses, appointments, stock, and clients from any phone or tablet via QR."
               }
             ]
           },
@@ -441,7 +455,7 @@
                 "tooltip": "Re-engage past clients automatically with scheduled weekly visit reminders."
               },
               {
-                "label": "Worker WhatsApp shift & booking alerts"
+                "label": "Worker WhatsApp booking & salary withdrawal alerts"
               }
             ]
           },
@@ -570,6 +584,13 @@
               "standard": true,
               "vip": true,
               "custom": "Offline / Cloud"
+            },
+            {
+              "feature": "Mobile & Tablet Real-Time Remote Access",
+              "subtitle": "Live revenue, expenses, bookings, inventory & clients via QR with zero cloud hosting",
+              "standard": false,
+              "vip": "Live Real-Time (QR)",
+              "custom": "Dedicated App"
             }
           ]
         },
@@ -618,7 +639,7 @@
             },
             {
               "feature": "Worker WhatsApp Presence & Booking Alerts",
-              "subtitle": "Notify staff immediately when new clients book their chair",
+              "subtitle": "Notify staff immediately on new bookings or whenever a salary withdrawal is recorded",
               "standard": false,
               "vip": true,
               "custom": true
@@ -645,7 +666,7 @@
             {
               "feature": "Customer Loyalty Program & Points",
               "subtitle": "Reward repeat visits and track full client history",
-              "standard": false,
+              "standard": true,
               "vip": true,
               "custom": "Mobile Wallet"
             },
@@ -756,7 +777,7 @@
       {
         "category": "plans",
         "q": "What is the exact difference between Standard and VIP?",
-        "a": "Standard (1,500 DA/mo · 10,990 DA/yr · 31,000 DA lifetime) is a lightweight offline desktop app for salons with up to 5 workers, covering POS checkout, appointments, live waiting queue, Lounge TV display, manual inventory, basic payroll, and on-screen stats. VIP (2,000 DA/mo · 13,990 DA/yr · 35,500 DA lifetime) unlocks unlimited workers, 24/7 Smart WhatsApp AI Booking Chatbot, automatic client receipts & weekly return reminders, worker WhatsApp alerts, loyalty points, auto consumables deduction, advanced payroll/withdrawals, and printable PDF P&L financial reports (plus custom branding & free showcase website on VIP Lifetime)."
+        "a": "Standard (1,500 DA/mo · 10,990 DA/yr · 31,000 DA lifetime) is a lightweight offline desktop app for salons with up to 5 workers, covering POS checkout, appointments, live waiting queue, Lounge TV display, built-in loyalty points, manual inventory, basic payroll, and on-screen stats. VIP (2,000 DA/mo · 13,990 DA/yr · 35,500 DA lifetime) unlocks unlimited workers, real-time mobile & tablet remote access via QR, 24/7 Smart WhatsApp Booking Chatbot, automatic client receipts & weekly return reminders, worker WhatsApp alerts (bookings & salary withdrawals), auto consumables deduction, advanced payroll/withdrawals, and printable PDF P&L financial reports (plus custom branding & free showcase website on VIP Lifetime)."
       },
       {
         "category": "plans",
@@ -771,7 +792,7 @@
       {
         "category": "features",
         "q": "Does Salon DZ Tech work offline without internet?",
-        "a": "Yes — 100% offline-first! Your POS, appointments, queue, inventory, staff, and local SQLite database run directly on your Windows 10/11 PC with zero cloud fees and zero internet lag. Internet is only needed briefly when activating a license code and (in VIP) for sending automated WhatsApp messages."
+        "a": "Yes — 100% offline-first! Your POS, appointments, queue, inventory, staff, and local database run directly on your Windows 10/11 PC with zero cloud fees and zero internet lag. Internet is only needed briefly when activating a license code and (in VIP) for automated WhatsApp messages or when you turn on mobile remote access."
       },
       {
         "category": "features",
@@ -781,7 +802,12 @@
       {
         "category": "features",
         "q": "How does the VIP WhatsApp Chatbot & auto-reminders work?",
-        "a": "In VIP, link your salon's WhatsApp once by scanning a QR code inside Settings. The built-in assistant automatically answers client inquiries 24/7 within your working hours, books appointments directly into your calendar, sends 1-hour appointment reminders, delivers digital receipts after checkout, notifies workers of new bookings, and sends weekly return reminders to past clients."
+        "a": "In VIP, link your salon's WhatsApp once by scanning a QR code inside Settings. The built-in assistant automatically answers client inquiries 24/7 within your working hours, books appointments directly into your calendar, sends 1-hour appointment reminders, delivers digital receipts after checkout, notifies workers of new bookings or salary withdrawals, and sends weekly return reminders to past clients."
+      },
+      {
+        "category": "features",
+        "q": "How does Mobile & Tablet Remote Access work in VIP?",
+        "a": "With one click inside the Remote Access section on your salon PC, the app displays a password-protected link and QR code. Scan it from any Android phone, iPhone, or tablet with no app download required to view live revenue & profit and manage expenses, appointments, inventory, and clients in real time — while your database stays 100% local on your salon PC with zero cloud hosting fees."
       },
       {
         "category": "custom",
@@ -796,7 +822,7 @@
       {
         "category": "features",
         "q": "Are Arabic RTL, French, English, and thermal receipt printers supported?",
-        "a": "Yes. You can switch the entire interface seamlessly between Arabic (automatic Right-to-Left layout), French, and English at any time, toggle Light & Dark Mode, and print receipts directly on standard 58mm and 80mm thermal printers as well as A4 printers."
+        "a": "Yes. You can switch the entire interface seamlessly between Arabic (automatic Right-to-Left layout), French, and English at any time, toggle Light & Dark Mode, enjoy responsive scaling across every PC screen size (from compact laptops to large monitors), and print receipts directly on standard 58mm and 80mm thermal printers as well as A4 printers."
       },
       {
         "category": "plans",
@@ -864,11 +890,11 @@
     "title": "Download salondztech Software",
     "subtitle": "Choose the right version for your computer and get started instantly.",
     "vipTitle": "VIP Premium License (7-Day Trial)",
-    "vipDesc": "Complete version to download and try free for 7 days with all advanced features enabled (WhatsApp, inventory, staff). Contact us after the trial to purchase an activation code.",
+    "vipDesc": "Complete version to download and try free for 7 days with all advanced features enabled (WhatsApp, real-time mobile & tablet remote access, inventory, staff). Contact us after the trial to purchase an activation code.",
     "vipCta": "Download Free Trial (7 Days)",
     "downloadLinkVip": "/download/salondztech-vip-setup.exe",
     "standardTitle": "Standard Edition (7-Day Free Trial)",
-    "standardDesc": "Lightweight offline desktop edition for salons (up to 5 workers) — POS, bookings, live queue & Lounge TV display. Includes a 7-day free trial before activating with a Standard code.",
+    "standardDesc": "Lightweight offline desktop edition for salons (up to 5 workers) — POS, bookings, live queue, Lounge TV display, and loyalty points. Includes a 7-day free trial before activating with a Standard code.",
     "standardCta": "Download Standard Trial (7 Days)",
     "downloadLinkStandard": "/download/salondztech-standard-setup.exe",
     "pricingTitle": "Pricing Plans & License Offers",
@@ -889,7 +915,7 @@
     "androidComingSoonNote": "Once released, you will be able to download it directly from the Google Play Store or as a standalone APK file.",
     "nailsBadge": "Press-on Nails Wholesale Special Edition",
     "nailsTitle": "SHEYMSS Application — Press-on Nails & Beauty Management",
-    "nailsDesc": "Complete Windows software for managing orders, raw capsules & UV vernis stock, and ZR Express 58 Wilayas thermal shipping labels.",
+    "nailsDesc": "Complete Windows software for managing orders, raw capsules & UV vernis stock, 58 Wilayas multi-carrier thermal shipping labels, and real-time mobile remote access with direct camera capture.",
     "nailsCta": "Download SHEYMSS (Windows)"
   },
   "guidePage": {

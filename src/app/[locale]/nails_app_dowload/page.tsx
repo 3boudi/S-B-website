@@ -185,7 +185,7 @@ export default async function NailsAppDownloadPage({
                       SHEYMSS v2.1.0 Setup
                     </h2>
                     <p className="text-xs font-semibold text-pink-600 dark:text-pink-400 mt-0.5">
-                      Windows 10 / 11 (64-bit) • ~125 MB • {isAr ? "تحديث جديد 2026" : "Nouvelle Mise à Jour 2026"}
+                      Windows 10 / 11 (64-bit) • ~109 MB • {isAr ? "تحديث جديد 2026" : "Nouvelle Mise à Jour 2026"}
                     </p>
                   </div>
                 </div>
@@ -207,6 +207,10 @@ export default async function NailsAppDownloadPage({
                     <CheckCircle2 className="w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0" />
                     <span>{isAr ? "تتبع الكبسولات والمخزون ووحدات Vernis UV برقم ولون" : "Suivi capsules, matières premières et matrice Vernis UV"}</span>
                   </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0" />
+                    <span>{isAr ? "وصول وتحكم لحظي عن بُعد من الهاتف والتابلت عبر QR مع التقاط الصور مباشرة بالكاميرا" : "Accès & gestion à distance en temps réel (mobile/tablette via QR) avec capture photo directe"}</span>
+                  </li>
                   <li className="flex items-start gap-2.5 p-3 rounded-2xl bg-gradient-to-r from-pink-500/15 via-rose-500/10 to-pink-500/5 border border-pink-500/30 text-pink-900 dark:text-pink-200 font-bold text-xs sm:text-sm shadow-2xs">
                     <Palette className="w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0 mt-0.5" />
                     <span>
@@ -225,7 +229,7 @@ export default async function NailsAppDownloadPage({
                     className="w-full inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white font-black text-base shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 transition-all duration-200 cursor-pointer"
                   >
                     <Download className="w-5 h-5 animate-bounce" />
-                    <span>{isAr ? "تحميل التطبيق لويندوز (99 MB)" : "Télécharger SHEYMSS pour Windows (99 MB)"}</span>
+                    <span>{isAr ? "تحميل التطبيق لويندوز (109 MB)" : "Télécharger SHEYMSS pour Windows (109 MB)"}</span>
                   </a>
                   
                   <p className="text-[11px] text-center text-[var(--text-muted)] font-mono">
