@@ -1,3 +1,1 @@
-public/download/*.exe filter=lfs diff=lfs merge=lfs -text
-*.exe filter=lfs diff=lfs merge=lfs -text
-public/downloads/*.exe filter=lfs diff=lfs merge=lfs -text
+# Git LFS disabled for Windows installers (.exe files are hosted via GitHub Releases + Cloudflare Redirect Rules)

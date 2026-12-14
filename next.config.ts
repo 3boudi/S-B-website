@@ -1,7 +1,9 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import type { NextConfig } from 'next';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const IMMUTABLE_CACHE = [
@@ -18,7 +20,7 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
   images: {
-    unoptimized: false,
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [

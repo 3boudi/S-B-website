@@ -1,0 +1,49 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "salondz-website",
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "vinext/server/fetch-handler",
+  "routes": [
+    {
+      "pattern": "salondz.tech",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.salondz.tech",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "dist/client",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/_next/static/*",
+      "!/*/_next/static/*",
+      "!/videos/*",
+      "!/download/*.apk",
+      "!/*.pdf",
+      "!/*.png",
+      "!/*.gif",
+      "!/*.svg",
+      "!/*.webp"
+    ]
+  },
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "salondz.tech,www.salondz.tech",
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGsYf1h0JhPhxbCN",
+    "APPWRITE_ENDPOINT": "https://cloud.appwrite.io/v1",
+    "APPWRITE_PROJECT_ID": "6a37ee400009875b68b9"
+  }
+}

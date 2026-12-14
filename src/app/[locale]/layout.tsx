@@ -105,10 +105,6 @@ export default async function LocaleLayout({
         <Script id="theme-loader" strategy="beforeInteractive">
           {`(function(){try{var s=localStorage.getItem('theme');if(s==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`}
         </Script>
-        {/* Scoped direct-child observer (zero subtree overhead on animations) */}
-        <Script id="remove-netlify-badge" strategy="lazyOnload">
-          {`(function(){var sels='iframe[src*="netlify"],iframe[id*="netlify"],div[id*="netlify"],[data-netlify-badge],.netlify-badge,netlify-drawer,#netlify-badge';function r(){document.querySelectorAll(sels).forEach(function(el){el.remove()})}r();if(typeof MutationObserver!=='undefined'&&document.body){new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].addedNodes.length){r();break}}}).observe(document.body,{childList:true,subtree:false})}})()`}
-        </Script>
 
         {/* SEO Structured Data */}
         <script

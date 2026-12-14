@@ -70,7 +70,9 @@ export async function POST(request: Request) {
   }
 
   const remoteip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? undefined;
+    request.headers.get("cf-connecting-ip")?.trim() ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    undefined;
 
   try {
     const verifyRes = await fetch(
