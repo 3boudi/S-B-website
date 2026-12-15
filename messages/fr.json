@@ -133,6 +133,17 @@
     "subtitle": "salondztech remplace les carnets papier, la paie manuelle et les cahiers désordonnés par un système rapide et élégant.",
     "offlineBadge": "100% Hors ligne",
     "includedBadge": "Inclus ✓",
+    "realAppCapture": "Capture réelle de l'app",
+    "zoomCapture": "Agrandir",
+    "closeLightbox": "Fermer",
+    "prevFeature": "Fonctionnalité précédente",
+    "nextFeature": "Fonctionnalité suivante",
+    "salonTypes": {
+      "barber": "Barber Shop",
+      "women": "Salon Femme",
+      "nails": "Nails Studio",
+      "spa": "Spa & Bien-être"
+    },
     "tabs": {
       "all": "Tous les outils (12)",
       "operations": "Caisse, File & Équipe",

@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
+import { useState, useMemo } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import {
   LayoutDashboard,
   CreditCard,
@@ -17,8 +16,10 @@ import {
   ListOrdered,
   Smartphone,
 } from "lucide-react";
+import FeatureCarousel, { type FeatureCarouselItem } from "./FeatureCarousel";
 
 type FeatureGroup = "all" | "operations" | "growth";
+type SalonTypeKey = "barber" | "women" | "nails" | "spa";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   dashboard: LayoutDashboard,
@@ -33,6 +34,21 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   chatbot: Bot,
   remoteAccess: Smartphone,
   multilang: Globe,
+};
+
+const SALON_TYPE_MAP: Record<string, SalonTypeKey> = {
+  dashboard: "barber",
+  pos: "women",
+  appointments: "spa",
+  queue: "barber",
+  payroll: "women",
+  inventory: "nails",
+  loyalty: "nails",
+  analytics: "spa",
+  whatsapp: "barber",
+  chatbot: "women",
+  remoteAccess: "nails",
+  multilang: "spa",
 };
 
 const OPERATIONS_KEYS = new Set([
@@ -57,6 +73,8 @@ const FILTER_TABS: FeatureGroup[] = ["all", "operations", "growth"];
 
 export default function Features() {
   const t = useTranslations("features");
+  const locale = useLocale();
+  const isRtl = locale === "ar";
   const [activeGroup, setActiveGroup] = useState<FeatureGroup>("all");
 
   const list = t.raw("list") as Array<{
@@ -66,11 +84,29 @@ export default function Features() {
     badge?: string;
   }>;
 
-  const filteredList = list.filter((item) => {
-    if (activeGroup === "all") return true;
-    if (activeGroup === "operations") return OPERATIONS_KEYS.has(item.key);
-    return GROWTH_KEYS.has(item.key);
-  });
+  const salonTypes = t.raw("salonTypes") as Record<SalonTypeKey, string>;
+
+  const carouselItems = useMemo<FeatureCarouselItem[]>(() => {
+    return list
+      .filter((item) => {
+        if (activeGroup === "all") return true;
+        if (activeGroup === "operations") return OPERATIONS_KEYS.has(item.key);
+        return GROWTH_KEYS.has(item.key);
+      })
+      .map((item) => {
+        const salonTypeKey: SalonTypeKey = SALON_TYPE_MAP[item.key] ?? "barber";
+        return {
+          key: item.key,
+          title: item.title,
+          description: item.description,
+          badge: item.badge,
+          salonTypeLabel: salonTypes[salonTypeKey],
+          sceneImage: `/images/features/scenes/${item.key}.webp`,
+          captureImage: `/images/features/captures/${item.key}.webp`,
+          icon: ICON_MAP[item.key] ?? LayoutDashboard,
+        };
+      });
+  }, [list, activeGroup, salonTypes]);
 
   return (
     <section
@@ -82,7 +118,7 @@ export default function Features() {
 
       <div className="mx-auto max-w-7xl px-4 md:px-6 relative z-10">
         {/* Header with Localized Apple Status Capsule */}
-        <div className="mx-auto max-w-2xl text-center mb-8 sm:mb-12 space-y-3 sm:space-y-4">
+        <div className="mx-auto max-w-2xl text-center mb-8 sm:mb-10 space-y-3 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full apple-glass border-black/[0.06] dark:border-white/[0.1] text-brand-green text-xs font-semibold tracking-wider uppercase shadow-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-green" />
             <span>{t("eyebrow")}</span>
@@ -95,11 +131,11 @@ export default function Features() {
           </p>
         </div>
 
-        {/* Ergonomic Swipeable Filter Pills (makes 11 features effortlessly scannable on phones) */}
+        {/* Ergonomic Swipeable Filter Pills */}
         <div
           role="tablist"
           aria-label={t("eyebrow")}
-          className="mb-6 sm:mb-10 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1"
+          className="mb-6 sm:mb-9 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1"
         >
           {FILTER_TABS.map((tab) => {
             const active = activeGroup === tab;
@@ -122,56 +158,18 @@ export default function Features() {
           })}
         </div>
 
-        {/* Apple Bento Cards Grid — Compact Inline Header on Mobile, Spacious Bento on sm+ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-6 lg:gap-8 max-w-5xl lg:max-w-6xl mx-auto">
-          {filteredList.map((item, index) => {
-            const Icon = ICON_MAP[item.key];
-            const isCenteredLastOdd =
-              filteredList.length % 2 === 1 && index === filteredList.length - 1;
-
-            return (
-              <motion.article
-                key={item.key}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.24) }}
-                className={`group relative rounded-2xl apple-card p-4 sm:p-7 flex flex-col justify-between overflow-hidden cursor-default transition-all duration-300 text-start ${
-                  isCenteredLastOdd
-                    ? "sm:col-span-2 sm:max-w-xl sm:mx-auto w-full"
-                    : ""
-                }`}
-              >
-                <div>
-                  {/* Mobile Inline Icon + Title Row -> Stacked Tile on sm+ */}
-                  <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-0 mb-2.5 sm:mb-2">
-                    <div className="inline-flex h-10 w-10 sm:h-12 sm:w-12 sm:mb-5 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-brand-green/10 dark:bg-brand-green/15 border border-brand-green/20 text-brand-green transition-transform duration-300 group-hover:scale-105 shadow-2xs">
-                      {Icon && <Icon className="h-5 w-5" />}
-                    </div>
-                    <h3 className="text-[15px] sm:text-lg font-bold text-[var(--text-primary)] font-[var(--font-display)] tracking-tight leading-snug group-hover:text-brand-green transition-colors">
-                      {item.title}
-                    </h3>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-
-                {/* Localized Bottom Status Row */}
-                <div className="mt-4 sm:mt-6 pt-3 sm:pt-3.5 border-t border-black/[0.05] dark:border-white/[0.06] flex items-center justify-between text-[11px] sm:text-xs text-[var(--text-muted)] font-medium">
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand-green/70 group-hover:bg-brand-green transition-colors" />
-                    <span>{item.badge ?? t("offlineBadge")}</span>
-                  </span>
-                  <span className="text-brand-green font-semibold text-[11px] opacity-85 group-hover:opacity-100 transition-opacity">
-                    {t("includedBadge")}
-                  </span>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
+        {/* Interactive Brand-Adapted Feature Carousel */}
+        <FeatureCarousel
+          items={carouselItems}
+          isRtl={isRtl}
+          offlineBadge={t("offlineBadge")}
+          includedBadge={t("includedBadge")}
+          realAppCaptureLabel={t("realAppCapture")}
+          zoomCaptureLabel={t("zoomCapture")}
+          closeLightboxLabel={t("closeLightbox")}
+          prevFeatureLabel={t("prevFeature")}
+          nextFeatureLabel={t("nextFeature")}
+        />
       </div>
     </section>
   );
