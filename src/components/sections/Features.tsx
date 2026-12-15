@@ -19,7 +19,6 @@ import {
 import FeatureCarousel, { type FeatureCarouselItem } from "./FeatureCarousel";
 
 type FeatureGroup = "all" | "operations" | "growth";
-type SalonTypeKey = "barber" | "women" | "nails" | "spa";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   dashboard: LayoutDashboard,
@@ -34,21 +33,6 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   chatbot: Bot,
   remoteAccess: Smartphone,
   multilang: Globe,
-};
-
-const SALON_TYPE_MAP: Record<string, SalonTypeKey> = {
-  dashboard: "barber",
-  pos: "women",
-  appointments: "spa",
-  queue: "barber",
-  payroll: "women",
-  inventory: "nails",
-  loyalty: "nails",
-  analytics: "spa",
-  whatsapp: "barber",
-  chatbot: "women",
-  remoteAccess: "nails",
-  multilang: "spa",
 };
 
 const OPERATIONS_KEYS = new Set([
@@ -81,10 +65,7 @@ export default function Features() {
     key: string;
     title: string;
     description: string;
-    badge?: string;
   }>;
-
-  const salonTypes = t.raw("salonTypes") as Record<SalonTypeKey, string>;
 
   const carouselItems = useMemo<FeatureCarouselItem[]>(() => {
     return list
@@ -93,20 +74,14 @@ export default function Features() {
         if (activeGroup === "operations") return OPERATIONS_KEYS.has(item.key);
         return GROWTH_KEYS.has(item.key);
       })
-      .map((item) => {
-        const salonTypeKey: SalonTypeKey = SALON_TYPE_MAP[item.key] ?? "barber";
-        return {
-          key: item.key,
-          title: item.title,
-          description: item.description,
-          badge: item.badge,
-          salonTypeLabel: salonTypes[salonTypeKey],
-          sceneImage: `/images/features/scenes/${item.key}.webp`,
-          captureImage: `/images/features/captures/${item.key}.webp`,
-          icon: ICON_MAP[item.key] ?? LayoutDashboard,
-        };
-      });
-  }, [list, activeGroup, salonTypes]);
+      .map((item) => ({
+        key: item.key,
+        title: item.title,
+        description: item.description,
+        sceneImage: `/images/features/scenes/${item.key}.webp`,
+        icon: ICON_MAP[item.key] ?? LayoutDashboard,
+      }));
+  }, [list, activeGroup]);
 
   return (
     <section
@@ -117,7 +92,7 @@ export default function Features() {
       <div className="absolute inset-0 hairline-grid opacity-30 pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-4 md:px-6 relative z-10">
-        {/* Header with Localized Apple Status Capsule */}
+        {/* Header with Localized Status Capsule */}
         <div className="mx-auto max-w-2xl text-center mb-8 sm:mb-10 space-y-3 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full apple-glass border-black/[0.06] dark:border-white/[0.1] text-brand-green text-xs font-semibold tracking-wider uppercase shadow-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-green" />
@@ -146,7 +121,7 @@ export default function Features() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveGroup(tab)}
-                className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
                     ? "bg-[#25d366] border-[#25d366] text-[#050505] shadow-sm shadow-[#25d366]/25"
                     : "apple-glass border-black/10 dark:border-white/15 text-foreground/75 hover:border-brand-green/45 hover:text-foreground"
@@ -158,18 +133,8 @@ export default function Features() {
           })}
         </div>
 
-        {/* Interactive Brand-Adapted Feature Carousel */}
-        <FeatureCarousel
-          items={carouselItems}
-          isRtl={isRtl}
-          offlineBadge={t("offlineBadge")}
-          includedBadge={t("includedBadge")}
-          realAppCaptureLabel={t("realAppCapture")}
-          zoomCaptureLabel={t("zoomCapture")}
-          closeLightboxLabel={t("closeLightbox")}
-          prevFeatureLabel={t("prevFeature")}
-          nextFeatureLabel={t("nextFeature")}
-        />
+        {/* Clean 60fps Interactive Feature Carousel */}
+        <FeatureCarousel items={carouselItems} isRtl={isRtl} />
       </div>
     </section>
   );

@@ -133,17 +133,6 @@
     "subtitle": "salondztech replaces paper schedules, manual payroll, and messy notebooks with one fast, beautiful system.",
     "offlineBadge": "Native Offline",
     "includedBadge": "Included ✓",
-    "realAppCapture": "Real App Capture",
-    "zoomCapture": "Expand",
-    "closeLightbox": "Close",
-    "prevFeature": "Previous feature",
-    "nextFeature": "Next feature",
-    "salonTypes": {
-      "barber": "Barber Shop",
-      "women": "Women's Salon",
-      "nails": "Nails Studio",
-      "spa": "Wellness Spa"
-    },
     "tabs": {
       "all": "All Tools (12)",
       "operations": "POS, Queue & Team",

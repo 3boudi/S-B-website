@@ -133,17 +133,6 @@
     "subtitle": "salondztech يعوّض الكرّاس والقلم، حساب الرواتب اليدوي، والفوضى بنظام واحد سريع وجميل.",
     "offlineBadge": "يعمل أوفلاين 100%",
     "includedBadge": "مدمج ✓",
-    "realAppCapture": "لقطة حقيقية من التطبيق",
-    "zoomCapture": "تكبير",
-    "closeLightbox": "إغلاق",
-    "prevFeature": "الميزة السابقة",
-    "nextFeature": "الميزة التالية",
-    "salonTypes": {
-      "barber": "صالون حلاقة",
-      "women": "صالون نسائي",
-      "nails": "استوديو أظافر",
-      "spa": "مركز سبا"
-    },
     "tabs": {
       "all": "كل الأدوات (12)",
       "operations": "الكاش والطابور والفريق",
