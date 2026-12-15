@@ -384,12 +384,6 @@
               "originalPrice": "24,000 DA",
               "savingsBadge": "Save ~42%",
               "subline": "Equivalent to ~1,166 DA / month · Save 10,010 DA/yr"
-            },
-            "lifetime": {
-              "price": "35,500 DA",
-              "period": "one-time",
-              "savingsBadge": "Best Long-Term Value",
-              "subline": "Includes custom branding & free showcase website"
             }
           },
           "USD": {
@@ -404,12 +398,6 @@
               "originalPrice": "$120",
               "savingsBadge": "Save ~42%",
               "subline": "Equivalent to ~$5.75 / month · Save $51/yr"
-            },
-            "lifetime": {
-              "price": "$169",
-              "period": "one-time",
-              "savingsBadge": "Best Long-Term Value",
-              "subline": "Includes custom branding & free showcase website"
             }
           }
         },
@@ -466,8 +454,7 @@
                 "label": "7-day free trial before purchasing"
               },
               {
-                "label": "Custom salon branding & showcase site (Lifetime)",
-                "tooltip": "VIP Lifetime includes custom app branding and a free public showcase webpage for your salon."
+                "label": "Custom app color theme matching your salon"
               },
               {
                 "label": "Priority direct WhatsApp & setup support"
@@ -686,7 +673,7 @@
               "feature": "Custom Salon Branding & Showcase Website",
               "subtitle": "Custom logo/theme & public webpage for your salon",
               "standard": false,
-              "vip": "Lifetime Plan",
+              "vip": "Custom App Theme",
               "custom": "Full Custom Web/App"
             },
             {
@@ -777,7 +764,7 @@
       {
         "category": "plans",
         "q": "What is the exact difference between Standard and VIP?",
-        "a": "Standard (1,500 DA/mo · 10,990 DA/yr · 31,000 DA lifetime) is a lightweight offline desktop app for salons with up to 5 workers, covering POS checkout, appointments, live waiting queue, Lounge TV display, built-in loyalty points, manual inventory, basic payroll, and on-screen stats. VIP (2,000 DA/mo · 13,990 DA/yr · 35,500 DA lifetime) unlocks unlimited workers, real-time mobile & tablet remote access via QR, 24/7 Smart WhatsApp Booking Chatbot, automatic client receipts & weekly return reminders, worker WhatsApp alerts (bookings & salary withdrawals), auto consumables deduction, advanced payroll/withdrawals, and printable PDF P&L financial reports (plus custom branding & free showcase website on VIP Lifetime)."
+        "a": "Standard (1,500 DA/mo · 10,990 DA/yr · 31,000 DA lifetime) is a lightweight offline desktop app for salons with up to 5 workers, covering POS checkout, appointments, live waiting queue, Lounge TV display, built-in loyalty points, manual inventory, basic payroll, and on-screen stats. VIP (2,000 DA/mo · 13,990 DA/yr) unlocks unlimited workers, real-time mobile & tablet remote access via QR, 24/7 Smart WhatsApp Booking Chatbot, automatic client receipts & weekly return reminders, worker WhatsApp alerts (bookings & salary withdrawals), auto consumables deduction, advanced payroll/withdrawals, and printable PDF P&L financial reports."
       },
       {
         "category": "plans",
@@ -787,7 +774,7 @@
       {
         "category": "plans",
         "q": "How do Monthly, Yearly, and Lifetime activation codes work?",
-        "a": "After payment via BaridiMob, CCP, Visa, or Mastercard, you immediately receive your activation code directly on WhatsApp: 12-character codes for Monthly (30 days) or Weekly (7 days), 10-character codes for Yearly (365 days — saving ~39% on Standard and ~42% on VIP), and 8-character codes for Lifetime (one-time payment, zero renewals). Each edition has its own dedicated activation codes."
+        "a": "After payment via BaridiMob, CCP, Visa, or Mastercard, you immediately receive your activation code directly on WhatsApp: 12-character codes for Monthly (30 days) or Weekly (7 days), 10-character codes for Yearly (365 days — saving ~39% on Standard and ~42% on VIP), and 8-character codes for Standard Lifetime (one-time payment, zero renewals). VIP is available as Monthly or Yearly subscriptions, and each edition has its own dedicated activation codes."
       },
       {
         "category": "features",

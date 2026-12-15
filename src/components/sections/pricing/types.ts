@@ -9,9 +9,15 @@ export interface CyclePrice {
   subline: string;
 }
 
+export interface CurrencyCyclePricing {
+  monthly: CyclePrice;
+  yearly: CyclePrice;
+  lifetime?: CyclePrice;
+}
+
 export interface TierPricingByCurrency {
-  DZD: Record<BillingCycle, CyclePrice>;
-  USD: Record<BillingCycle, CyclePrice>;
+  DZD: CurrencyCyclePricing;
+  USD: CurrencyCyclePricing;
 }
 
 export interface FeatureBullet {

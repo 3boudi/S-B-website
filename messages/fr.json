@@ -384,12 +384,6 @@
               "originalPrice": "24 000 DA",
               "savingsBadge": "Économisez ~42%",
               "subline": "Soit ~1 166 DA / mois · 10 010 DA économisés/an"
-            },
-            "lifetime": {
-              "price": "35 500 DA",
-              "period": "paiement unique",
-              "savingsBadge": "Meilleur Choix Long Terme",
-              "subline": "Inclut thème personnalisé & site vitrine offert"
             }
           },
           "USD": {
@@ -404,12 +398,6 @@
               "originalPrice": "$120",
               "savingsBadge": "Économisez ~42%",
               "subline": "Soit ~5,75 $ / mois · 51 $ économisés/an"
-            },
-            "lifetime": {
-              "price": "$169",
-              "period": "paiement unique",
-              "savingsBadge": "Meilleur Choix Long Terme",
-              "subline": "Inclut thème personnalisé & site vitrine offert"
             }
           }
         },
@@ -466,8 +454,7 @@
                 "label": "Essai gratuit de 7 jours sans engagement"
               },
               {
-                "label": "Branding salon & site vitrine offerts (À vie)",
-                "tooltip": "La licence VIP À vie inclut le thème aux couleurs du salon et un site vitrine offert."
+                "label": "Personnalisation des couleurs aux teintes du salon"
               },
               {
                 "label": "Support prioritaire WhatsApp & installation"
@@ -686,7 +673,7 @@
               "feature": "Thème personnalisé & site vitrine",
               "subtitle": "Couleurs du salon et page web publique offerte",
               "standard": false,
-              "vip": "Licence À vie",
+              "vip": "Couleurs de l'app",
               "custom": "Site / App complet"
             },
             {
@@ -777,7 +764,7 @@
       {
         "category": "plans",
         "q": "Quelle est la différence exacte entre Standard et VIP ?",
-        "a": "Standard (1 500 DA/mois · 10 990 DA/an · 31 000 DA à vie) est une version bureau légère hors ligne jusqu'à 5 employés : caisse POS, rendez-vous, file d'attente en direct, écran TV salle, programme de fidélité par points, stock manuel, paie basique et statistiques à l'écran. VIP (2 000 DA/mois · 13 990 DA/an · 35 500 DA à vie) ajoute : employés illimités, accès et contrôle à distance en temps réel depuis mobile et tablette via QR, Chatbot WhatsApp réservation 24h/24, reçus et relances hebdomadaires auto, alertes équipe WhatsApp (RDV et retraits salaire), déduction auto des consommables, paie avancée (avances/retraits) et bilans PDF P&L (plus thème personnalisé et site vitrine offerts en VIP À vie)."
+        "a": "Standard (1 500 DA/mois · 10 990 DA/an · 31 000 DA à vie) est une version bureau légère hors ligne jusqu'à 5 employés : caisse POS, rendez-vous, file d'attente en direct, écran TV salle, programme de fidélité par points, stock manuel, paie basique et statistiques à l'écran. VIP (2 000 DA/mois · 13 990 DA/an) ajoute : employés illimités, accès et contrôle à distance en temps réel depuis mobile et tablette via QR, Chatbot WhatsApp réservation 24h/24, reçus et relances hebdomadaires auto, alertes équipe WhatsApp (RDV et retraits salaire), déduction auto des consommables, paie avancée (avances/retraits) et bilans PDF P&L."
       },
       {
         "category": "plans",
@@ -787,7 +774,7 @@
       {
         "category": "plans",
         "q": "Comment fonctionnent les codes Mensuel, Annuel et À vie ?",
-        "a": "Après paiement via BaridiMob, CCP, Visa ou Mastercard, vous recevez instantanément votre code sur WhatsApp : 12 caractères pour Mensuel (30 jours) ou 7 jours, 10 caractères pour Annuel (365 jours — jusqu'à -39% en Standard et -42% en VIP), et 8 caractères pour À vie (paiement unique sans renouvellement)."
+        "a": "Après paiement via BaridiMob, CCP, Visa ou Mastercard, vous recevez instantanément votre code sur WhatsApp : 12 caractères pour Mensuel (30 jours) ou 7 jours, 10 caractères pour Annuel (365 jours — jusqu'à -39% en Standard et -42% en VIP), et 8 caractères pour À vie en version Standard uniquement (paiement unique sans renouvellement). La version VIP est proposée en abonnement Mensuel ou Annuel."
       },
       {
         "category": "features",

@@ -94,8 +94,11 @@ export default function ComparisonMatrix({
   const [openMobileCats, setOpenMobileCats] = useState<Record<number, boolean>>({ 0: true, 1: true });
   const toggleMobileCat = (idx: number) =>
     setOpenMobileCats((prev) => ({ ...prev, [idx]: !prev[idx] }));
-  const stdPrice = standard.pricing[currency][billingCycle];
-  const vipPrice = vip.pricing[currency][billingCycle];
+  const vipCycle: "monthly" | "yearly" =
+    billingCycle === "lifetime" ? "yearly" : billingCycle;
+  const stdPrice =
+    standard.pricing[currency][billingCycle] ?? standard.pricing[currency].yearly;
+  const vipPrice = vip.pricing[currency][vipCycle];
 
   return (
     <div id="comparison-matrix" className="mt-14 sm:mt-20 md:mt-24 scroll-mt-24">
@@ -171,6 +174,11 @@ export default function ComparisonMatrix({
                 <span className="text-xs font-extrabold tabular-nums text-black dark:text-white">
                   {vipPrice.price}
                 </span>
+                {billingCycle === "lifetime" && (
+                  <span className="text-[9.5px] font-semibold text-emerald-700/80 dark:text-[#25d366]/80 leading-none">
+                    {cycleLabels[vipCycle]}
+                  </span>
+                )}
               </div>
             </div>
 
@@ -242,7 +250,7 @@ export default function ComparisonMatrix({
                 type="button"
                 onClick={() =>
                   onSelectPlan(
-                    `${vip.name} — ${cycleLabels[billingCycle]} (${vipPrice.price} ${vipPrice.period})`
+                    `${vip.name} — ${cycleLabels[vipCycle]} (${vipPrice.price} ${vipPrice.period})`
                   )
                 }
                 className="min-h-[44px] px-3 py-2 rounded-full bg-[#25d366] text-[#050505] text-xs font-extrabold cursor-pointer"
@@ -368,12 +376,17 @@ export default function ComparisonMatrix({
                 <p className="mt-1 text-sm font-extrabold tabular-nums text-black dark:text-white">
                   {vipPrice.price}
                 </p>
+                {billingCycle === "lifetime" && (
+                  <p className="mt-0.5 text-[10px] font-semibold text-emerald-700/80 dark:text-[#25d366]/80">
+                    {cycleLabels[vipCycle]}
+                  </p>
+                )}
               </div>
               <button
                 type="button"
                 onClick={() =>
                   onSelectPlan(
-                    `${vip.name} — ${cycleLabels[billingCycle]} (${vipPrice.price} ${vipPrice.period})`
+                    `${vip.name} — ${cycleLabels[vipCycle]} (${vipPrice.price} ${vipPrice.period})`
                   )
                 }
                 className="px-3.5 py-1.5 rounded-full bg-[#25d366] hover:bg-[#1fc25c] text-[#050505] text-[11px] font-extrabold transition-colors cursor-pointer whitespace-nowrap"

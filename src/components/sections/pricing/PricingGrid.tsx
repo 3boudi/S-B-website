@@ -29,6 +29,7 @@ interface PricingGridProps {
 }
 
 const CYCLES: BillingCycle[] = ["monthly", "yearly", "lifetime"];
+const VIP_CYCLES: BillingCycle[] = ["monthly", "yearly"];
 
 function FeatureCategoryList({
   categories,
@@ -135,12 +136,13 @@ function InlineCycleSelector({
   cycleLabels: BillingCycleLabels;
   isVip?: boolean;
 }) {
+  const cycles = isVip ? VIP_CYCLES : CYCLES;
   return (
     <div
       role="tablist"
-      className="mt-4 inline-grid grid-cols-3 border border-black/10 dark:border-white/15 bg-black/[0.02] dark:bg-white/[0.03] p-0.5 rounded-sm w-full"
+      className={`mt-4 inline-grid ${isVip ? "grid-cols-2" : "grid-cols-3"} border border-black/10 dark:border-white/15 bg-black/[0.02] dark:bg-white/[0.03] p-0.5 rounded-sm w-full`}
     >
-      {CYCLES.map((cycle) => {
+      {cycles.map((cycle) => {
         const active = billingCycle === cycle;
         return (
           <button
@@ -177,8 +179,11 @@ export default function PricingGrid({
   onSelectPlan,
 }: PricingGridProps) {
   const [mobileTier, setMobileTier] = useState<"standard" | "vip" | "custom">("vip");
-  const stdPrice = standard.pricing[currency][billingCycle];
-  const vipPrice = vip.pricing[currency][billingCycle];
+  const vipCycle: "monthly" | "yearly" =
+    billingCycle === "lifetime" ? "yearly" : billingCycle;
+  const stdPrice =
+    standard.pricing[currency][billingCycle] ?? standard.pricing[currency].yearly;
+  const vipPrice = vip.pricing[currency][vipCycle];
 
   const handleScrollToCustom = () => {
     const el = document.getElementById("custom-project");
@@ -354,9 +359,9 @@ export default function PricingGrid({
               {vip.subtitle}
             </p>
 
-            {/* Synced Inline Cycle Switcher */}
+            {/* Synced Inline Cycle Switcher (VIP: Monthly & Yearly only) */}
             <InlineCycleSelector
-              billingCycle={billingCycle}
+              billingCycle={vipCycle}
               onChange={onBillingCycleChange}
               cycleLabels={cycleLabels}
               isVip
@@ -366,7 +371,7 @@ export default function PricingGrid({
             <div className="mt-6 min-h-[96px] flex flex-col justify-between text-start">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
-                  key={`vip-${currency}-${billingCycle}`}
+                  key={`vip-${currency}-${vipCycle}`}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -404,7 +409,7 @@ export default function PricingGrid({
               type="button"
               onClick={() =>
                 onSelectPlan(
-                  `${vip.name} — ${cycleLabels[billingCycle]} (${vipPrice.price} ${vipPrice.period})`
+                  `${vip.name} — ${cycleLabels[vipCycle]} (${vipPrice.price} ${vipPrice.period})`
                 )
               }
               className="mt-6 w-full h-11 rounded-full bg-[#25d366] hover:bg-[#1fc25c] text-[#050505] text-sm font-extrabold tracking-tight transition-colors duration-200 flex items-center justify-center gap-2 shadow-[0_8px_24px_-8px_rgba(37,211,102,0.55)] cursor-pointer"

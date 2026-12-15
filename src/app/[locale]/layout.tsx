@@ -56,7 +56,7 @@ export default async function LocaleLayout({
       "@type": "AggregateOffer",
       priceCurrency: "DZD",
       lowPrice: "1500",
-      highPrice: "35500",
+      highPrice: "31000",
       offerCount: "3",
     },
     description:
