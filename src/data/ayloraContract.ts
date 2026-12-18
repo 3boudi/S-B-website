@@ -1007,6 +1007,33 @@ export const AYLORA_UI_COPY = {
       en: "Commitments & Guarantees",
     },
   },
+  mobileBar: {
+    planStandard: {
+      ar: "15% + 85%",
+      fr: "15% + 85%",
+      en: "15% + 85%",
+    },
+    planInstallments: {
+      ar: "تقسيط 3 أشهر",
+      fr: "3 Mois",
+      en: "3 Months",
+    },
+    collabBadge: {
+      ar: "Collab -9k",
+      fr: "Collab -9k",
+      en: "Collab -9k",
+    },
+    summaryBtn: {
+      ar: "الملخص",
+      fr: "Détails",
+      en: "Summary",
+    },
+    confirmBtn: {
+      ar: "تأكيد",
+      fr: "Valider",
+      en: "Confirm",
+    },
+  },
   footer: {
     note: {
       ar: "Salon DZ Tech × AYLORA — جميع مبالغ المشروع بالدينار الجزائري (DA) باستثناء رسوم النطاق السنوية ($).",
