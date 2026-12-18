@@ -32,6 +32,7 @@
       "!/_next/static/*",
       "!/*/_next/static/*",
       "!/videos/*",
+      "!/images/*",
       "!/download/*.apk",
       "!/*.pdf",
       "!/*.png",

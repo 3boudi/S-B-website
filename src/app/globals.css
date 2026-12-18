@@ -273,6 +273,26 @@ html {
   box-shadow: 0 14px 38px -8px rgba(37, 211, 102, 0.14);
 }
 
+/* Calm editorial surface for document containers (no hover jump) */
+.aylora-surface {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 28px -8px rgba(0, 0, 0, 0.05);
+}
+.dark .aylora-surface {
+  background: #0d1511;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 34px -10px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes ayloraShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
 /* Apple Physical Top Specular Edge Highlight */
 .apple-specular-edge {
   position: relative;
@@ -379,6 +399,7 @@ a,
   }
 
   .apple-card,
+  .aylora-surface,
   .apple-glass,
   .hairline-card {
     background: #ffffff !important;
