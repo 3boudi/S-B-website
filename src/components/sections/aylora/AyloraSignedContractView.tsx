@@ -256,7 +256,7 @@ export default function AyloraSignedContractView({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1 text-white/75 print:text-neutral-600">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs pt-1 text-white/75 print:text-neutral-600">
             <div>
               <span className="opacity-70">{ui.receipt.selectedDesign[locale]}: </span>
               <strong className="text-white print:text-neutral-900">
@@ -273,6 +273,12 @@ export default function AyloraSignedContractView({
               <span className="opacity-70">{ui.receipt.selectedDomain[locale]}: </span>
               <strong dir="ltr" className="font-mono text-white print:text-neutral-900">
                 {domain.label} (${domain.annualUsd})
+              </strong>
+            </div>
+            <div>
+              <span className="opacity-70">{ui.receipt.renewalLabel[locale]}: </span>
+              <strong dir="ltr" className="font-mono text-white print:text-neutral-900">
+                {ui.receipt.renewalValue[locale]}
               </strong>
             </div>
           </div>

@@ -257,11 +257,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                     key={item.code}
                     href="/aylora-contract"
                     locale={item.code}
-                    className={`px-2 sm:px-3 py-1.5 rounded-[10px] text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap ${
-                      active
-                        ? "bg-[#25d366] text-white shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
+                    className={`px-2 sm:px-3 py-1.5 rounded-[10px] text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap ${active
+                      ? "bg-[#25d366] text-white shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                      }`}
                   >
                     <span className="sm:hidden">{item.short}</span>
                     <span className="hidden sm:inline">{item.label}</span>
@@ -387,9 +386,8 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
               className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-card text-xs font-medium text-foreground hover:border-[#25d366]/50 hover:bg-accent/60 transition-colors cursor-pointer print:hidden"
             >
               <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${
-                  allExpanded ? "rotate-180 text-[#25d366]" : ""
-                }`}
+                className={`h-3.5 w-3.5 transition-transform ${allExpanded ? "rotate-180 text-[#25d366]" : ""
+                  }`}
               />
               {allExpanded
                 ? copy.modules.collapseAll[locale]
@@ -468,16 +466,14 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                                 {formatDa(item.priceDa)}
                               </span>
                               <ChevronDown
-                                className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 print:hidden ${
-                                  isExpanded ? "rotate-180 text-[#25d366]" : ""
-                                }`}
+                                className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 print:hidden ${isExpanded ? "rotate-180 text-[#25d366]" : ""
+                                  }`}
                               />
                             </span>
                           </button>
                           <p
-                            className={`text-xs text-muted-foreground leading-relaxed px-2.5 pb-2.5 pt-0.5 ${
-                              isExpanded ? "block" : "hidden print:block"
-                            }`}
+                            className={`text-xs text-muted-foreground leading-relaxed px-2.5 pb-2.5 pt-0.5 ${isExpanded ? "block" : "hidden print:block"
+                              }`}
                           >
                             {item.detail[locale]}
                           </p>
@@ -614,20 +610,18 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                         type="button"
                         onClick={() => setDesignTierId(tier.id)}
                         aria-pressed={selected}
-                        className={`w-full p-4 rounded-xl border text-start transition-all cursor-pointer ${
-                          selected
-                            ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/30"
-                            : "border-border bg-background/60 hover:border-foreground/25"
-                        }`}
+                        className={`w-full p-4 rounded-xl border text-start transition-all cursor-pointer ${selected
+                          ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/30"
+                          : "border-border bg-background/60 hover:border-foreground/25"
+                          }`}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span
-                              className={`h-4 w-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
-                                selected
-                                  ? "border-[#25d366] bg-[#25d366]"
-                                  : "border-muted-foreground/40"
-                              }`}
+                              className={`h-4 w-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${selected
+                                ? "border-[#25d366] bg-[#25d366]"
+                                : "border-muted-foreground/40"
+                                }`}
                             >
                               {selected && (
                                 <span className="h-1.5 w-1.5 rounded-full bg-white" />
@@ -696,19 +690,17 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                   onClick={handleToggleCollab}
                   role="checkbox"
                   aria-checked={collabEnabled}
-                  className={`w-full flex items-start justify-between gap-3 p-4 rounded-xl border text-start transition-all cursor-pointer ${
-                    collabEnabled
-                      ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/30"
-                      : "border-border bg-background/60 hover:border-foreground/25"
-                  }`}
+                  className={`w-full flex items-start justify-between gap-3 p-4 rounded-xl border text-start transition-all cursor-pointer ${collabEnabled
+                    ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/30"
+                    : "border-border bg-background/60 hover:border-foreground/25"
+                    }`}
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <span
-                      className={`mt-0.5 h-5 w-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                        collabEnabled
-                          ? "bg-[#25d366] border-[#25d366] text-white"
-                          : "border-muted-foreground/40 bg-background"
-                      }`}
+                      className={`mt-0.5 h-5 w-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${collabEnabled
+                        ? "bg-[#25d366] border-[#25d366] text-white"
+                        : "border-muted-foreground/40 bg-background"
+                        }`}
                     >
                       {collabEnabled && <Check className="h-3.5 w-3.5" strokeWidth={2.75} />}
                     </span>
@@ -753,19 +745,17 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                         key={opt.id}
                         type="button"
                         onClick={() => setDomainId(opt.id)}
-                        className={`w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border text-start transition-all cursor-pointer ${
-                          selected
-                            ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/30"
-                            : "border-border bg-background/60 hover:border-foreground/25"
-                        }`}
+                        className={`w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border text-start transition-all cursor-pointer ${selected
+                          ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/30"
+                          : "border-border bg-background/60 hover:border-foreground/25"
+                          }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span
-                            className={`h-4 w-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
-                              selected
-                                ? "border-[#25d366] bg-[#25d366]"
-                                : "border-muted-foreground/40"
-                            }`}
+                            className={`h-4 w-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${selected
+                              ? "border-[#25d366] bg-[#25d366]"
+                              : "border-muted-foreground/40"
+                              }`}
                           >
                             {selected && (
                               <span className="h-1.5 w-1.5 rounded-full bg-white" />
@@ -946,6 +936,14 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                       0 DA
                     </span>
                   </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-white/65 print:text-neutral-500">
+                      {copy.receipt.renewalLabel[locale]}
+                    </span>
+                    <span dir="ltr" className="font-mono text-white/95 print:text-neutral-900">
+                      {copy.receipt.renewalValue[locale]}
+                    </span>
+                  </div>
                 </div>
 
                 {/* 30% + 70% Payment Split Box */}
@@ -974,11 +972,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                     type="button"
                     onClick={handleConfirmAndSend}
                     disabled={isSaving}
-                    className={`w-full h-12 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-65 ${
-                      isContractSigned
-                        ? "apple-btn-primary"
-                        : "bg-white/10 hover:bg-white/15 border border-white/20 text-white/85"
-                    }`}
+                    className={`w-full h-12 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-65 ${isContractSigned
+                      ? "apple-btn-primary"
+                      : "bg-white/10 hover:bg-white/15 border border-white/20 text-white/85"
+                      }`}
                   >
                     {isSaving ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -995,11 +992,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                   <button
                     type="button"
                     onClick={handlePrint}
-                    className={`w-full h-11 rounded-xl border font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                      isContractSigned
-                        ? "border-[#25d366]/60 bg-[#25d366]/15 hover:bg-[#25d366]/25 text-[#25d366]"
-                        : "border-white/20 bg-transparent hover:bg-white/8 text-white/85"
-                    }`}
+                    className={`w-full h-11 rounded-xl border font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${isContractSigned
+                      ? "border-[#25d366]/60 bg-[#25d366]/15 hover:bg-[#25d366]/25 text-[#25d366]"
+                      : "border-white/20 bg-transparent hover:bg-white/8 text-white/85"
+                      }`}
                   >
                     {isContractSigned ? (
                       <>
@@ -1171,11 +1167,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder={copy.signature.fullNamePlaceholder[locale]}
-                  className={`w-full h-11 rounded-xl border bg-background px-3.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 transition-all print:border-neutral-300 ${
-                    signatureAttempted && !hasValidName
-                      ? "border-destructive focus:ring-destructive/25"
-                      : "border-border focus:border-[#25d366] focus:ring-[#25d366]/25"
-                  }`}
+                  className={`w-full h-11 rounded-xl border bg-background px-3.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 transition-all print:border-neutral-300 ${signatureAttempted && !hasValidName
+                    ? "border-destructive focus:ring-destructive/25"
+                    : "border-border focus:border-[#25d366] focus:ring-[#25d366]/25"
+                    }`}
                 />
               </div>
 
@@ -1196,11 +1191,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder={copy.signature.phonePlaceholder[locale]}
-                  className={`w-full h-11 rounded-xl border bg-background px-3.5 text-base sm:text-sm font-mono text-foreground placeholder:font-sans placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 transition-all print:border-neutral-300 ${
-                    signatureAttempted && !hasValidPhone
-                      ? "border-destructive focus:ring-destructive/25"
-                      : "border-border focus:border-[#25d366] focus:ring-[#25d366]/25"
-                  }`}
+                  className={`w-full h-11 rounded-xl border bg-background px-3.5 text-base sm:text-sm font-mono text-foreground placeholder:font-sans placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 transition-all print:border-neutral-300 ${signatureAttempted && !hasValidPhone
+                    ? "border-destructive focus:ring-destructive/25"
+                    : "border-border focus:border-[#25d366] focus:ring-[#25d366]/25"
+                    }`}
                 />
               </div>
 
@@ -1239,13 +1233,12 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
           <div className="mt-5">
             <label
               htmlFor="aylora-accept-terms"
-              className={`flex items-start gap-3 p-4 rounded-2xl border transition-all cursor-pointer select-none ${
-                termsAccepted
-                  ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/25"
-                  : signatureAttempted
-                    ? "border-destructive bg-destructive/5 ring-1 ring-destructive/25"
-                    : "border-border bg-background/70 hover:border-foreground/25"
-              }`}
+              className={`flex items-start gap-3 p-4 rounded-2xl border transition-all cursor-pointer select-none ${termsAccepted
+                ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/25"
+                : signatureAttempted
+                  ? "border-destructive bg-destructive/5 ring-1 ring-destructive/25"
+                  : "border-border bg-background/70 hover:border-foreground/25"
+                }`}
             >
               <input
                 id="aylora-accept-terms"
@@ -1255,11 +1248,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                 className="sr-only"
               />
               <span
-                className={`mt-0.5 h-5 w-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                  termsAccepted
-                    ? "bg-[#25d366] border-[#25d366] text-white"
-                    : "border-muted-foreground/45 bg-background"
-                }`}
+                className={`mt-0.5 h-5 w-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${termsAccepted
+                  ? "bg-[#25d366] border-[#25d366] text-white"
+                  : "border-muted-foreground/45 bg-background"
+                  }`}
               >
                 {termsAccepted && <Check className="h-3.5 w-3.5" strokeWidth={2.75} />}
               </span>
@@ -1361,11 +1353,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                     ].map((req) => (
                       <span
                         key={req.label}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
-                          req.ok
-                            ? "bg-[#25d366]/12 border-[#25d366]/30 text-[#128c7e] dark:text-[#25d366]"
-                            : "bg-secondary/60 border-border text-muted-foreground"
-                        }`}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border ${req.ok
+                          ? "bg-[#25d366]/12 border-[#25d366]/30 text-[#128c7e] dark:text-[#25d366]"
+                          : "bg-secondary/60 border-border text-muted-foreground"
+                          }`}
                       >
                         {req.ok ? (
                           <Check className="h-3 w-3" strokeWidth={2.75} />
@@ -1384,11 +1375,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
               <button
                 type="button"
                 onClick={handlePrint}
-                className={`h-12 px-5 rounded-xl border font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                  isContractSigned
-                    ? "border-[#25d366]/50 bg-[#25d366]/10 hover:bg-[#25d366]/20 text-[#128c7e] dark:text-[#25d366]"
-                    : "border-border bg-secondary/50 text-muted-foreground hover:bg-secondary"
-                }`}
+                className={`h-12 px-5 rounded-xl border font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${isContractSigned
+                  ? "border-[#25d366]/50 bg-[#25d366]/10 hover:bg-[#25d366]/20 text-[#128c7e] dark:text-[#25d366]"
+                  : "border-border bg-secondary/50 text-muted-foreground hover:bg-secondary"
+                  }`}
               >
                 {isContractSigned ? (
                   <FileDown className="h-4 w-4" />
@@ -1402,11 +1392,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                 type="button"
                 onClick={handleConfirmAndSend}
                 disabled={isSaving}
-                className={`flex-1 h-12 px-6 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-65 ${
-                  isContractSigned
-                    ? "apple-btn-primary"
-                    : "bg-secondary/70 border border-border text-muted-foreground hover:bg-secondary"
-                }`}
+                className={`flex-1 h-12 px-6 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-65 ${isContractSigned
+                  ? "apple-btn-primary"
+                  : "bg-secondary/70 border border-border text-muted-foreground hover:bg-secondary"
+                  }`}
               >
                 {isSaving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -1446,11 +1435,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
           <button
             type="button"
             onClick={handleConfirmAndSend}
-            className={`shrink-0 h-10 px-3.5 sm:px-4 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
-              isContractSigned
-                ? "apple-btn-primary"
-                : "bg-secondary border border-border text-foreground"
-            }`}
+            className={`shrink-0 h-10 px-3.5 sm:px-4 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all ${isContractSigned
+              ? "apple-btn-primary"
+              : "bg-secondary border border-border text-foreground"
+              }`}
           >
             {isContractSigned ? (
               <MessageCircle className="h-3.5 w-3.5" />

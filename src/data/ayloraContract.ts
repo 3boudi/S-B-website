@@ -61,6 +61,7 @@ export interface AyloraTermItem {
 export const AYLORA_REAL_VALUE_DA = 33000;
 export const AYLORA_BASE_TOTAL_DA = 20000;
 export const AYLORA_LAUNCH_DISCOUNT_DA = AYLORA_REAL_VALUE_DA - AYLORA_BASE_TOTAL_DA; // 13,000 DA
+export const AYLORA_ANNUAL_RENEWAL_DA = 7000;
 export const AYLORA_DESIGN_MID_PRICE_DA = 4000;
 export const AYLORA_DESIGN_PRO_PRICE_DA = 7000;
 export const AYLORA_FIRST_PAYMENT_PCT = 30;
@@ -521,14 +522,14 @@ export const AYLORA_TERMS: AyloraTermItem[] = [
   {
     id: "maintenance-scope",
     title: {
-      ar: "الصيانة وخارج النطاق",
-      fr: "Maintenance & hors périmètre",
-      en: "Maintenance & Out of Scope",
+      ar: "الصيانة، التجديد السنوي وخارج النطاق",
+      fr: "Maintenance, renouvellement annuel & hors périmètre",
+      en: "Maintenance, Annual Renewal & Out of Scope",
     },
     description: {
-      ar: "صيانة الأخطاء التقنية مجانية لمدة 30 يوماً بعد التسليم؛ وأي منتجات أو ميزات مستقبلية (لوحة تحكم، قاعدة بيانات، Yalidine API) تُحسب كخدمة مستقلة.",
-      fr: "Correction gratuite des bugs techniques pendant 30 jours après livraison ; toute fonction future (dashboard, base de données, API Yalidine) fait l'objet d'un devis séparé.",
-      en: "Free technical bug-fix support for 30 days post-delivery; future products or features (admin panel, database, Yalidine API) are quoted separately.",
+      ar: "صيانة الأخطاء التقنية مجانية لمدة 30 يوماً؛ والتجديد السنوي 7,000 DA / سنة (لاستمرارية الموقع والصيانة الدورية). أي ميزات مستقبلية (لوحة تحكم، قاعدة بيانات، Yalidine API) تُحسب كخدمة مستقلة.",
+      fr: "Correction gratuite des bugs pendant 30 jours ; renouvellement annuel à 7,000 DA / an (continuité & maintenance). Toute fonction future (dashboard, base de données, API Yalidine) est facturée séparément.",
+      en: "Free bug-fix support for 30 days; annual renewal is 7,000 DA / year (site continuity & routine maintenance). Future features (admin panel, database, Yalidine API) are quoted separately.",
     },
   },
 ];
@@ -834,9 +835,19 @@ export const AYLORA_UI_COPY = {
       en: "Selected domain",
     },
     hostingLabel: {
-      ar: "الاستضافة",
-      fr: "Hébergement",
-      en: "Hosting",
+      ar: "الاستضافة الأولية",
+      fr: "Hébergement initial",
+      en: "Initial hosting",
+    },
+    renewalLabel: {
+      ar: "التجديد السنوي",
+      fr: "Renouvellement annuel",
+      en: "Annual renewal",
+    },
+    renewalValue: {
+      ar: "7,000 DA / سنة",
+      fr: "7,000 DA / an",
+      en: "7,000 DA / yr",
     },
     pay1Label: {
       ar: "الدفعة 1 (30% — عند البدء)",
@@ -1074,6 +1085,7 @@ export function buildAyloraWhatsAppUrl(
       `- الدفعة الأولى (30% عند البدء — غير مسترجعة): ${formatDa(quote.firstPaymentDa)}`,
       `- الدفعة الثانية (70% عند التسليم النهائي): ${formatDa(quote.secondPaymentDa)}`,
       `- النطاق المختار: ${domainText}`,
+      `- التجديد السنوي: ${formatDa(AYLORA_ANNUAL_RENEWAL_DA)} / سنة`,
       "- مدة الإنجاز: 7 أيام (من تاريخ تسليم المحتوى)",
       "- الإقرار: أوافق على كافة بنود العرض والشروط المذكورة في العقد.",
       "",
@@ -1094,6 +1106,7 @@ export function buildAyloraWhatsAppUrl(
       `- 1er versement (30% démarrage — non remboursable) : ${formatDa(quote.firstPaymentDa)}`,
       `- 2e versement (70% livraison finale) : ${formatDa(quote.secondPaymentDa)}`,
       `- Domaine choisi : ${domainText}`,
+      `- Renouvellement annuel : ${formatDa(AYLORA_ANNUAL_RENEWAL_DA)} / an`,
       "- Délai : 7 jours (à compter de la réception du contenu)",
       "- Confirmation : J'accepte l'ensemble des clauses et conditions du contrat.",
       "",
@@ -1114,6 +1127,7 @@ export function buildAyloraWhatsAppUrl(
       `- First payment (30% kickoff — non-refundable): ${formatDa(quote.firstPaymentDa)}`,
       `- Second payment (70% final handover): ${formatDa(quote.secondPaymentDa)}`,
       `- Selected domain: ${domainText}`,
+      `- Annual renewal: ${formatDa(AYLORA_ANNUAL_RENEWAL_DA)} / yr`,
       "- Timeline: 7 days (from content handover)",
       "- Confirmation: I agree to all contract terms and conditions.",
       "",
