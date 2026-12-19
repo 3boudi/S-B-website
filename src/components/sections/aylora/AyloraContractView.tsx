@@ -6,9 +6,12 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  Copy,
+  ExternalLink,
   FileDown,
   Globe,
   Layers,
+  Loader2,
   Lock,
   MessageCircle,
   PenTool,
@@ -65,6 +68,10 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
   const [signatureDataUrl, setSignatureDataUrl] = useState<string | null>(null);
   const [termsAccepted, setTermsAccepted] = useState<boolean>(false);
   const [signatureAttempted, setSignatureAttempted] = useState<boolean>(false);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [savedSignedUrl, setSavedSignedUrl] = useState<string | null>(null);
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
   const hasValidName = clientName.trim().length >= 3;
   const phoneDigits = clientPhone.replace(/\D/g, "");
@@ -103,8 +110,9 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
       buildAyloraWhatsAppUrl(locale, quote, collabEnabled, {
         name: clientName,
         phone: clientPhone,
+        signedUrl: savedSignedUrl ?? undefined,
       }),
-    [locale, quote, collabEnabled, clientName, clientPhone]
+    [locale, quote, collabEnabled, clientName, clientPhone, savedSignedUrl]
   );
 
   function toggleItem(id: string) {
@@ -147,16 +155,66 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
     window.print();
   }
 
-  function handleConfirmAndSend() {
+  async function handleConfirmAndSend() {
     if (!isContractSigned) {
       scrollToSignatureWithWarning();
       return;
     }
-    // Open WhatsApp first so the print dialog doesn't block the popup
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    setTimeout(() => {
-      window.print();
-    }, 250);
+    if (isSaving) return;
+
+    setSaveError(null);
+    setIsSaving(true);
+
+    try {
+      const res = await fetch("/api/aylora-contract/signed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          locale,
+          domainId,
+          designTierId,
+          collabEnabled,
+          clientName: clientName.trim(),
+          clientPhone: clientPhone.trim(),
+          signatureDataUrl,
+          termsAccepted: true,
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        url?: string;
+      } | null;
+
+      if (!res.ok || !data?.ok || !data.url) {
+        setSaveError(copy.signature.saveError[locale]);
+        setIsSaving(false);
+        return;
+      }
+
+      setSavedSignedUrl(data.url);
+      const waWithLink = buildAyloraWhatsAppUrl(locale, quote, collabEnabled, {
+        name: clientName.trim(),
+        phone: clientPhone.trim(),
+        signedUrl: data.url,
+      });
+      window.open(waWithLink, "_blank", "noopener,noreferrer");
+    } catch {
+      setSaveError(copy.signature.saveError[locale]);
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  async function handleCopySignedLink() {
+    if (!savedSignedUrl) return;
+    try {
+      await navigator.clipboard.writeText(savedSignedUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
   }
 
   return (
@@ -915,18 +973,23 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                   <button
                     type="button"
                     onClick={handleConfirmAndSend}
-                    className={`w-full h-12 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    disabled={isSaving}
+                    className={`w-full h-12 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-65 ${
                       isContractSigned
                         ? "apple-btn-primary"
                         : "bg-white/10 hover:bg-white/15 border border-white/20 text-white/85"
                     }`}
                   >
-                    {isContractSigned ? (
+                    {isSaving ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : isContractSigned ? (
                       <MessageCircle className="h-4 w-4" />
                     ) : (
                       <Lock className="h-4 w-4" />
                     )}
-                    {copy.signature.confirmAndSendBtn[locale]}
+                    {isSaving
+                      ? copy.signature.savingBtn[locale]
+                      : copy.signature.confirmAndSendBtn[locale]}
                   </button>
 
                   <button
@@ -1206,6 +1269,66 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
             </label>
           </div>
 
+          {/* Save error alert */}
+          {saveError && (
+            <p
+              role="alert"
+              className="mt-4 text-xs font-medium text-destructive bg-destructive/8 border border-destructive/25 rounded-xl px-4 py-2.5 print:hidden"
+            >
+              {saveError}
+            </p>
+          )}
+
+          {/* Saved permanent link card */}
+          {savedSignedUrl && (
+            <div className="mt-5 rounded-2xl border border-[#25d366]/40 bg-[#25d366]/10 p-4 sm:p-5 space-y-3 print:hidden">
+              <p className="text-xs sm:text-sm font-bold text-[#128c7e] dark:text-[#25d366] flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                {copy.signature.savedTitle[locale]}
+              </p>
+              <div
+                dir="ltr"
+                className="rounded-xl border border-border bg-background px-3 py-2 font-mono text-xs text-foreground break-all"
+              >
+                {savedSignedUrl}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-10 px-4 rounded-xl apple-btn-primary text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  {copy.signature.savedOpenWhatsapp[locale]}
+                </a>
+                <a
+                  href={savedSignedUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-10 px-3.5 rounded-xl border border-border bg-background text-xs font-semibold text-foreground inline-flex items-center gap-1.5 hover:bg-accent transition-colors"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  {copy.signature.savedOpenLink[locale]}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopySignedLink}
+                  className="h-10 px-3.5 rounded-xl border border-border bg-background text-xs font-semibold text-foreground inline-flex items-center gap-1.5 hover:bg-accent transition-colors cursor-pointer"
+                >
+                  {copiedLink ? (
+                    <Check className="h-3.5 w-3.5 text-[#25d366]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  {copiedLink
+                    ? copy.signature.savedCopied[locale]
+                    : copy.signature.savedCopyLink[locale]}
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Warning Banner when trying to print/confirm before completing */}
           {signatureAttempted && !isContractSigned && (
             <p
@@ -1278,18 +1401,23 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
               <button
                 type="button"
                 onClick={handleConfirmAndSend}
-                className={`flex-1 h-12 px-6 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                disabled={isSaving}
+                className={`flex-1 h-12 px-6 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-65 ${
                   isContractSigned
                     ? "apple-btn-primary"
                     : "bg-secondary/70 border border-border text-muted-foreground hover:bg-secondary"
                 }`}
               >
-                {isContractSigned ? (
+                {isSaving ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : isContractSigned ? (
                   <MessageCircle className="h-4 w-4" />
                 ) : (
                   <Lock className="h-4 w-4" />
                 )}
-                {copy.signature.confirmAndSendBtn[locale]}
+                {isSaving
+                  ? copy.signature.savingBtn[locale]
+                  : copy.signature.confirmAndSendBtn[locale]}
               </button>
             </div>
           </div>

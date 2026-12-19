@@ -983,9 +983,44 @@ export const AYLORA_UI_COPY = {
       en: "Terms accepted",
     },
     confirmAndSendBtn: {
-      ar: "تأكيد وإرسال (PDF + WhatsApp)",
-      fr: "Confirmer & Envoyer (PDF + WhatsApp)",
-      en: "Confirm & Send (PDF + WhatsApp)",
+      ar: "تأكيد وإرسال عبر WhatsApp (مع رابط العقد)",
+      fr: "Confirmer & Envoyer sur WhatsApp (avec lien)",
+      en: "Confirm & Send on WhatsApp (with link)",
+    },
+    savingBtn: {
+      ar: "جاري حفظ العقد وإنشاء الرابط...",
+      fr: "Enregistrement & création du lien...",
+      en: "Saving contract & generating link...",
+    },
+    saveError: {
+      ar: "تعذر حفظ العقد حالياً. يرجى المحاولة مرة أخرى.",
+      fr: "Impossible d'enregistrer le contrat. Veuillez réessayer.",
+      en: "Could not save the contract right now. Please try again.",
+    },
+    savedTitle: {
+      ar: "تم حفظ العقد الموقّع وإنشاء رابط خاص به بنجاح",
+      fr: "Contrat signé enregistré avec succès — lien unique prêt",
+      en: "Signed contract saved — unique direct link ready",
+    },
+    savedOpenLink: {
+      ar: "فتح العقد",
+      fr: "Ouvrir le contrat",
+      en: "Open contract",
+    },
+    savedCopyLink: {
+      ar: "نسخ الرابط",
+      fr: "Copier le lien",
+      en: "Copy link",
+    },
+    savedCopied: {
+      ar: "تم النسخ",
+      fr: "Copié",
+      en: "Copied",
+    },
+    savedOpenWhatsapp: {
+      ar: "إرسال الرابط عبر WhatsApp",
+      fr: "Envoyer le lien sur WhatsApp",
+      en: "Send link on WhatsApp",
     },
     lockedWarning: {
       ar: "يرجى إكمال الاسم الكامل، رقم الهاتف، التوقيع الإلكتروني، والموافقة على الشروط أولاً لتفعيل التحميل والإرسال.",
@@ -1006,7 +1041,7 @@ export function buildAyloraWhatsAppUrl(
   locale: AyloraLocale,
   quote: AyloraQuoteResult,
   collabEnabled: boolean,
-  client?: { name?: string; phone?: string }
+  client?: { name?: string; phone?: string; signedUrl?: string }
 ): string {
   const collabText = collabEnabled
     ? locale === "ar"
@@ -1023,6 +1058,7 @@ export function buildAyloraWhatsAppUrl(
   const domainText = `${quote.domain.label} ($${quote.domain.annualUsd}/${locale === "ar" ? "سنة" : locale === "fr" ? "an" : "yr"})`;
   const clientName = client?.name?.trim();
   const clientPhone = client?.phone?.trim();
+  const signedUrl = client?.signedUrl?.trim();
 
   let message: string;
   if (locale === "ar") {
@@ -1041,7 +1077,9 @@ export function buildAyloraWhatsAppUrl(
       "- مدة الإنجاز: 7 أيام (من تاريخ تسليم المحتوى)",
       "- الإقرار: أوافق على كافة بنود العرض والشروط المذكورة في العقد.",
       "",
-      "ملاحظة: سأقوم بإرفاق ملف العقد (PDF) المحفوظ في هذه المحادثة.",
+      ...(signedUrl
+        ? [`رابط العقد الموقّع (للمعاينة وتحميل PDF مباشرة):`, signedUrl]
+        : ["ملاحظة: سأقوم بإرفاق ملف العقد (PDF) المحفوظ في هذه المحادثة."]),
     ].join("\n");
   } else if (locale === "fr") {
     message = [
@@ -1059,7 +1097,9 @@ export function buildAyloraWhatsAppUrl(
       "- Délai : 7 jours (à compter de la réception du contenu)",
       "- Confirmation : J'accepte l'ensemble des clauses et conditions du contrat.",
       "",
-      "Note : Je joins le fichier PDF du contrat enregistré dans cette conversation.",
+      ...(signedUrl
+        ? ["Lien direct du contrat signé (consultation & PDF) :", signedUrl]
+        : ["Note : Je joins le fichier PDF du contrat enregistré dans cette conversation."]),
     ].join("\n");
   } else {
     message = [
@@ -1077,7 +1117,9 @@ export function buildAyloraWhatsAppUrl(
       "- Timeline: 7 days (from content handover)",
       "- Confirmation: I agree to all contract terms and conditions.",
       "",
-      "Note: I will attach the saved contract PDF file to this chat.",
+      ...(signedUrl
+        ? ["Direct link to signed contract (view & download PDF):", signedUrl]
+        : ["Note: I will attach the saved contract PDF file to this chat."]),
     ].join("\n");
   }
 

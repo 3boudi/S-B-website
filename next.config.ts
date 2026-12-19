@@ -54,6 +54,7 @@ const nextConfig: NextConfig = {
       { source: '/images/aylora-logo.png', headers: IMMUTABLE_CACHE },
       { source: '/aylora-contract', headers: NO_INDEX_HEADERS },
       { source: '/:locale/aylora-contract', headers: NO_INDEX_HEADERS },
+      { source: '/:locale/aylora-contract/signed/:path*', headers: NO_INDEX_HEADERS },
       { source: '/api/aylora-contract/:path*', headers: NO_INDEX_HEADERS },
     ];
   },

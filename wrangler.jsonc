@@ -46,5 +46,11 @@
     "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGsYf1h0JhPhxbCN",
     "APPWRITE_ENDPOINT": "https://cloud.appwrite.io/v1",
     "APPWRITE_PROJECT_ID": "6a37ee400009875b68b9"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "AYLORA_CONTRACTS",
+      "id": "8d68f5bcb3ec42feaefe3f39b323ea61"
+    }
+  ]
 }
