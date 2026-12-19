@@ -65,7 +65,22 @@ export const AYLORA_DESIGN_MID_PRICE_DA = 4000;
 export const AYLORA_DESIGN_PRO_PRICE_DA = 7000;
 export const AYLORA_FIRST_PAYMENT_PCT = 15;
 export const AYLORA_SECOND_PAYMENT_PCT = 85;
-export const AYLORA_WHATSAPP_NUMBER = "213782549228";
+export const AYLORA_WHATSAPP_NUMBER = "213660996754";
+
+export const AYLORA_PROVIDER = {
+  company: "Salon DZ Tech",
+  name: {
+    ar: "آية هيدوك",
+    fr: "Aya Hidouk",
+    en: "Aya Hidouk",
+  },
+  phone: "0655098701",
+  role: {
+    ar: "مُمثّلة مقدّم الخدمة",
+    fr: "Représentante du prestataire",
+    en: "Service Provider Representative",
+  },
+};
 
 export const AYLORA_COLLAB_OFFER = {
   creditDa: AYLORA_DESIGN_MID_PRICE_DA,
@@ -439,42 +454,81 @@ export const AYLORA_DOMAIN_OPTIONS: AyloraDomainOption[] = [
 
 export const AYLORA_TERMS: AyloraTermItem[] = [
   {
-    id: "scope-clarity",
+    id: "revisions-limit",
     title: {
-      ar: "نطاق واضح بسعر 20,000 DA",
-      fr: "Périmètre clair à 20,000 DA",
-      en: "Clear 20,000 DA scope",
+      ar: "حدّ التعديلات (جولتان فقط)",
+      fr: "Limite de révisions (2 cycles)",
+      en: "Revision Limit (2 Rounds Only)",
     },
     description: {
-      ar: "يشمل التصميم، كتالوج العرض، ونموذج الطلب إلى WhatsApp. لا يشمل لوحة تحكم، قاعدة بيانات، أو ربط Yalidine API (متاحة كترقية لاحقاً).",
-      fr: "Inclut design, catalogue vitrine et formulaire WhatsApp. Hors dashboard, base de données ou API Yalidine (évolutif plus tard).",
-      en: "Includes design, showcase catalog & WhatsApp order form. Excludes admin dashboard, database or Yalidine API (upgradable later).",
+      ar: "يتضمن العرض جولتي تعديل (2 Revisions) فقط خلال فترة المراجعة؛ وأي تعديل إضافي أو تغيير جذري بعد الموافقة يُحسب بتكلفة إضافية.",
+      fr: "L'offre inclut 2 séries de révisions uniquement pendant la validation ; tout ajout ou changement majeur après accord est facturé en supplément.",
+      en: "Includes 2 revision rounds during the review phase only; extra changes or major redesigns after approval are billed separately.",
+    },
+  },
+  {
+    id: "content-delivery",
+    title: {
+      ar: "تسليم المحتوى (حد أقصى 20 منتجاً)",
+      fr: "Livraison du contenu (max 20 produits)",
+      en: "Content Handover (Max 20 Products)",
+    },
+    description: {
+      ar: "يلتزم الزبون بتوفير الصور والأسعار قبل البدء (بحد أقصى 20 منتجاً في الباقة الأساسية)، وأي تأخير يمدد مدة الـ 7 أيام تلقائياً.",
+      fr: "Le client fournit photos et prix avant le démarrage (20 produits maximum inclus) ; tout retard prolonge automatiquement le délai de 7 jours.",
+      en: "Client provides photos and prices before kickoff (up to 20 products included); any delay automatically extends the 7-day timeline.",
+    },
+  },
+  {
+    id: "non-refundable-deposit",
+    title: {
+      ar: "الدفعة الأولى (15%) غير مسترجعة",
+      fr: "Acompte de 15% non remboursable",
+      en: "Non-Refundable 15% Deposit",
+    },
+    description: {
+      ar: "دفعة الانطلاق (15%) تغطي تكاليف العمل والتجهيز الأولي، وهي غير قابلة للاسترداد بعد الشروع في العمل.",
+      fr: "L'acompte de démarrage (15%) couvre les frais initiaux de conception et n'est pas remboursable une fois le travail lancé.",
+      en: "The 15% kickoff deposit covers initial setup and build effort and is non-refundable once work begins.",
     },
   },
   {
     id: "collab-rule",
     title: {
-      ar: "شروط ترقية Collab المجانية",
-      fr: "Conditions de l'offre Collab",
-      en: "Collab upgrade terms",
+      ar: "شرط عرض Collab (Design Mid مجاناً)",
+      fr: "Condition Collab (Design Mid offert)",
+      en: "Collab Condition (Design Mid FREE)",
     },
     description: {
-      ar: "يُمنح Design Mid مجاناً مقابل نشر Video Collab على Instagram + Facebook + TikTok مع Stories عند إطلاق الموقع.",
-      fr: "Le Design Mid est offert en échange d'une vidéo Collab sur Instagram + Facebook + TikTok + Stories au lancement.",
-      en: "Design Mid is granted free in exchange for a launch Video Collab on Instagram + Facebook + TikTok + Stories.",
+      ar: "الالتزام بنشر Video Collab على Instagram + Facebook + TikTok + Stories خلال 48 ساعة من التسليم وعدم حذفه لمدة 90 يوماً على الأقل، وإلا تُدفع قيمة الترقية (4,000 DA).",
+      fr: "Publication obligatoire de la vidéo Collab sur Instagram + Facebook + TikTok + Stories sous 48h et maintien 90 jours minimum, sinon le supplément (4,000 DA) est dû.",
+      en: "Must publish the Video Collab on Instagram + Facebook + TikTok + Stories within 48h and keep it live for at least 90 days; otherwise the 4,000 DA upgrade fee applies.",
     },
   },
   {
-    id: "transparent",
+    id: "delivery-on-payment",
     title: {
-      ar: "بدون مصاريف استضافة مخفية",
-      fr: "Zéro frais d'hébergement caché",
-      en: "Zero hidden hosting fees",
+      ar: "التسليم مقابل السداد الكامل",
+      fr: "Livraison finale contre solde (85%)",
+      en: "Final Handover Upon Payment",
     },
     description: {
-      ar: "الاستضافة مجانية بـ 0 DA. التكلفة الإضافية الوحيدة الاختيارية هي شراء اسم نطاق سنوي ($).",
-      fr: "Hébergement gratuit à 0 DA. Le seul coût annuel optionnel est le nom de domaine ($).",
-      en: "Hosting is 0 DA. The only optional recurring cost is an annual custom domain ($).",
+      ar: "يبقى الموقع على رابط المعاينة ولا يُسلّم نهائياً أو يُربط بالنطاق إلا بعد دفع الـ 85% المتبقية، مع حفظ حق العرض في معرض الأعمال (Portfolio).",
+      fr: "Le site reste en prévisualisation et n'est livré ni relié au domaine qu'après paiement des 85% restants, avec droit de présentation au portfolio.",
+      en: "Site stays on a preview link and is only transferred or connected to the domain after the remaining 85% is paid, reserving portfolio display rights.",
+    },
+  },
+  {
+    id: "maintenance-scope",
+    title: {
+      ar: "الصيانة وخارج النطاق",
+      fr: "Maintenance & hors périmètre",
+      en: "Maintenance & Out of Scope",
+    },
+    description: {
+      ar: "صيانة الأخطاء التقنية مجانية لمدة 30 يوماً بعد التسليم؛ وأي منتجات أو ميزات مستقبلية (لوحة تحكم، قاعدة بيانات، Yalidine API) تُحسب كخدمة مستقلة.",
+      fr: "Correction gratuite des bugs techniques pendant 30 jours après livraison ; toute fonction future (dashboard, base de données, API Yalidine) fait l'objet d'un devis séparé.",
+      en: "Free technical bug-fix support for 30 days post-delivery; future products or features (admin panel, database, Yalidine API) are quoted separately.",
     },
   },
 ];
@@ -812,6 +866,133 @@ export const AYLORA_UI_COPY = {
       en: "Terms & Agreement Details",
     },
   },
+  signature: {
+    sectionTitle: {
+      ar: "أطراف العقد والتوقيع الإلكتروني",
+      fr: "Parties au Contrat & Signature Électronique",
+      en: "Contract Parties & Electronic Signature",
+    },
+    sectionSubtitle: {
+      ar: "لتحميل العقد (PDF)، يُرجى كتابة الاسم الكامل ورقم الهاتف وإضافة التوقيع الإلكتروني أدناه.",
+      fr: "Pour télécharger le contrat (PDF), veuillez renseigner votre nom complet, votre téléphone et signer ci-dessous.",
+      en: "To download the contract (PDF), please enter your full name, phone number, and add your electronic signature below.",
+    },
+    party1Badge: {
+      ar: "الطرف الأول — مقدّم الخدمة",
+      fr: "Partie 1 — Prestataire",
+      en: "Party 1 — Service Provider",
+    },
+    party2Badge: {
+      ar: "الطرف الثاني — الزبون (AYLORA)",
+      fr: "Partie 2 — Client (AYLORA)",
+      en: "Party 2 — Client (AYLORA)",
+    },
+    fullNameLabel: {
+      ar: "الاسم الكامل",
+      fr: "Nom complet",
+      en: "Full name",
+    },
+    fullNamePlaceholder: {
+      ar: "اكتبي الاسم واللقب الكامل",
+      fr: "Entrez le nom et prénom complets",
+      en: "Enter full legal name",
+    },
+    phoneLabel: {
+      ar: "رقم الهاتف",
+      fr: "Numéro de téléphone",
+      en: "Phone number",
+    },
+    phonePlaceholder: {
+      ar: "05 / 06 / 07 XX XX XX XX",
+      fr: "05 / 06 / 07 XX XX XX XX",
+      en: "05 / 06 / 07 XX XX XX XX",
+    },
+    signatureLabel: {
+      ar: "التوقيع الإلكتروني",
+      fr: "Signature électronique",
+      en: "Electronic signature",
+    },
+    signaturePlaceholder: {
+      ar: "وقّعي هنا بالماوس أو بإصبعك",
+      fr: "Signez ici à la souris ou au doigt",
+      en: "Sign here with mouse or finger",
+    },
+    clearSignature: {
+      ar: "مسح التوقيع",
+      fr: "Effacer",
+      en: "Clear",
+    },
+    signedOk: {
+      ar: "تم تسجيل التوقيع الإلكتروني",
+      fr: "Signature électronique enregistrée",
+      en: "Electronic signature captured",
+    },
+    providerSignedNote: {
+      ar: "مُوقّع ومُعتمد إلكترونياً",
+      fr: "Signé et validé électroniquement",
+      en: "Electronically signed & verified",
+    },
+    dateLabel: {
+      ar: "التاريخ",
+      fr: "Date",
+      en: "Date",
+    },
+    downloadBtn: {
+      ar: "تحميل / طباعة العقد (PDF)",
+      fr: "Télécharger / Imprimer le contrat (PDF)",
+      en: "Download / Print Contract (PDF)",
+    },
+    lockedBtn: {
+      ar: "وقّعي العقد أولاً لتحميل PDF",
+      fr: "Signez d'abord pour télécharger le PDF",
+      en: "Sign first to download PDF",
+    },
+    missingHint: {
+      ar: "المطلوب لفتح التحميل:",
+      fr: "Requis pour débloquer le téléchargement :",
+      en: "Required to unlock download:",
+    },
+    reqName: {
+      ar: "الاسم الكامل",
+      fr: "Nom complet",
+      en: "Full name",
+    },
+    reqPhone: {
+      ar: "رقم هاتف صحيح",
+      fr: "Téléphone valide",
+      en: "Valid phone",
+    },
+    reqSig: {
+      ar: "التوقيع الإلكتروني",
+      fr: "Signature électronique",
+      en: "Electronic signature",
+    },
+    readyHint: {
+      ar: "تم توقيع العقد والموافقة على كافة الشروط — يمكنك الآن حفظ PDF وإرسال الموافقة عبر WhatsApp.",
+      fr: "Contrat signé et conditions acceptées — vous pouvez maintenant enregistrer le PDF et confirmer sur WhatsApp.",
+      en: "Contract signed and terms accepted — you can now save the PDF and confirm on WhatsApp.",
+    },
+    acceptTermsLabel: {
+      ar: "أوافق على كافة بنود العرض والشروط المذكورة أعلاه",
+      fr: "J'accepte l'ensemble des clauses et conditions mentionnées ci-dessus",
+      en: "I agree to all proposal terms and conditions stated above",
+    },
+    reqTerms: {
+      ar: "الموافقة على الشروط",
+      fr: "Accord sur les conditions",
+      en: "Terms accepted",
+    },
+    confirmAndSendBtn: {
+      ar: "تأكيد وإرسال (PDF + WhatsApp)",
+      fr: "Confirmer & Envoyer (PDF + WhatsApp)",
+      en: "Confirm & Send (PDF + WhatsApp)",
+    },
+    lockedWarning: {
+      ar: "يرجى إكمال الاسم الكامل، رقم الهاتف، التوقيع الإلكتروني، والموافقة على الشروط أولاً لتفعيل التحميل والإرسال.",
+      fr: "Veuillez compléter le nom complet, le téléphone, la signature électronique et accepter les conditions avant de continuer.",
+      en: "Please complete your full name, phone number, electronic signature, and accept the terms first to proceed.",
+    },
+  },
   footer: {
     note: {
       ar: "Salon DZ Tech × AYLORA — جميع المبالغ بالدينار الجزائري (DA) باستثناء رسوم النطاق السنوية الاختيارية ($).",
@@ -824,7 +1005,8 @@ export const AYLORA_UI_COPY = {
 export function buildAyloraWhatsAppUrl(
   locale: AyloraLocale,
   quote: AyloraQuoteResult,
-  collabEnabled: boolean
+  collabEnabled: boolean,
+  client?: { name?: string; phone?: string }
 ): string {
   const collabText = collabEnabled
     ? locale === "ar"
@@ -839,46 +1021,63 @@ export function buildAyloraWhatsAppUrl(
         : "No (without Collab offer)";
 
   const domainText = `${quote.domain.label} ($${quote.domain.annualUsd}/${locale === "ar" ? "سنة" : locale === "fr" ? "an" : "yr"})`;
+  const clientName = client?.name?.trim();
+  const clientPhone = client?.phone?.trim();
 
   let message: string;
   if (locale === "ar") {
     message = [
-      "السلام عليكم، أؤكد عرض موقع AYLORA:",
+      "السلام عليكم، أؤكد موافقتي الرسمية على عقد ومواصفات موقع AYLORA:",
+      ...(clientName ? [`- الاسم الكامل للموقّع: ${clientName}`] : []),
+      ...(clientPhone ? [`- رقم الهاتف: ${clientPhone}`] : []),
       `- القيمة الحقيقية: ${formatDa(quote.realValueDa)}`,
       `- تخفيض خاص: -${formatDa(quote.launchDiscountDa)} ← ${formatDa(quote.baseTotalDa)}`,
       `- مستوى التصميم: ${quote.designTier.title.ar}`,
       `- عرض Collab: ${collabText}`,
       `- الإجمالي الصافي: ${formatDa(quote.netTotalDa)}`,
-      `- الدفعة الأولى (15% عند البدء): ${formatDa(quote.firstPaymentDa)}`,
-      `- الدفعة الثانية (85% بعد الاستلام): ${formatDa(quote.secondPaymentDa)}`,
+      `- الدفعة الأولى (15% عند البدء — غير مسترجعة): ${formatDa(quote.firstPaymentDa)}`,
+      `- الدفعة الثانية (85% عند التسليم النهائي): ${formatDa(quote.secondPaymentDa)}`,
       `- النطاق المختار: ${domainText}`,
-      "- مدة الإنجاز: 7 أيام",
+      "- مدة الإنجاز: 7 أيام (من تاريخ تسليم المحتوى)",
+      "- الإقرار: أوافق على كافة بنود العرض والشروط المذكورة في العقد.",
+      "",
+      "ملاحظة: سأقوم بإرفاق ملف العقد (PDF) المحفوظ في هذه المحادثة.",
     ].join("\n");
   } else if (locale === "fr") {
     message = [
-      "Bonjour, je valide la proposition du site AYLORA :",
+      "Bonjour, je confirme officiellement mon accord pour le contrat du site AYLORA :",
+      ...(clientName ? [`- Nom complet du signataire : ${clientName}`] : []),
+      ...(clientPhone ? [`- Téléphone : ${clientPhone}`] : []),
       `- Valeur réelle : ${formatDa(quote.realValueDa)}`,
       `- Remise spéciale : -${formatDa(quote.launchDiscountDa)} → ${formatDa(quote.baseTotalDa)}`,
       `- Niveau de Design : ${quote.designTier.title.fr}`,
       `- Offre Collab : ${collabText}`,
       `- Total Net : ${formatDa(quote.netTotalDa)}`,
-      `- 1er versement (15% démarrage) : ${formatDa(quote.firstPaymentDa)}`,
-      `- 2e versement (85% livraison) : ${formatDa(quote.secondPaymentDa)}`,
+      `- 1er versement (15% démarrage — non remboursable) : ${formatDa(quote.firstPaymentDa)}`,
+      `- 2e versement (85% livraison finale) : ${formatDa(quote.secondPaymentDa)}`,
       `- Domaine choisi : ${domainText}`,
-      "- Délai : 7 jours",
+      "- Délai : 7 jours (à compter de la réception du contenu)",
+      "- Confirmation : J'accepte l'ensemble des clauses et conditions du contrat.",
+      "",
+      "Note : Je joins le fichier PDF du contrat enregistré dans cette conversation.",
     ].join("\n");
   } else {
     message = [
-      "Hello, I confirm the AYLORA website proposal:",
+      "Hello, I officially confirm my agreement to the AYLORA website contract:",
+      ...(clientName ? [`- Signer full name: ${clientName}`] : []),
+      ...(clientPhone ? [`- Phone: ${clientPhone}`] : []),
       `- Real value: ${formatDa(quote.realValueDa)}`,
       `- Special discount: -${formatDa(quote.launchDiscountDa)} → ${formatDa(quote.baseTotalDa)}`,
       `- Design tier: ${quote.designTier.title.en}`,
       `- Collab offer: ${collabText}`,
       `- Net Total: ${formatDa(quote.netTotalDa)}`,
-      `- First payment (15% kickoff): ${formatDa(quote.firstPaymentDa)}`,
-      `- Second payment (85% delivery): ${formatDa(quote.secondPaymentDa)}`,
+      `- First payment (15% kickoff — non-refundable): ${formatDa(quote.firstPaymentDa)}`,
+      `- Second payment (85% final handover): ${formatDa(quote.secondPaymentDa)}`,
       `- Selected domain: ${domainText}`,
-      "- Timeline: 7 days",
+      "- Timeline: 7 days (from content handover)",
+      "- Confirmation: I agree to all contract terms and conditions.",
+      "",
+      "Note: I will attach the saved contract PDF file to this chat.",
     ].join("\n");
   }
 

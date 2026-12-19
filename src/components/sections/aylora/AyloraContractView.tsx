@@ -6,16 +6,22 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  FileDown,
   Globe,
   Layers,
+  Lock,
   MessageCircle,
+  PenTool,
+  Phone,
   Printer,
   ShieldCheck,
   Sparkles,
+  User,
   Wallet,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import AyloraSignaturePad from "@/components/sections/aylora/AyloraSignaturePad";
 import {
   AYLORA_BASE_TOTAL_DA,
   AYLORA_COLLAB_OFFER,
@@ -23,6 +29,7 @@ import {
   AYLORA_DOMAIN_OPTIONS,
   AYLORA_LAUNCH_DISCOUNT_DA,
   AYLORA_MODULES,
+  AYLORA_PROVIDER,
   AYLORA_REAL_VALUE_DA,
   AYLORA_TERMS,
   AYLORA_TIMELINE_PHASES,
@@ -53,6 +60,27 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
   const [designTierId, setDesignTierId] = useState<DesignTierId>("simple");
   const [collabEnabled, setCollabEnabled] = useState<boolean>(false);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [clientName, setClientName] = useState<string>("");
+  const [clientPhone, setClientPhone] = useState<string>("");
+  const [signatureDataUrl, setSignatureDataUrl] = useState<string | null>(null);
+  const [termsAccepted, setTermsAccepted] = useState<boolean>(false);
+  const [signatureAttempted, setSignatureAttempted] = useState<boolean>(false);
+
+  const hasValidName = clientName.trim().length >= 3;
+  const phoneDigits = clientPhone.replace(/\D/g, "");
+  const hasValidPhone = phoneDigits.length >= 9;
+  const hasSignature = Boolean(signatureDataUrl);
+  const isContractSigned =
+    hasValidName && hasValidPhone && hasSignature && termsAccepted;
+
+  const contractDate = useMemo(() => {
+    const loc = locale === "ar" ? "ar-DZ" : locale === "fr" ? "fr-FR" : "en-GB";
+    return new Date().toLocaleDateString(loc, {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+  }, [locale]);
 
   const allFeatureIds = useMemo(
     () => AYLORA_MODULES.flatMap((mod) => mod.items.map((item) => item.id)),
@@ -71,8 +99,12 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
   );
 
   const whatsappUrl = useMemo(
-    () => buildAyloraWhatsAppUrl(locale, quote, collabEnabled),
-    [locale, quote, collabEnabled]
+    () =>
+      buildAyloraWhatsAppUrl(locale, quote, collabEnabled, {
+        name: clientName,
+        phone: clientPhone,
+      }),
+    [locale, quote, collabEnabled, clientName, clientPhone]
   );
 
   function toggleItem(id: string) {
@@ -100,8 +132,31 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
     });
   }
 
+  function scrollToSignatureWithWarning() {
+    setSignatureAttempted(true);
+    document
+      .getElementById("aylora-signature")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   function handlePrint() {
+    if (!isContractSigned) {
+      scrollToSignatureWithWarning();
+      return;
+    }
     window.print();
+  }
+
+  function handleConfirmAndSend() {
+    if (!isContractSigned) {
+      scrollToSignatureWithWarning();
+      return;
+    }
+    // Open WhatsApp first so the print dialog doesn't block the popup
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setTimeout(() => {
+      window.print();
+    }, 250);
   }
 
   return (
@@ -165,7 +220,11 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
               aria-label={copy.header.pdf[locale]}
               className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border border-border bg-background text-xs font-medium text-foreground hover:bg-accent transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Printer className="h-3.5 w-3.5" />
+              {isContractSigned ? (
+                <Printer className="h-3.5 w-3.5 text-[#16a34a] dark:text-[#25d366]" />
+              ) : (
+                <Lock className="h-3.5 w-3.5 text-muted-foreground" />
+              )}
               {copy.header.pdf[locale]}
             </button>
           </div>
@@ -853,23 +912,43 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
 
                 {/* Action Buttons */}
                 <div className="space-y-2.5 pt-1 print:hidden">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full h-12 rounded-xl apple-btn-primary font-semibold text-sm flex items-center justify-center gap-2"
+                  <button
+                    type="button"
+                    onClick={handleConfirmAndSend}
+                    className={`w-full h-12 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                      isContractSigned
+                        ? "apple-btn-primary"
+                        : "bg-white/10 hover:bg-white/15 border border-white/20 text-white/85"
+                    }`}
                   >
-                    <MessageCircle className="h-4 w-4" />
-                    {copy.receipt.whatsappCta[locale]}
-                  </a>
+                    {isContractSigned ? (
+                      <MessageCircle className="h-4 w-4" />
+                    ) : (
+                      <Lock className="h-4 w-4" />
+                    )}
+                    {copy.signature.confirmAndSendBtn[locale]}
+                  </button>
 
                   <button
                     type="button"
                     onClick={handlePrint}
-                    className="w-full h-11 rounded-xl border border-white/20 bg-transparent hover:bg-white/8 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className={`w-full h-11 rounded-xl border font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                      isContractSigned
+                        ? "border-[#25d366]/60 bg-[#25d366]/15 hover:bg-[#25d366]/25 text-[#25d366]"
+                        : "border-white/20 bg-transparent hover:bg-white/8 text-white/85"
+                    }`}
                   >
-                    <Printer className="h-4 w-4" />
-                    {copy.receipt.printCta[locale]}
+                    {isContractSigned ? (
+                      <>
+                        <FileDown className="h-4 w-4" />
+                        {copy.signature.downloadBtn[locale]}
+                      </>
+                    ) : (
+                      <>
+                        <Lock className="h-4 w-4" />
+                        {copy.signature.lockedBtn[locale]}
+                      </>
+                    )}
                   </button>
                 </div>
               </div>
@@ -900,6 +979,322 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
           </div>
         </section>
 
+        {/* 6. Contract Parties & Electronic Signature (unlocks PDF download) */}
+        <section
+          id="aylora-signature"
+          className="aylora-surface rounded-[22px] sm:rounded-[26px] p-5 sm:p-8 scroll-mt-24 print:rounded-xl print:p-5 print:break-inside-avoid"
+        >
+          <div className="mb-6">
+            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+              <PenTool className="h-5 w-5 text-[#25d366] shrink-0" />
+              {copy.signature.sectionTitle[locale]}
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1 print:hidden">
+              {copy.signature.sectionSubtitle[locale]}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 print:grid-cols-2 print:gap-4">
+            {/* Party 1: Salon DZ Tech (Aya Hidouk) */}
+            <div className="rounded-2xl border border-[#25d366]/30 bg-[#25d366]/5 p-5 flex flex-col justify-between gap-5">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#25d366]/15 text-[#128c7e] dark:text-[#25d366] text-[11px] font-semibold">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    {copy.signature.party1Badge[locale]}
+                  </span>
+                  <span className="text-[11px] font-mono text-muted-foreground">
+                    {contractDate}
+                  </span>
+                </div>
+
+                <div className="space-y-2.5 text-sm">
+                  <div className="flex items-center gap-2.5">
+                    <img
+                      src="/logo.png"
+                      alt="Salon DZ Tech"
+                      className="h-9 w-9 rounded-[9px] object-cover shrink-0"
+                    />
+                    <div>
+                      <p className="font-bold text-foreground">
+                        {AYLORA_PROVIDER.company}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {AYLORA_PROVIDER.role[locale]}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-border bg-background/80 p-3.5 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <User className="h-3.5 w-3.5" />
+                        {copy.signature.fullNameLabel[locale]}
+                      </span>
+                      <span className="font-bold text-foreground">
+                        {AYLORA_PROVIDER.name[locale]}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/70">
+                      <span className="text-xs text-muted-foreground flex items-center gap-1.5">
+                        <Phone className="h-3.5 w-3.5" />
+                        {copy.signature.phoneLabel[locale]}
+                      </span>
+                      <a
+                        href={`tel:${AYLORA_PROVIDER.phone}`}
+                        dir="ltr"
+                        className="font-mono font-bold text-[#128c7e] dark:text-[#25d366] hover:underline"
+                      >
+                        {AYLORA_PROVIDER.phone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Electronic Stamp / Signature for Provider */}
+              <div className="rounded-xl border border-dashed border-[#25d366]/45 bg-white dark:bg-[#0d1511] p-4 flex flex-col items-center justify-center gap-1.5 min-h-[120px]">
+                <svg
+                  viewBox="0 0 240 60"
+                  aria-label="Aya Hidouk signature"
+                  className="h-12 w-auto text-[#128c7e] dark:text-[#25d366]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M18 44 C26 14, 34 14, 42 42 C32 34, 22 34, 15 36" />
+                  <path d="M46 28 C48 40, 54 42, 60 28 C58 46, 52 54, 44 50" />
+                  <path d="M68 40 C66 26, 80 26, 78 40 C84 39, 90 36, 94 34" />
+                  <path d="M110 18 L108 44 M126 18 L124 44 M109 32 L125 31" />
+                  <path d="M135 28 L134 42 M136 22 L136 22.5" />
+                  <path d="M158 18 L156 42 C146 44, 142 30, 156 28" />
+                  <path d="M166 35 C166 26, 178 26, 178 35 C178 42, 166 42, 166 35 Z" />
+                  <path d="M186 28 C186 42, 198 42, 198 28" />
+                  <path d="M206 18 L205 42 M218 26 L207 35 L220 42" />
+                  <path d="M22 50 C85 46, 155 48, 222 45" strokeWidth="1.5" opacity="0.65" />
+                </svg>
+                <span className="text-[11px] font-medium text-[#128c7e] dark:text-[#25d366]">
+                  {AYLORA_PROVIDER.name[locale]} — {copy.signature.providerSignedNote[locale]}
+                </span>
+              </div>
+            </div>
+
+            {/* Party 2: Client (AYLORA) */}
+            <div className="rounded-2xl border border-border bg-background/60 p-5 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary text-foreground text-[11px] font-semibold">
+                  <User className="h-3.5 w-3.5 text-[#25d366]" />
+                  {copy.signature.party2Badge[locale]}
+                </span>
+                <span className="text-[11px] font-mono text-muted-foreground">
+                  {copy.signature.dateLabel[locale]}: {contractDate}
+                </span>
+              </div>
+
+              {/* Full Name */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="aylora-client-name"
+                  className="text-xs font-semibold text-foreground flex items-center gap-1.5"
+                >
+                  <User className="h-3.5 w-3.5 text-muted-foreground" />
+                  {copy.signature.fullNameLabel[locale]} *
+                </label>
+                <input
+                  id="aylora-client-name"
+                  type="text"
+                  value={clientName}
+                  onChange={(e) => setClientName(e.target.value)}
+                  placeholder={copy.signature.fullNamePlaceholder[locale]}
+                  className={`w-full h-11 rounded-xl border bg-background px-3.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 transition-all print:border-neutral-300 ${
+                    signatureAttempted && !hasValidName
+                      ? "border-destructive focus:ring-destructive/25"
+                      : "border-border focus:border-[#25d366] focus:ring-[#25d366]/25"
+                  }`}
+                />
+              </div>
+
+              {/* Phone Number */}
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="aylora-client-phone"
+                  className="text-xs font-semibold text-foreground flex items-center gap-1.5"
+                >
+                  <Phone className="h-3.5 w-3.5 text-muted-foreground" />
+                  {copy.signature.phoneLabel[locale]} *
+                </label>
+                <input
+                  id="aylora-client-phone"
+                  type="tel"
+                  inputMode="tel"
+                  dir="ltr"
+                  value={clientPhone}
+                  onChange={(e) => setClientPhone(e.target.value)}
+                  placeholder={copy.signature.phonePlaceholder[locale]}
+                  className={`w-full h-11 rounded-xl border bg-background px-3.5 text-base sm:text-sm font-mono text-foreground placeholder:font-sans placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 transition-all print:border-neutral-300 ${
+                    signatureAttempted && !hasValidPhone
+                      ? "border-destructive focus:ring-destructive/25"
+                      : "border-border focus:border-[#25d366] focus:ring-[#25d366]/25"
+                  }`}
+                />
+              </div>
+
+              {/* Electronic Signature Pad */}
+              <div className="space-y-1.5">
+                <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                  <PenTool className="h-3.5 w-3.5 text-muted-foreground" />
+                  {copy.signature.signatureLabel[locale]} *
+                </span>
+
+                <div className="print:hidden">
+                  <AyloraSignaturePad
+                    value={signatureDataUrl}
+                    onChange={setSignatureDataUrl}
+                    placeholder={copy.signature.signaturePlaceholder[locale]}
+                    clearLabel={copy.signature.clearSignature[locale]}
+                    signedLabel={copy.signature.signedOk[locale]}
+                  />
+                </div>
+
+                {/* Print-only exported signature image */}
+                <div className="hidden print:flex items-center justify-center rounded-xl border border-neutral-300 bg-white h-[110px] p-2">
+                  {signatureDataUrl ? (
+                    <img
+                      src={signatureDataUrl}
+                      alt={clientName || "Client signature"}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mandatory Terms Acceptance Checkbox */}
+          <div className="mt-5">
+            <label
+              htmlFor="aylora-accept-terms"
+              className={`flex items-start gap-3 p-4 rounded-2xl border transition-all cursor-pointer select-none ${
+                termsAccepted
+                  ? "border-[#25d366] bg-[#25d366]/8 ring-1 ring-[#25d366]/25"
+                  : signatureAttempted
+                    ? "border-destructive bg-destructive/5 ring-1 ring-destructive/25"
+                    : "border-border bg-background/70 hover:border-foreground/25"
+              }`}
+            >
+              <input
+                id="aylora-accept-terms"
+                type="checkbox"
+                checked={termsAccepted}
+                onChange={(e) => setTermsAccepted(e.target.checked)}
+                className="sr-only"
+              />
+              <span
+                className={`mt-0.5 h-5 w-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                  termsAccepted
+                    ? "bg-[#25d366] border-[#25d366] text-white"
+                    : "border-muted-foreground/45 bg-background"
+                }`}
+              >
+                {termsAccepted && <Check className="h-3.5 w-3.5" strokeWidth={2.75} />}
+              </span>
+              <span className="text-xs sm:text-sm font-semibold text-foreground leading-relaxed">
+                {copy.signature.acceptTermsLabel[locale]}
+              </span>
+            </label>
+          </div>
+
+          {/* Warning Banner when trying to print/confirm before completing */}
+          {signatureAttempted && !isContractSigned && (
+            <p
+              role="alert"
+              className="mt-4 text-xs font-medium text-destructive bg-destructive/8 border border-destructive/25 rounded-xl px-4 py-2.5 print:hidden"
+            >
+              {copy.signature.lockedWarning[locale]}
+            </p>
+          )}
+
+          {/* Checklist + Unlockable PDF & Confirm/Send Buttons */}
+          <div className="mt-5 pt-5 border-t border-border/80 flex flex-col gap-4 print:hidden">
+            <div className="space-y-2">
+              {isContractSigned ? (
+                <p className="text-xs sm:text-sm font-medium text-[#128c7e] dark:text-[#25d366] flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  {copy.signature.readyHint[locale]}
+                </p>
+              ) : (
+                <>
+                  <p className="text-xs font-semibold text-muted-foreground">
+                    {copy.signature.missingHint[locale]}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {[
+                      { ok: hasValidName, label: copy.signature.reqName[locale] },
+                      { ok: hasValidPhone, label: copy.signature.reqPhone[locale] },
+                      { ok: hasSignature, label: copy.signature.reqSig[locale] },
+                      { ok: termsAccepted, label: copy.signature.reqTerms[locale] },
+                    ].map((req) => (
+                      <span
+                        key={req.label}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                          req.ok
+                            ? "bg-[#25d366]/12 border-[#25d366]/30 text-[#128c7e] dark:text-[#25d366]"
+                            : "bg-secondary/60 border-border text-muted-foreground"
+                        }`}
+                      >
+                        {req.ok ? (
+                          <Check className="h-3 w-3" strokeWidth={2.75} />
+                        ) : (
+                          <Lock className="h-3 w-3" />
+                        )}
+                        {req.label}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <button
+                type="button"
+                onClick={handlePrint}
+                className={`h-12 px-5 rounded-xl border font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                  isContractSigned
+                    ? "border-[#25d366]/50 bg-[#25d366]/10 hover:bg-[#25d366]/20 text-[#128c7e] dark:text-[#25d366]"
+                    : "border-border bg-secondary/50 text-muted-foreground hover:bg-secondary"
+                }`}
+              >
+                {isContractSigned ? (
+                  <FileDown className="h-4 w-4" />
+                ) : (
+                  <Lock className="h-4 w-4" />
+                )}
+                {copy.signature.downloadBtn[locale]}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleConfirmAndSend}
+                className={`flex-1 h-12 px-6 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                  isContractSigned
+                    ? "apple-btn-primary"
+                    : "bg-secondary/70 border border-border text-muted-foreground hover:bg-secondary"
+                }`}
+              >
+                {isContractSigned ? (
+                  <MessageCircle className="h-4 w-4" />
+                ) : (
+                  <Lock className="h-4 w-4" />
+                )}
+                {copy.signature.confirmAndSendBtn[locale]}
+              </button>
+            </div>
+          </div>
+        </section>
+
         {/* Minimal Footer */}
         <footer className="pt-2 pb-4 text-center text-xs text-muted-foreground border-t border-border/60">
           {copy.footer.note[locale]}
@@ -920,15 +1315,22 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
               {formatDa(quote.netTotalDa)}
             </p>
           </div>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 h-10 px-4 rounded-xl apple-btn-primary text-xs font-semibold inline-flex items-center gap-1.5"
+          <button
+            type="button"
+            onClick={handleConfirmAndSend}
+            className={`shrink-0 h-10 px-3.5 sm:px-4 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all ${
+              isContractSigned
+                ? "apple-btn-primary"
+                : "bg-secondary border border-border text-foreground"
+            }`}
           >
-            <MessageCircle className="h-3.5 w-3.5" />
-            {copy.receipt.whatsappCta[locale]}
-          </a>
+            {isContractSigned ? (
+              <MessageCircle className="h-3.5 w-3.5" />
+            ) : (
+              <Lock className="h-3.5 w-3.5 text-muted-foreground" />
+            )}
+            <span>{copy.receipt.whatsappCta[locale]}</span>
+          </button>
         </div>
       </div>
     </div>
