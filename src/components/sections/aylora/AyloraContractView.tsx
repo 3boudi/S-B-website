@@ -21,7 +21,9 @@ import {
   AYLORA_COLLAB_OFFER,
   AYLORA_DESIGN_TIERS,
   AYLORA_DOMAIN_OPTIONS,
+  AYLORA_LAUNCH_DISCOUNT_DA,
   AYLORA_MODULES,
+  AYLORA_REAL_VALUE_DA,
   AYLORA_TERMS,
   AYLORA_TIMELINE_PHASES,
   AYLORA_UI_COPY,
@@ -112,13 +114,11 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
         <div className="mx-auto max-w-6xl apple-glass-prominent rounded-2xl px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
           {/* Brand Lockup */}
           <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink">
-            <div className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-xl bg-[#25d366] flex items-center justify-center shadow-sm">
-              <img
-                src="/logo.png"
-                alt="Salon DZ Tech"
-                className="h-5 w-5 sm:h-6 sm:w-6 object-contain brightness-0 invert"
-              />
-            </div>
+            <img
+              src="/logo.png"
+              alt="Salon DZ Tech"
+              className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-[8px] sm:rounded-[9px] shadow-xs object-cover"
+            />
             <span className="hidden md:inline text-sm font-semibold tracking-tight text-foreground whitespace-nowrap">
               Salon DZ Tech
             </span>
@@ -204,17 +204,28 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
           {/* 3 Balanced KPI Columns */}
           <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-border border-t border-border pt-5 sm:pt-6">
             <div className="py-3 sm:py-1 sm:px-4">
-              <p className="text-xs text-muted-foreground mb-1.5">
+              <p className="text-xs text-muted-foreground mb-1">
                 {copy.hero.kpiTotal[locale]}
               </p>
+              <div className="flex items-baseline justify-center gap-2 flex-wrap">
+                <span
+                  dir="ltr"
+                  className="text-sm sm:text-base font-mono text-muted-foreground line-through tabular-nums"
+                >
+                  {formatDa(AYLORA_REAL_VALUE_DA)}
+                </span>
+                <p
+                  dir="ltr"
+                  className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-foreground tabular-nums"
+                >
+                  {formatDa(AYLORA_BASE_TOTAL_DA)}
+                </p>
+              </div>
               <p
-                dir="ltr"
-                className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-foreground tabular-nums"
+                dir={isRtl ? "rtl" : "ltr"}
+                className="inline-flex items-center mt-1.5 px-2 py-0.5 rounded-full bg-[#25d366]/12 border border-[#25d366]/25 text-[10px] sm:text-[11px] font-semibold text-[#128c7e] dark:text-[#25d366]"
               >
-                {formatDa(AYLORA_BASE_TOTAL_DA)}
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-1">
-                {copy.hero.kpiTotalSub[locale]}
+                {copy.hero.kpiDiscountBadge[locale]}
               </p>
             </div>
             <div className="py-3 sm:py-1 sm:px-4">
@@ -292,12 +303,20 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                         {mod.subtitle[locale]}
                       </p>
                     </div>
-                    <span
-                      dir="ltr"
-                      className="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-[#25d366]/12 border border-[#25d366]/25 text-[#128c7e] dark:text-[#25d366] font-mono text-xs sm:text-sm font-bold tabular-nums"
-                    >
-                      {formatDa(mod.totalDa)}
-                    </span>
+                    <div className="shrink-0 flex flex-col items-end gap-1">
+                      <span
+                        dir="ltr"
+                        className="text-[11px] font-mono text-muted-foreground line-through tabular-nums"
+                      >
+                        {formatDa(mod.realTotalDa)}
+                      </span>
+                      <span
+                        dir="ltr"
+                        className="inline-flex items-center px-3 py-1 rounded-full bg-[#25d366]/12 border border-[#25d366]/25 text-[#128c7e] dark:text-[#25d366] font-mono text-xs sm:text-sm font-bold tabular-nums"
+                      >
+                        {formatDa(mod.totalDa)}
+                      </span>
+                    </div>
                   </div>
 
                   <ul className="space-y-1">
@@ -321,7 +340,13 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                             <span className="shrink-0 flex items-center gap-1.5 pt-0.5 sm:pt-0">
                               <span
                                 dir="ltr"
-                                className="font-mono text-xs sm:text-[13px] font-semibold text-foreground/90 tabular-nums"
+                                className="font-mono text-[11px] text-muted-foreground/80 line-through tabular-nums"
+                              >
+                                {formatDa(item.realPriceDa)}
+                              </span>
+                              <span
+                                dir="ltr"
+                                className="font-mono text-xs sm:text-[13px] font-semibold text-foreground/95 tabular-nums"
                               >
                                 {formatDa(item.priceDa)}
                               </span>
@@ -357,15 +382,13 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
               dir="ltr"
               className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-muted-foreground tabular-nums"
             >
-              <span>8,000</span>
-              <span>+</span>
-              <span>5,000</span>
-              <span>+</span>
-              <span>5,000</span>
-              <span>+</span>
-              <span>2,000</span>
+              <span className="line-through">{formatDa(AYLORA_REAL_VALUE_DA)}</span>
+              <span>−</span>
+              <span className="text-[#16a34a] dark:text-[#25d366] font-semibold">
+                {formatDa(AYLORA_LAUNCH_DISCOUNT_DA)}
+              </span>
               <span>=</span>
-              <span className="font-bold text-foreground px-2.5 py-0.5 rounded-full bg-[#25d366]/12 border border-[#25d366]/25 text-[#128c7e] dark:text-[#25d366]">
+              <span className="font-bold px-2.5 py-0.5 rounded-full bg-[#25d366]/12 border border-[#25d366]/25 text-[#128c7e] dark:text-[#25d366]">
                 {formatDa(AYLORA_BASE_TOTAL_DA)}
               </span>
             </div>
@@ -719,7 +742,26 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                 {/* Price Breakdown */}
                 <div className="space-y-2.5 text-sm">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-white/75 print:text-neutral-600">
+                    <span className="text-white/60 print:text-neutral-500">
+                      {copy.receipt.realValueLabel[locale]}
+                    </span>
+                    <span
+                      dir="ltr"
+                      className="font-mono text-white/60 print:text-neutral-500 line-through tabular-nums"
+                    >
+                      {formatDa(quote.realValueDa)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 text-[#25d366]">
+                    <span>{copy.receipt.launchDiscountLabel[locale]}</span>
+                    <span dir="ltr" className="font-mono font-semibold tabular-nums">
+                      -{formatDa(quote.launchDiscountDa)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 pt-1.5 border-t border-white/10 print:border-neutral-200">
+                    <span className="text-white/80 print:text-neutral-700">
                       {copy.receipt.baseProject[locale]}
                     </span>
                     <span dir="ltr" className="font-mono font-semibold tabular-nums">

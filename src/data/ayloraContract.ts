@@ -13,6 +13,7 @@ export interface AyloraFeatureItem {
   id: string;
   label: LocalizedText;
   detail: LocalizedText;
+  realPriceDa: number;
   priceDa: number;
 }
 
@@ -21,6 +22,7 @@ export interface AyloraModule {
   id: string;
   title: LocalizedText;
   subtitle: LocalizedText;
+  realTotalDa: number;
   totalDa: number;
   items: AyloraFeatureItem[];
 }
@@ -56,7 +58,9 @@ export interface AyloraTermItem {
   description: LocalizedText;
 }
 
+export const AYLORA_REAL_VALUE_DA = 33000;
 export const AYLORA_BASE_TOTAL_DA = 20000;
+export const AYLORA_LAUNCH_DISCOUNT_DA = AYLORA_REAL_VALUE_DA - AYLORA_BASE_TOTAL_DA; // 13,000 DA
 export const AYLORA_DESIGN_MID_PRICE_DA = 4000;
 export const AYLORA_DESIGN_PRO_PRICE_DA = 7000;
 export const AYLORA_FIRST_PAYMENT_PCT = 15;
@@ -96,6 +100,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
       fr: "Interface élégante, rapide et responsive mobile/desktop en AR / FR",
       en: "Clean, fast responsive storefront for mobile & desktop in AR / FR",
     },
+    realTotalDa: 13000,
     totalDa: 8000,
     items: [
       {
@@ -110,6 +115,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
           fr: "Harmonie typographique et colorimétrique avec support arabe (RTL) et français (LTR) optimisé mobile.",
           en: "Cohesive colors and typography with native Arabic (RTL) and French (LTR) mobile ergonomics.",
         },
+        realPriceDa: 9000,
         priceDa: 5000,
       },
       {
@@ -124,6 +130,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
           fr: "Mise en avant claire de l'identité AYLORA, des atouts et d'un accès direct au catalogue.",
           en: "Clear presentation of AYLORA's identity, highlights, and direct catalog action.",
         },
+        realPriceDa: 4000,
         priceDa: 3000,
       },
     ],
@@ -141,6 +148,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
       fr: "Présentation claire des articles, prix, photos et catégories",
       en: "Structured display of products, prices, photos, and categories",
     },
+    realTotalDa: 8000,
     totalDa: 5000,
     items: [
       {
@@ -155,6 +163,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
           fr: "Fiches produits rapides avec filtrage par catégorie pour faciliter le choix client.",
           en: "Fast-loading product cards with category filtering for effortless browsing.",
         },
+        realPriceDa: 5000,
         priceDa: 3000,
       },
       {
@@ -169,6 +178,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
           fr: "Sélection des variantes disponibles (taille, couleur, description) avant commande.",
           en: "Select available options (size, color, description) right before ordering.",
         },
+        realPriceDa: 3000,
         priceDa: 2000,
       },
     ],
@@ -186,6 +196,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
       fr: "Le client remplit le formulaire et la commande part formatée sur WhatsApp",
       en: "Customers fill the form and the formatted order sends straight to WhatsApp",
     },
+    realTotalDa: 8500,
     totalDa: 5000,
     items: [
       {
@@ -200,6 +211,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
           fr: "Validation automatique du numéro et des champs requis avec choix Stop-Desk ou Domicile.",
           en: "Automatic phone/field validation with Stop-Desk or home delivery selection.",
         },
+        realPriceDa: 6000,
         priceDa: 3000,
       },
       {
@@ -214,6 +226,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
           fr: "Au clic, WhatsApp s'ouvre avec un récapitulatif propre : article, options, quantité, prix et client.",
           en: "On submit, WhatsApp opens with a structured summary: item, options, qty, total & customer info.",
         },
+        realPriceDa: 2500,
         priceDa: 2000,
       },
     ],
@@ -231,6 +244,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
       fr: "Site rapide et sécurisé prêt pour vos liens Instagram, TikTok & Facebook",
       en: "Fast, secure site ready for Instagram, TikTok & Facebook traffic",
     },
+    realTotalDa: 3500,
     totalDa: 2000,
     items: [
       {
@@ -245,6 +259,7 @@ export const AYLORA_MODULES: AyloraModule[] = [
           fr: "Connexion HTTPS sécurisée et chargement rapide pour maximiser la conversion.",
           en: "Full HTTPS security and fast load times to convert social media visitors.",
         },
+        realPriceDa: 3500,
         priceDa: 2000,
       },
     ],
@@ -465,6 +480,8 @@ export const AYLORA_TERMS: AyloraTermItem[] = [
 ];
 
 export interface AyloraQuoteResult {
+  realValueDa: number;
+  launchDiscountDa: number;
   baseTotalDa: number;
   designTier: AyloraDesignTier;
   designUpgradeDa: number;
@@ -501,6 +518,8 @@ export function calculateAyloraQuote(params: {
   const secondPaymentDa = netTotalDa - firstPaymentDa;
 
   return {
+    realValueDa: AYLORA_REAL_VALUE_DA,
+    launchDiscountDa: AYLORA_LAUNCH_DISCOUNT_DA,
     baseTotalDa: AYLORA_BASE_TOTAL_DA,
     designTier,
     designUpgradeDa,
@@ -548,14 +567,19 @@ export const AYLORA_UI_COPY = {
       en: "A refined, responsive storefront showcasing AYLORA products with an order form sent straight to WhatsApp.",
     },
     kpiTotal: {
-      ar: "السعر الأساسي (Design Simple)",
-      fr: "Prix de base (Design Simple)",
-      en: "Base Price (Design Simple)",
+      ar: "السعر المخفّض (Design Simple)",
+      fr: "Prix réduit (Design Simple)",
+      en: "Special Offer (Design Simple)",
+    },
+    kpiDiscountBadge: {
+      ar: "تخفيض خاص -13,000 DA (-39%)",
+      fr: "Remise spéciale -13,000 DA (-39%)",
+      en: "Special discount -13,000 DA (-39%)",
     },
     kpiTotalSub: {
-      ar: "تصميم + كتالوج + فورم WhatsApp",
-      fr: "Design + Catalogue + Form WhatsApp",
-      en: "Design + Catalog + WhatsApp Form",
+      ar: "القيمة الحقيقية 33,000 DA — خُفّضت إلى 20,000 DA",
+      fr: "Valeur réelle 33,000 DA — ramenée à 20,000 DA",
+      en: "Real value 33,000 DA — lowered to 20,000 DA",
     },
     kpiCollab: {
       ar: "ميزة عرض Collab",
@@ -610,9 +634,9 @@ export const AYLORA_UI_COPY = {
       en: "Collapse all",
     },
     ledgerProofLabel: {
-      ar: "مجموع الباقة الأساسية",
-      fr: "Total de l'offre de base",
-      en: "Base package total",
+      ar: "القيمة الحقيقية ← بعد التخفيض الخاص",
+      fr: "Valeur réelle → après remise spéciale",
+      en: "Real value → after special discount",
     },
   },
   timeline: {
@@ -715,10 +739,20 @@ export const AYLORA_UI_COPY = {
       fr: "Récapitulatif Final — AYLORA",
       en: "Final Summary — AYLORA",
     },
+    realValueLabel: {
+      ar: "السعر الحقيقي في السوق",
+      fr: "Valeur réelle du projet",
+      en: "Real market value",
+    },
+    launchDiscountLabel: {
+      ar: "تخفيض خاص لعلامة AYLORA",
+      fr: "Remise spéciale AYLORA",
+      en: "Special AYLORA discount",
+    },
     baseProject: {
-      ar: "الباقة الأساسية (Design Simple)",
-      fr: "Offre de base (Design Simple)",
-      en: "Base Package (Design Simple)",
+      ar: "الباقة الأساسية بعد التخفيض",
+      fr: "Offre de base après remise",
+      en: "Discounted base package",
     },
     designUpgrade: {
       ar: "ترقية التصميم",
@@ -810,7 +844,8 @@ export function buildAyloraWhatsAppUrl(
   if (locale === "ar") {
     message = [
       "السلام عليكم، أؤكد عرض موقع AYLORA:",
-      `- الباقة الأساسية: ${formatDa(quote.baseTotalDa)}`,
+      `- القيمة الحقيقية: ${formatDa(quote.realValueDa)}`,
+      `- تخفيض خاص: -${formatDa(quote.launchDiscountDa)} ← ${formatDa(quote.baseTotalDa)}`,
       `- مستوى التصميم: ${quote.designTier.title.ar}`,
       `- عرض Collab: ${collabText}`,
       `- الإجمالي الصافي: ${formatDa(quote.netTotalDa)}`,
@@ -822,7 +857,8 @@ export function buildAyloraWhatsAppUrl(
   } else if (locale === "fr") {
     message = [
       "Bonjour, je valide la proposition du site AYLORA :",
-      `- Offre de base : ${formatDa(quote.baseTotalDa)}`,
+      `- Valeur réelle : ${formatDa(quote.realValueDa)}`,
+      `- Remise spéciale : -${formatDa(quote.launchDiscountDa)} → ${formatDa(quote.baseTotalDa)}`,
       `- Niveau de Design : ${quote.designTier.title.fr}`,
       `- Offre Collab : ${collabText}`,
       `- Total Net : ${formatDa(quote.netTotalDa)}`,
@@ -834,7 +870,8 @@ export function buildAyloraWhatsAppUrl(
   } else {
     message = [
       "Hello, I confirm the AYLORA website proposal:",
-      `- Base package: ${formatDa(quote.baseTotalDa)}`,
+      `- Real value: ${formatDa(quote.realValueDa)}`,
+      `- Special discount: -${formatDa(quote.launchDiscountDa)} → ${formatDa(quote.baseTotalDa)}`,
       `- Design tier: ${quote.designTier.title.en}`,
       `- Collab offer: ${collabText}`,
       `- Net Total: ${formatDa(quote.netTotalDa)}`,
