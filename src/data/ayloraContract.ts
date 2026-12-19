@@ -63,8 +63,8 @@ export const AYLORA_BASE_TOTAL_DA = 20000;
 export const AYLORA_LAUNCH_DISCOUNT_DA = AYLORA_REAL_VALUE_DA - AYLORA_BASE_TOTAL_DA; // 13,000 DA
 export const AYLORA_DESIGN_MID_PRICE_DA = 4000;
 export const AYLORA_DESIGN_PRO_PRICE_DA = 7000;
-export const AYLORA_FIRST_PAYMENT_PCT = 15;
-export const AYLORA_SECOND_PAYMENT_PCT = 85;
+export const AYLORA_FIRST_PAYMENT_PCT = 30;
+export const AYLORA_SECOND_PAYMENT_PCT = 70;
 export const AYLORA_WHATSAPP_NUMBER = "213660996754";
 
 export const AYLORA_PROVIDER = {
@@ -482,14 +482,14 @@ export const AYLORA_TERMS: AyloraTermItem[] = [
   {
     id: "non-refundable-deposit",
     title: {
-      ar: "الدفعة الأولى (15%) غير مسترجعة",
-      fr: "Acompte de 15% non remboursable",
-      en: "Non-Refundable 15% Deposit",
+      ar: "الدفعة الأولى (30%) غير مسترجعة",
+      fr: "Acompte de 30% non remboursable",
+      en: "Non-Refundable 30% Deposit",
     },
     description: {
-      ar: "دفعة الانطلاق (15%) تغطي تكاليف العمل والتجهيز الأولي، وهي غير قابلة للاسترداد بعد الشروع في العمل.",
-      fr: "L'acompte de démarrage (15%) couvre les frais initiaux de conception et n'est pas remboursable une fois le travail lancé.",
-      en: "The 15% kickoff deposit covers initial setup and build effort and is non-refundable once work begins.",
+      ar: "دفعة الانطلاق (30%) تغطي تكاليف العمل والتجهيز الأولي، وهي غير قابلة للاسترداد بعد الشروع في العمل.",
+      fr: "L'acompte de démarrage (30%) couvre les frais initiaux de conception et n'est pas remboursable une fois le travail lancé.",
+      en: "The 30% kickoff deposit covers initial setup and build effort and is non-refundable once work begins.",
     },
   },
   {
@@ -509,13 +509,13 @@ export const AYLORA_TERMS: AyloraTermItem[] = [
     id: "delivery-on-payment",
     title: {
       ar: "التسليم مقابل السداد الكامل",
-      fr: "Livraison finale contre solde (85%)",
+      fr: "Livraison finale contre solde (70%)",
       en: "Final Handover Upon Payment",
     },
     description: {
-      ar: "يبقى الموقع على رابط المعاينة ولا يُسلّم نهائياً أو يُربط بالنطاق إلا بعد دفع الـ 85% المتبقية، مع حفظ حق العرض في معرض الأعمال (Portfolio).",
-      fr: "Le site reste en prévisualisation et n'est livré ni relié au domaine qu'après paiement des 85% restants, avec droit de présentation au portfolio.",
-      en: "Site stays on a preview link and is only transferred or connected to the domain after the remaining 85% is paid, reserving portfolio display rights.",
+      ar: "يبقى الموقع على رابط المعاينة ولا يُسلّم نهائياً أو يُربط بالنطاق إلا بعد دفع الـ 70% المتبقية، مع حفظ حق العرض في معرض الأعمال (Portfolio).",
+      fr: "Le site reste en prévisualisation et n'est livré ni relié au domaine qu'après paiement des 70% restants, avec droit de présentation au portfolio.",
+      en: "Site stays on a preview link and is only transferred or connected to the domain after the remaining 70% is paid, reserving portfolio display rights.",
     },
   },
   {
@@ -762,14 +762,14 @@ export const AYLORA_UI_COPY = {
       en: "/ yr",
     },
     paymentTitle: {
-      ar: "نظام الدفع (15% + 85%)",
-      fr: "Modalité de Paiement (15% + 85%)",
-      en: "Payment Schedule (15% + 85%)",
+      ar: "نظام الدفع (30% + 70%)",
+      fr: "Modalité de Paiement (30% + 70%)",
+      en: "Payment Schedule (30% + 70%)",
     },
     paymentStep1Title: {
-      ar: "الدفعة الأولى — 15% (عند البدء)",
-      fr: "1er versement — 15% (au démarrage)",
-      en: "First payment — 15% (at kickoff)",
+      ar: "الدفعة الأولى — 30% (عند البدء)",
+      fr: "1er versement — 30% (au démarrage)",
+      en: "First payment — 30% (at kickoff)",
     },
     paymentStep1Desc: {
       ar: "تغطي مصاريف العمل والبناء والتجهيز الأولي للمشروع.",
@@ -777,9 +777,9 @@ export const AYLORA_UI_COPY = {
       en: "Covers initial work, build, and setup expenses.",
     },
     paymentStep2Title: {
-      ar: "الدفعة الثانية — 85% (بعد الاستلام)",
-      fr: "2e versement — 85% (après livraison)",
-      en: "Second payment — 85% (after delivery)",
+      ar: "الدفعة الثانية — 70% (بعد الاستلام)",
+      fr: "2e versement — 70% (après livraison)",
+      en: "Second payment — 70% (after delivery)",
     },
     paymentStep2Desc: {
       ar: "تُدفع عند التسليم في اليوم السابع بعد المراجعة والاختبار.",
@@ -839,14 +839,14 @@ export const AYLORA_UI_COPY = {
       en: "Hosting",
     },
     pay1Label: {
-      ar: "الدفعة 1 (15% — عند البدء)",
-      fr: "Versement 1 (15% — Démarrage)",
-      en: "Payment 1 (15% — Kickoff)",
+      ar: "الدفعة 1 (30% — عند البدء)",
+      fr: "Versement 1 (30% — Démarrage)",
+      en: "Payment 1 (30% — Kickoff)",
     },
     pay2Label: {
-      ar: "الدفعة 2 (85% — بعد الاستلام)",
-      fr: "Versement 2 (85% — Livraison)",
-      en: "Payment 2 (85% — Delivery)",
+      ar: "الدفعة 2 (70% — بعد الاستلام)",
+      fr: "Versement 2 (70% — Livraison)",
+      en: "Payment 2 (70% — Delivery)",
     },
     whatsappCta: {
       ar: "تأكيد العرض عبر WhatsApp",
@@ -1035,8 +1035,8 @@ export function buildAyloraWhatsAppUrl(
       `- مستوى التصميم: ${quote.designTier.title.ar}`,
       `- عرض Collab: ${collabText}`,
       `- الإجمالي الصافي: ${formatDa(quote.netTotalDa)}`,
-      `- الدفعة الأولى (15% عند البدء — غير مسترجعة): ${formatDa(quote.firstPaymentDa)}`,
-      `- الدفعة الثانية (85% عند التسليم النهائي): ${formatDa(quote.secondPaymentDa)}`,
+      `- الدفعة الأولى (30% عند البدء — غير مسترجعة): ${formatDa(quote.firstPaymentDa)}`,
+      `- الدفعة الثانية (70% عند التسليم النهائي): ${formatDa(quote.secondPaymentDa)}`,
       `- النطاق المختار: ${domainText}`,
       "- مدة الإنجاز: 7 أيام (من تاريخ تسليم المحتوى)",
       "- الإقرار: أوافق على كافة بنود العرض والشروط المذكورة في العقد.",
@@ -1053,8 +1053,8 @@ export function buildAyloraWhatsAppUrl(
       `- Niveau de Design : ${quote.designTier.title.fr}`,
       `- Offre Collab : ${collabText}`,
       `- Total Net : ${formatDa(quote.netTotalDa)}`,
-      `- 1er versement (15% démarrage — non remboursable) : ${formatDa(quote.firstPaymentDa)}`,
-      `- 2e versement (85% livraison finale) : ${formatDa(quote.secondPaymentDa)}`,
+      `- 1er versement (30% démarrage — non remboursable) : ${formatDa(quote.firstPaymentDa)}`,
+      `- 2e versement (70% livraison finale) : ${formatDa(quote.secondPaymentDa)}`,
       `- Domaine choisi : ${domainText}`,
       "- Délai : 7 jours (à compter de la réception du contenu)",
       "- Confirmation : J'accepte l'ensemble des clauses et conditions du contrat.",
@@ -1071,8 +1071,8 @@ export function buildAyloraWhatsAppUrl(
       `- Design tier: ${quote.designTier.title.en}`,
       `- Collab offer: ${collabText}`,
       `- Net Total: ${formatDa(quote.netTotalDa)}`,
-      `- First payment (15% kickoff — non-refundable): ${formatDa(quote.firstPaymentDa)}`,
-      `- Second payment (85% final handover): ${formatDa(quote.secondPaymentDa)}`,
+      `- First payment (30% kickoff — non-refundable): ${formatDa(quote.firstPaymentDa)}`,
+      `- Second payment (70% final handover): ${formatDa(quote.secondPaymentDa)}`,
       `- Selected domain: ${domainText}`,
       "- Timeline: 7 days (from content handover)",
       "- Confirmation: I agree to all contract terms and conditions.",

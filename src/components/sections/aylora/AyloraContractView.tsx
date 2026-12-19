@@ -744,7 +744,7 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                 </div>
               </div>
 
-              {/* Payment Schedule (15% + 85%) */}
+              {/* Payment Schedule (30% + 70%) */}
               <div className="aylora-surface rounded-[22px] sm:rounded-[24px] p-4 sm:p-6 print:rounded-xl print:p-4">
                 <h3 className="text-sm sm:text-base font-bold text-foreground flex items-center gap-2 mb-4">
                   <Wallet className="h-4 w-4 text-[#25d366]" />
@@ -890,7 +890,7 @@ export default function AyloraContractView({ locale }: AyloraContractViewProps) 
                   </div>
                 </div>
 
-                {/* 15% + 85% Payment Split Box */}
+                {/* 30% + 70% Payment Split Box */}
                 <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-2.5 print:bg-neutral-50 print:border-neutral-200">
                   <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px]">
                     <span className="text-white/80 print:text-neutral-700">
