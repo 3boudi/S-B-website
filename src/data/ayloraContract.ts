@@ -1,7 +1,7 @@
 export type AyloraLocale = "ar" | "fr" | "en";
 
 export type DomainOptionId = "free" | "dz-com" | "online-site";
-export type PaymentPlanId = "standard" | "installments_3m";
+export type DesignTierId = "simple" | "mid" | "professional";
 
 export interface LocalizedText {
   ar: string;
@@ -23,6 +23,14 @@ export interface AyloraModule {
   subtitle: LocalizedText;
   totalDa: number;
   items: AyloraFeatureItem[];
+}
+
+export interface AyloraDesignTier {
+  id: DesignTierId;
+  title: LocalizedText;
+  badge: LocalizedText;
+  priceDa: number;
+  features: LocalizedText[];
 }
 
 export interface AyloraDomainOption {
@@ -48,409 +56,282 @@ export interface AyloraTermItem {
   description: LocalizedText;
 }
 
-export const AYLORA_BASE_TOTAL_DA = 125000;
-export const AYLORA_COLLAB_DISCOUNT_DA = 9000;
+export const AYLORA_BASE_TOTAL_DA = 20000;
+export const AYLORA_DESIGN_MID_PRICE_DA = 4000;
+export const AYLORA_DESIGN_PRO_PRICE_DA = 7000;
 export const AYLORA_FIRST_PAYMENT_PCT = 15;
 export const AYLORA_SECOND_PAYMENT_PCT = 85;
-export const AYLORA_INSTALLMENT_MONTHS = 3;
-export const AYLORA_INSTALLMENT_MONTHLY_FEE_DA = 2000;
-export const AYLORA_INSTALLMENT_TOTAL_FEE_DA =
-  AYLORA_INSTALLMENT_MONTHS * AYLORA_INSTALLMENT_MONTHLY_FEE_DA; // 6,000 DA
 export const AYLORA_WHATSAPP_NUMBER = "213782549228";
 
 export const AYLORA_COLLAB_OFFER = {
-  discountDa: AYLORA_COLLAB_DISCOUNT_DA,
+  creditDa: AYLORA_DESIGN_MID_PRICE_DA,
   title: {
-    ar: "تخفيض Collab + Stories في جميع المنصات",
-    fr: "Offre Collab + Stories sur tous les réseaux",
-    en: "Collab Video + Stories Across All Media",
+    ar: "عرض Collab: احصل على Design Mid مجاناً",
+    fr: "Offre Collab : Design Mid OFFERT (0 DA)",
+    en: "Collab Offer: Get Design Mid FREE",
   },
   channels: {
-    ar: "Instagram (Reel + Story) + TikTok (Video + Story) + Facebook (Reel + Story)",
-    fr: "Instagram (Reel + Story) + TikTok (Vidéo + Story) + Facebook (Reel + Story)",
-    en: "Instagram (Reel + Story) + TikTok (Video + Story) + Facebook (Reel + Story)",
+    ar: "Video Collab على Instagram + Facebook + TikTok + Stories",
+    fr: "Vidéo Collab sur Instagram + Facebook + TikTok + Stories",
+    en: "Video Collab on Instagram + Facebook + TikTok + Stories",
   },
   description: {
-    ar: "فيديو تعاون مشترك مع نشر Stories على جميع حسابات التواصل الاجتماعي الخاصة بالعلامة عند الإطلاق.",
-    fr: "Vidéo en collaboration croisée accompagnée de Stories publiées sur l'ensemble des réseaux sociaux de la marque.",
-    en: "Co-published launch video plus Stories across all brand social media channels.",
+    ar: "عند قبول نشر فيديو Collab مشترك على Instagram وFacebook وTikTok مع Stories، تحصل على ترقية Design Mid (الواجهة المخصصة والحركات والصوت التفاعلي) مجاناً بقيمة 4,000 DA (أو خصم 4,000 DA على باقة Professional).",
+    fr: "En acceptant la publication d'une vidéo Collab sur Instagram, Facebook, TikTok + Stories, la formule Design Mid (interface sur mesure, animations et son UI) d'une valeur de 4,000 DA est offerte (ou -4,000 DA sur Professional).",
+    en: "By accepting a co-published Collab video on Instagram, Facebook, TikTok + Stories, Design Mid (custom UI, animations & UI sound) worth 4,000 DA is included FREE (or 4,000 DA off Professional).",
   },
 };
 
 export const AYLORA_MODULES: AyloraModule[] = [
   {
     num: "01",
-    id: "ecommerce",
+    id: "design-showcase",
     title: {
-      ar: "متجر إلكتروني مخصص AYLORA",
-      fr: "Site E-Commerce Personnalisé AYLORA",
-      en: "Custom E-Commerce Store AYLORA",
+      ar: "تصميم المتجر والهوية البصرية (Design Simple)",
+      fr: "Design Vitrine & Identité (Design Simple)",
+      en: "Storefront Design & Brand UI (Design Simple)",
     },
     subtitle: {
-      ar: "واجهة فاخرة سريعة ومتجاوبة للبيع بالتجزئة عبر 58 ولاية",
-      fr: "Vitrine haut de gamme rapide et responsive pour la vente aux 58 wilayas",
-      en: "Fast, luxury responsive storefront engineered for all 58 wilayas",
+      ar: "واجهة أنيقة وسريعة متجاوبة مع الهاتف والحاسوب بـ AR / FR",
+      fr: "Interface élégante, rapide et responsive mobile/desktop en AR / FR",
+      en: "Clean, fast responsive storefront for mobile & desktop in AR / FR",
     },
-    totalDa: 46000,
+    totalDa: 8000,
     items: [
       {
-        id: "ui-ux",
+        id: "responsive-ui",
         label: {
-          ar: "تصميم واجهة وتجربة مستخدم ثنائية اللغة (AR/FR)",
-          fr: "UI/UX sur mesure bilingue AR/FR",
-          en: "Custom bilingual UI/UX (AR/FR)",
+          ar: "تصميم عصري متجاوب (موبايل + حاسوب) بهوية AYLORA",
+          fr: "Design responsive moderne (mobile + desktop) aux couleurs AYLORA",
+          en: "Modern responsive UI (mobile + desktop) tailored to AYLORA",
         },
         detail: {
-          ar: "هوية بصرية راقية مخصصة لعلامة AYLORA مع دعم RTL/LTR الكامل وسرعة تصفح عالية على الهاتف.",
-          fr: "Direction artistique dédiée à AYLORA avec support RTL/LTR natif et fluidité mobile optimale.",
-          en: "Dedicated AYLORA brand direction with native RTL/LTR support and mobile-first ergonomics.",
-        },
-        priceDa: 11000,
-      },
-      {
-        id: "brand-home",
-        label: {
-          ar: "صفحة رئيسية لعرض العلامة والتشكيلات المميزة",
-          fr: "Page d'accueil éditoriale & identité",
-          en: "Editorial brand home & collections",
-        },
-        detail: {
-          ar: "عرض احترافي للتشكيلات، الأكثر مبيعاً، وآراء الزبونات بأسلوب تحريري أنيق.",
-          fr: "Mise en scène des collections, best-sellers et réassurance dans un style épuré.",
-          en: "Clean showcase of collections, best-sellers, and social trust highlights.",
+          ar: "تناسق تام للألوان والخطوط مع دعم العربية (RTL) والفرنسية (LTR) وتجربة تصفح مريحة على الهاتف.",
+          fr: "Harmonie typographique et colorimétrique avec support arabe (RTL) et français (LTR) optimisé mobile.",
+          en: "Cohesive colors and typography with native Arabic (RTL) and French (LTR) mobile ergonomics.",
         },
         priceDa: 5000,
       },
       {
-        id: "catalog",
+        id: "brand-hero",
         label: {
-          ar: "كتالوج منتجات ذكي مع فلاتر ومقاسات وألوان",
-          fr: "Catalogue produits, filtres & variantes",
-          en: "Product catalog, filters & variants",
+          ar: "قسم تعريفي بالعلامة وأبرز التشكيلات",
+          fr: "Section d'accueil éditoriale & collections phares",
+          en: "Brand hero & featured collections section",
         },
         detail: {
-          ar: "تصنيفات مرنة، مقاسات وألوان متعددة، صور عالية الدقة، وحالة توفر المخزون لحظياً.",
-          fr: "Catégories dynamiques, déclinaisons, galerie HD et disponibilité en temps réel.",
-          en: "Dynamic categories, size/color variants, HD gallery, and live stock availability.",
+          ar: "عرض واضح لهوية AYLORA، جودة المنتجات، وزر مباشر لتصفح الكتالوج.",
+          fr: "Mise en avant claire de l'identité AYLORA, des atouts et d'un accès direct au catalogue.",
+          en: "Clear presentation of AYLORA's identity, highlights, and direct catalog action.",
         },
-        priceDa: 9000,
-      },
-      {
-        id: "cart-58",
-        label: {
-          ar: "سلة مشتريات وطلب سريع عبر 58 ولاية",
-          fr: "Panier & commande express 58 wilayas",
-          en: "Cart & express 58-wilaya checkout",
-        },
-        detail: {
-          ar: "نموذج طلب بسيط يحسب سعر التوصيل تلقائياً حسب الولاية والبلدية (مكتب أو منزل).",
-          fr: "Tunnel de commande court avec calcul automatique du tarif wilaya/commune.",
-          en: "Streamlined checkout calculating shipping fees automatically by wilaya and commune.",
-        },
-        priceDa: 9000,
-      },
-      {
-        id: "rt-sync",
-        label: {
-          ar: "مزامنة فورية للطلبات والمنتجات والأسعار",
-          fr: "Synchronisation temps réel boutique / bureau",
-          en: "Real-time store & desktop sync",
-        },
-        detail: {
-          ar: "تحديث تلقائي ومباشر للمخزون والطلبات بين المتجر الإلكتروني وبرنامج الإدارة.",
-          fr: "Mise à jour instantanée des stocks, prix et commandes avec le logiciel desktop.",
-          en: "Instant two-way updates of stock, pricing, and orders with the desktop software.",
-        },
-        priceDa: 7000,
-      },
-      {
-        id: "security-ssl",
-        label: {
-          ar: "حماية وأمان وشهادة SSL وتهيئة SEO أساسية",
-          fr: "Sécurité, certificat SSL & SEO de base",
-          en: "Security, SSL certificate & core SEO",
-        },
-        detail: {
-          ar: "اتصال مشفّر بالكامل، حماية ضد السبام، وتهيئة وصفية للظهور الجيد في محركات البحث.",
-          fr: "Chiffrement HTTPS complet, protection anti-abus et balisage SEO propre.",
-          en: "Full HTTPS encryption, anti-abuse guards, and clean search engine metadata.",
-        },
-        priceDa: 5000,
+        priceDa: 3000,
       },
     ],
   },
   {
     num: "02",
-    id: "b2b",
+    id: "catalog",
     title: {
-      ar: "فضاء الموزعين والبيع بالجملة (B2B) الخاص",
-      fr: "Espace Revendeurs B2B Privé",
-      en: "Private B2B Reseller Portal",
+      ar: "كتالوج عرض المنتجات والتفاصيل",
+      fr: "Catalogue Produits & Fiches Détaillées",
+      en: "Product Catalog & Detail Views",
     },
     subtitle: {
-      ar: "بوابة مغلقة بأسعار جملة خاصة للموزعين المعتمدين فقط",
-      fr: "Portail fermé avec tarification de gros réservée aux revendeurs validés",
-      en: "Gated wholesale portal with private pricing for approved resellers only",
+      ar: "عرض منظم للمنتجات والأسعار والصور والتصنيفات",
+      fr: "Présentation claire des articles, prix, photos et catégories",
+      en: "Structured display of products, prices, photos, and categories",
     },
-    totalDa: 21000,
+    totalDa: 5000,
     items: [
       {
-        id: "reseller-approval",
+        id: "product-grid",
         label: {
-          ar: "تسجيل واعتماد حسابات الموزعين يدوياً",
-          fr: "Validation manuelle des comptes revendeurs",
-          en: "Manual reseller account approval",
+          ar: "عرض المنتجات بالصور والأسعار والتصنيفات",
+          fr: "Grille produits avec photos, prix et catégories",
+          en: "Product grid with images, pricing, and categories",
         },
         detail: {
-          ar: "يقدم الموزع طلبه ولا يدخل للأسعار الخاصة إلا بعد موافقة الإدارة من برنامج المكتب.",
-          fr: "Le revendeur demande l'accès et reste bloqué jusqu'à approbation par l'admin.",
-          en: "Resellers apply online and remain gated until approved in the desktop admin.",
+          ar: "بطاقات منتجات واضحة وسريعة التحميل مع فلترة حسب الفئة لسهولة اختيار الزبونة.",
+          fr: "Fiches produits rapides avec filtrage par catégorie pour faciliter le choix client.",
+          en: "Fast-loading product cards with category filtering for effortless browsing.",
         },
-        priceDa: 6000,
+        priceDa: 3000,
       },
       {
-        id: "private-prices",
+        id: "product-variants",
         label: {
-          ar: "أسعار جملة مخفية عن الزبون العادي",
-          fr: "Grille tarifaire de gros confidentielle",
-          en: "Confidential wholesale price tiers",
+          ar: "عرض المقاسات والألوان وتفاصيل كل منتج",
+          fr: "Affichage des tailles, couleurs & descriptifs",
+          en: "Size, color options & product details",
         },
         detail: {
-          ar: "عرض أسعار مخصصة تلقائياً لكل موزع معتمد دون كشفها للعامة.",
-          fr: "Affichage automatique des prix B2B uniquement aux comptes authentifiés.",
-          en: "Automatic B2B price rendering visible strictly to authenticated resellers.",
+          ar: "تحديد الخيارات المتاحة (المقاس، اللون، الوصف) قبل تعبئة نموذج الطلب مباشرة.",
+          fr: "Sélection des variantes disponibles (taille, couleur, description) avant commande.",
+          en: "Select available options (size, color, description) right before ordering.",
         },
-        priceDa: 7000,
-      },
-      {
-        id: "bulk-moq",
-        label: {
-          ar: "سلة كميات كبيرة مع الحد الأدنى للطلب (MOQ)",
-          fr: "Panier gros volumes & minimum (MOQ)",
-          en: "Bulk cart with minimum order rules (MOQ)",
-        },
-        detail: {
-          ar: "طلب سريع بالكميات والحزم مع التحقق التلقائي من الحد الأدنى قبل الإرسال.",
-          fr: "Commande rapide en lots avec contrôle automatique des quantités minimales.",
-          en: "Rapid pack ordering with automated minimum quantity validation before submit.",
-        },
-        priceDa: 4000,
-      },
-      {
-        id: "reseller-debts",
-        label: {
-          ar: "حساب الموزع وسجل الطلبات والديون",
-          fr: "Suivi commandes, paiements & soldes dus",
-          en: "Order history, payments & balance tracking",
-        },
-        detail: {
-          ar: "اطلاع الموزع على طلبياته السابقة، المبالغ المدفوعة، والرصيد المتبقي بكل وضوح.",
-          fr: "Espace personnel affichant l'historique des achats, règlements et créances.",
-          en: "Self-service ledger showing past orders, payments received, and open balances.",
-        },
-        priceDa: 4000,
+        priceDa: 2000,
       },
     ],
   },
   {
     num: "03",
-    id: "desktop",
+    id: "whatsapp-form",
     title: {
-      ar: "برنامج الإدارة المكتبي + المزامنة الفورية",
-      fr: "Logiciel de Gestion Desktop + Sync",
-      en: "Desktop Management Software + Sync",
+      ar: "نموذج الطلب الذكي + الإرسال إلى WhatsApp",
+      fr: "Formulaire de Commande & Envoi WhatsApp",
+      en: "Smart Order Form & WhatsApp Dispatch",
     },
     subtitle: {
-      ar: "تطبيق ويندوز متكامل لإدارة المخزون، الطلبيات، الموزعين، والتقارير",
-      fr: "Application Windows complète pour piloter stock, commandes, B2B et finances",
-      en: "Complete Windows app to manage stock, orders, B2B accounts, and reports",
+      ar: "يمتلئ الفورم بدقة ويُرسل الطلب مُنسقاً مباشرة إلى واتساب الصالون/المتجر",
+      fr: "Le client remplit le formulaire et la commande part formatée sur WhatsApp",
+      en: "Customers fill the form and the formatted order sends straight to WhatsApp",
     },
-    totalDa: 42000,
+    totalDa: 5000,
     items: [
       {
-        id: "dashboard-kpi",
+        id: "order-form-58",
         label: {
-          ar: "لوحة تحكم ومؤشرات أداء يومية وشهرية",
-          fr: "Tableau de bord & indicateurs clés",
-          en: "Executive dashboard & daily KPIs",
+          ar: "نموذج طلب كامل (الاسم، الهاتف، الولاية 58، البلدية، الكمية)",
+          fr: "Formulaire complet (Nom, Téléphone, 58 Wilayas, Commune, Quantité)",
+          en: "Complete order form (Name, Phone, 58 Wilayas, Commune, Quantity)",
         },
         detail: {
-          ar: "ملخص المبيعات، الطلبيات الجديدة، الأرباح الصافية، وتنبيهات نفاد المخزون.",
-          fr: "Synthèse du chiffre d'affaires, commandes entrantes, bénéfices et alertes stock.",
-          en: "Revenue snapshots, incoming orders, net profit, and low-stock alerts.",
+          ar: "تحقق تلقائي من صحة رقم الهاتف والحقول المطلوبة مع اختيار التوصيل (مكتب أو منزل).",
+          fr: "Validation automatique du numéro et des champs requis avec choix Stop-Desk ou Domicile.",
+          en: "Automatic phone/field validation with Stop-Desk or home delivery selection.",
         },
-        priceDa: 7000,
+        priceDa: 3000,
       },
       {
-        id: "products-crud",
+        id: "wa-formatter",
         label: {
-          ar: "إدارة كاملة للمنتجات والتصنيفات والصور",
-          fr: "Gestion complète produits, prix & photos",
-          en: "Full product, pricing & media manager",
+          ar: "توليد رسالة WhatsApp احترافية ومُرتبة بكل تفاصيل الطلب",
+          fr: "Génération d'un message WhatsApp structuré prêt à confirmer",
+          en: "Formatted WhatsApp order message ready for confirmation",
         },
         detail: {
-          ar: "إضافة، تعديل، أو إخفاء أي منتج مع تحديث فوري لسعر التجزئة والجملة على الموقع.",
-          fr: "Ajout, modification et publication instantanée des tarifs détail et gros.",
-          en: "Add, edit, and publish retail or wholesale pricing to the live store instantly.",
+          ar: "عند الضغط على إرسال، يفتح WhatsApp برسالة تتضمن المنتج، الخيارات، الكمية، السعر ومعلومات الزبون.",
+          fr: "Au clic, WhatsApp s'ouvre avec un récapitulatif propre : article, options, quantité, prix et client.",
+          en: "On submit, WhatsApp opens with a structured summary: item, options, qty, total & customer info.",
         },
-        priceDa: 5000,
-      },
-      {
-        id: "orders-workflow",
-        label: {
-          ar: "معالجة وتأكيد طلبيات التجزئة والجملة",
-          fr: "Gestion & validation des commandes",
-          en: "Order processing & confirmation workflow",
-        },
-        detail: {
-          ar: "متابعة حالات الطلب من الاستلام والتأكيد الهاتفي حتى الإرسال والتسليم.",
-          fr: "Cycle de vie complet : nouvelle commande, confirmation, expédition et livraison.",
-          en: "Full lifecycle tracking from new order and call confirmation to delivery.",
-        },
-        priceDa: 6000,
-      },
-      {
-        id: "stock-control",
-        label: {
-          ar: "تتبع دقيق للمخزون والحركات اليومية",
-          fr: "Suivi précis du stock & mouvements",
-          en: "Accurate inventory & movement log",
-        },
-        detail: {
-          ar: "خصم تلقائي عند البيع مع سجل كامل للإدخال والإخراج وتنبيهات الكمية المنخفضة.",
-          fr: "Décrémentation automatique à la vente avec historique des entrées et sorties.",
-          en: "Auto-deduction on sale with full inbound/outbound history and alerts.",
-        },
-        priceDa: 5000,
-      },
-      {
-        id: "b2b-admin",
-        label: {
-          ar: "إدارة الموزعين والموردين والديون",
-          fr: "Gestion revendeurs, fournisseurs & dettes",
-          en: "Resellers, suppliers & debt ledger",
-        },
-        detail: {
-          ar: "اعتماد الحسابات الجديدة، تسجيل الدفعات الجزئية، وحساب المتبقي بدقة.",
-          fr: "Validation des comptes B2B, encaissements partiels et suivi des soldes.",
-          en: "Approve B2B accounts, record partial payments, and track exact balances.",
-        },
-        priceDa: 5000,
-      },
-      {
-        id: "expenses-profit",
-        label: {
-          ar: "إدارة المصاريف وحساب الأرباح الصافية",
-          fr: "Suivi des charges & bénéfices nets",
-          en: "Expense tracking & net profit",
-        },
-        detail: {
-          ar: "تصنيف مصاريف الشراء والتسويق والتسيير لمعرفة الربح الحقيقي للمتجر.",
-          fr: "Catégorisation des dépenses pour connaître la marge nette réelle.",
-          en: "Categorized operating expenses to measure true net business margin.",
-        },
-        priceDa: 5000,
-      },
-      {
-        id: "reports-print",
-        label: {
-          ar: "تقارير مالية وطباعة الفواتير والوصولات",
-          fr: "Rapports financiers & impression factures",
-          en: "Financial reports & invoice printing",
-        },
-        detail: {
-          ar: "تصدير التقارير وطباعة فواتير وبطاقات طلب أنيقة بشعار AYLORA.",
-          fr: "Exportation de synthèses et impression de factures aux couleurs d'AYLORA.",
-          en: "Summary exports and crisp branded invoice/receipt printing for AYLORA.",
-        },
-        priceDa: 5000,
-      },
-      {
-        id: "backup-roles",
-        label: {
-          ar: "نسخ احتياطي آمن وصلاحيات مستخدمين",
-          fr: "Sauvegardes sécurisées & rôles d'accès",
-          en: "Secure backups & user access roles",
-        },
-        detail: {
-          ar: "حماية البيانات بنسخ احتياطية منظمة وتخصيص صلاحيات المدير والمساعدين.",
-          fr: "Protection des données par sauvegardes et séparation des droits d'équipe.",
-          en: "Protected data snapshots and role separation for owner and staff.",
-        },
-        priceDa: 4000,
+        priceDa: 2000,
       },
     ],
   },
   {
     num: "04",
-    id: "yalidine",
+    id: "launch-ssl",
     title: {
-      ar: "الربط البرمجي مع Yalidine API والتوصيل",
-      fr: "Intégration Yalidine API & Livraison",
-      en: "Yalidine API & Delivery Integration",
+      ar: "النشر، الحماية SSL، والتهيئة الأساسية",
+      fr: "Mise en Ligne, SSL & Performance",
+      en: "Deployment, SSL & Core Optimization",
     },
     subtitle: {
-      ar: "أتمتة إرسال الطرود وتتبعها عبر 58 ولاية بضغطة زر",
-      fr: "Automatisation de l'expédition et du suivi des colis sur 58 wilayas",
-      en: "Automated parcel dispatch and live tracking across all 58 wilayas",
+      ar: "موقع سريع وآمن جاهز للمشاركة في Instagram وTikTok وFacebook",
+      fr: "Site rapide et sécurisé prêt pour vos liens Instagram, TikTok & Facebook",
+      en: "Fast, secure site ready for Instagram, TikTok & Facebook traffic",
     },
-    totalDa: 16000,
+    totalDa: 2000,
     items: [
       {
-        id: "yalidine-dispatch",
+        id: "hosting-ssl",
         label: {
-          ar: "إرسال الطلبيات إلى Yalidine بنقرة واحدة",
-          fr: "Création des colis Yalidine en 1 clic",
-          en: "One-click Yalidine parcel creation",
+          ar: "نشر على استضافة مجانية (0 DA) + شهادة أمان SSL",
+          fr: "Déploiement sur hébergement gratuit (0 DA) + certificat SSL",
+          en: "Free hosting deployment (0 DA) + HTTPS SSL certificate",
         },
         detail: {
-          ar: "تحويل الطلب المؤكد مباشرة إلى طرد جاهز مع رقم تتبع فوري دون إدخال يدوي.",
-          fr: "Envoi direct des commandes confirmées avec génération immédiate du tracking.",
-          en: "Push confirmed orders straight into Yalidine with instant tracking IDs.",
+          ar: "اتصال مشفر HTTPS وسرعة تحميل عالية تضمن عدم خسارة الزبائن القادمين من الإعلانات.",
+          fr: "Connexion HTTPS sécurisée et chargement rapide pour maximiser la conversion.",
+          en: "Full HTTPS security and fast load times to convert social media visitors.",
         },
-        priceDa: 5000,
+        priceDa: 2000,
+      },
+    ],
+  },
+];
+
+export const AYLORA_DESIGN_TIERS: AyloraDesignTier[] = [
+  {
+    id: "simple",
+    title: {
+      ar: "Design Simple (الأساسي)",
+      fr: "Design Simple (Inclus)",
+      en: "Design Simple (Included)",
+    },
+    badge: {
+      ar: "مشمول في 20,000 DA",
+      fr: "Inclus dans les 20,000 DA",
+      en: "Included in 20,000 DA",
+    },
+    priceDa: 0,
+    features: [
+      {
+        ar: "تصميم نظيف ومتجاوب للموبايل والحاسوب",
+        fr: "Interface épurée et responsive mobile/desktop",
+        en: "Clean responsive layout for mobile & desktop",
       },
       {
-        id: "yalidine-rates",
-        label: {
-          ar: "تعريفات التوصيل التلقائية (مكتب / منزل)",
-          fr: "Tarifs automatiques Stop-Desk & Domicile",
-          en: "Auto Stop-Desk & home delivery rates",
-        },
-        detail: {
-          ar: "عرض السعر الصحيح لكل ولاية وبلدية ومكاتب الاستلام المتاحة.",
-          fr: "Calcul exact par wilaya, commune et sélection des bureaux Stop-Desk.",
-          en: "Exact pricing per wilaya and commune with Stop-Desk office picker.",
-        },
-        priceDa: 4000,
+        ar: "عرض المنتجات + نموذج الطلب إلى WhatsApp",
+        fr: "Catalogue produits + formulaire de commande WhatsApp",
+        en: "Product catalog + WhatsApp order form",
+      },
+    ],
+  },
+  {
+    id: "mid",
+    title: {
+      ar: "Design Mid (تفاعلي + صوت + واجهة مخصصة)",
+      fr: "Design Mid (Animations + Son + Sur mesure)",
+      en: "Design Mid (Animations + Sound + Custom UI)",
+    },
+    badge: {
+      ar: "مجاني مع عرض Collab",
+      fr: "OFFERT avec l'offre Collab",
+      en: "FREE with Collab Offer",
+    },
+    priceDa: AYLORA_DESIGN_MID_PRICE_DA,
+    features: [
+      {
+        ar: "واجهة مخصصة بهوية فاخرة أكثر تميزاً لعلامة AYLORA",
+        fr: "Interface sur mesure avec identité visuelle renforcée",
+        en: "Custom-crafted interface with elevated brand identity",
       },
       {
-        id: "yalidine-labels",
-        label: {
-          ar: "جلب وطباعة ملصقات الشحن (Bordereaux)",
-          fr: "Impression des bordereaux d'expédition",
-          en: "Shipping label (bordereau) printing",
-        },
-        detail: {
-          ar: "فتح وطباعة بوليصة الشحن الرسمية لكل طلب أو مجموعة طلبات مباشرة.",
-          fr: "Accès et impression directe des étiquettes officielles Yalidine.",
-          en: "Direct preview and printing of official Yalidine shipping labels.",
-        },
-        priceDa: 4000,
+        ar: "حركات انتقال سلسة (Animations) ومؤثرات صوتية خفيفة (Sound UI)",
+        fr: "Animations fluides & micro-effets sonores interactifs (Sound UI)",
+        en: "Smooth scroll/hover animations & subtle interactive UI sound effects",
       },
       {
-        id: "yalidine-status",
-        label: {
-          ar: "تتبع حالة الطرد والمرتجعات تلقائياً",
-          fr: "Suivi des statuts & gestion des retours",
-          en: "Live status tracking & return sync",
-        },
-        detail: {
-          ar: "تحديث حالة كل طلب (قيد التوصيل، مسلّم، مرتجع) لتسهيل التحصيل والمتابعة.",
-          fr: "Synchronisation de l'état de livraison pour un suivi clair des retours.",
-          en: "Live delivery status updates to streamline cash collection and returns.",
-        },
-        priceDa: 3000,
+        ar: "تجربة تفاعلية أرقى لزيادة ثقة الزبون عند الطلب",
+        fr: "Expérience interactive premium pour renforcer la confiance",
+        en: "Elevated interactive feel designed to boost customer trust",
+      },
+    ],
+  },
+  {
+    id: "professional",
+    title: {
+      ar: "Design Professional (متقدم + ميزات احترافية)",
+      fr: "Design Professional (Avancé + Fonctions Pro)",
+      en: "Design Professional (Advanced + Pro Features)",
+    },
+    badge: {
+      ar: "+7,000 DA",
+      fr: "+7,000 DA",
+      en: "+7,000 DA",
+    },
+    priceDa: AYLORA_DESIGN_PRO_PRICE_DA,
+    features: [
+      {
+        ar: "حركات متقدمة (Advanced Animations) ومؤثرات بصرية وصوتية متكاملة",
+        fr: "Animations avancées, transitions fluides & design sonore complet",
+        en: "Advanced motion choreography, transitions & full UI sound polish",
+      },
+      {
+        ar: "ميزات متقدمة: معاينة سريعة للمنتج، سلة متعددة المنتجات قبل WhatsApp، وتجربة عرض فاخرة",
+        fr: "Fonctions avancées : aperçu rapide, panier multi-produits vers WhatsApp & mise en scène luxe",
+        en: "Advanced features: quick-view modal, multi-item cart to WhatsApp & luxury presentation",
       },
     ],
   },
@@ -459,50 +340,50 @@ export const AYLORA_MODULES: AyloraModule[] = [
 export const AYLORA_TIMELINE_PHASES: AyloraTimelinePhase[] = [
   {
     id: "build",
-    days: 21,
-    percent: 84,
+    days: 5,
+    percent: 71,
     tone: "emerald",
     label: {
-      ar: "21 يوماً — التصميم والتطوير الكامل",
-      fr: "21 Jours — Développement Complet",
-      en: "21 Days — Full Design & Development",
+      ar: "5 أيام — التصميم والبناء",
+      fr: "5 Jours — Design & Développement",
+      en: "5 Days — Design & Build",
     },
     detail: {
-      ar: "بناء المتجر الإلكتروني، فضاء B2B، البرنامج المكتبي، والربط مع Yalidine API.",
-      fr: "Boutique e-commerce, espace B2B, logiciel desktop et intégration Yalidine API.",
-      en: "E-commerce storefront, B2B portal, desktop app, and Yalidine API integration.",
+      ar: "تصميم الواجهة، إعداد كتالوج المنتجات، وبناء نموذج الطلب المرتبط بـ WhatsApp.",
+      fr: "Création de l'interface, intégration du catalogue et du formulaire WhatsApp.",
+      en: "UI craft, product catalog setup, and WhatsApp order form integration.",
     },
   },
   {
     id: "qa",
-    days: 3,
-    percent: 12,
+    days: 1,
+    percent: 15,
     tone: "charcoal",
     label: {
-      ar: "3 أيام — الاختبار والمراجعة",
-      fr: "3 Jours — Tests & Validation",
-      en: "3 Days — QA Testing & Review",
+      ar: "1 يوم — المراجعة والاختبار",
+      fr: "1 Jour — Tests & Ajustements",
+      en: "1 Day — Review & QA",
     },
     detail: {
-      ar: "فحص شامل لكل السيناريوهات، مراجعة العميل، وتطبيق التعديلات النهائية.",
-      fr: "Vérification complète de bout en bout, revue client et ajustements finaux.",
-      en: "End-to-end testing, client walkthrough, and final polish adjustments.",
+      ar: "تجربة النموذج على الهاتف والحاسوب وتطبيق ملاحظاتك النهائية.",
+      fr: "Test complet sur mobile/desktop et application de vos retours.",
+      en: "Mobile & desktop testing plus your final feedback adjustments.",
     },
   },
   {
     id: "launch",
     days: 1,
-    percent: 4,
+    percent: 14,
     tone: "sand",
     label: {
-      ar: "يوم واحد — التسليم والتدريب",
-      fr: "1 Jour — Livraison & Formation",
-      en: "1 Day — Launch & Training",
+      ar: "1 يوم — الإطلاق والتسليم",
+      fr: "1 Jour — Mise en ligne",
+      en: "1 Day — Launch & Handover",
     },
     detail: {
-      ar: "الإطلاق الرسمي، ربط النطاق، التثبيت، والتدريب العملي للفريق.",
-      fr: "Mise en ligne, domaine, installation et formation pratique de l'équipe.",
-      en: "Go-live, domain setup, desktop installation, and hands-on team training.",
+      ar: "رفع الموقع، تفعيل الرابط، والتأكد من وصول طلبات WhatsApp بشكل مثالي.",
+      fr: "Déploiement, activation du lien et vérification des commandes WhatsApp.",
+      en: "Go-live, domain/link setup, and live WhatsApp order verification.",
     },
   },
 ];
@@ -512,21 +393,21 @@ export const AYLORA_DOMAIN_OPTIONS: AyloraDomainOption[] = [
     id: "free",
     label: "aylora.netlify.app",
     annualUsd: 0,
+    recommended: true,
     note: {
-      ar: "نطاق فرعي مجاني للبداية",
-      fr: "Sous-domaine gratuit pour démarrer",
-      en: "Free starter subdomain",
+      ar: "نطاق فرعي مجاني للبداية (0 DA)",
+      fr: "Sous-domaine gratuit pour démarrer (0 DA)",
+      en: "Free starter subdomain (0 DA)",
     },
   },
   {
     id: "dz-com",
     label: "aylora-dz.com",
     annualUsd: 15,
-    recommended: true,
     note: {
-      ar: "مُوصى به لهوية احترافية",
-      fr: "Recommandé pour une image professionnelle",
-      en: "Recommended professional brand domain",
+      ar: "نطاق احترافي خاص بالعلامة",
+      fr: "Domaine professionnel dédié à la marque",
+      en: "Dedicated professional brand domain",
     },
   },
   {
@@ -543,133 +424,92 @@ export const AYLORA_DOMAIN_OPTIONS: AyloraDomainOption[] = [
 
 export const AYLORA_TERMS: AyloraTermItem[] = [
   {
-    id: "ownership",
+    id: "scope-clarity",
     title: {
-      ar: "تثبيت وتدريب كاملان مشمولان",
-      fr: "Installation & formation incluses",
-      en: "Full setup & training included",
+      ar: "نطاق واضح بسعر 20,000 DA",
+      fr: "Périmètre clair à 20,000 DA",
+      en: "Clear 20,000 DA scope",
     },
     description: {
-      ar: "تثبيت برنامج المكتب، ربط النطاق وYalidine، وحصة تدريب تطبيقية للفريق يوم التسليم.",
-      fr: "Installation desktop, configuration du domaine et de Yalidine, plus formation pratique à la remise.",
-      en: "Desktop setup, domain and Yalidine configuration, plus practical staff training on handover.",
+      ar: "يشمل التصميم، كتالوج العرض، ونموذج الطلب إلى WhatsApp. لا يشمل لوحة تحكم، قاعدة بيانات، أو ربط Yalidine API (متاحة كترقية لاحقاً).",
+      fr: "Inclut design, catalogue vitrine et formulaire WhatsApp. Hors dashboard, base de données ou API Yalidine (évolutif plus tard).",
+      en: "Includes design, showcase catalog & WhatsApp order form. Excludes admin dashboard, database or Yalidine API (upgradable later).",
     },
   },
   {
-    id: "support",
+    id: "collab-rule",
     title: {
-      ar: "متابعة تقنية ما بعد الإطلاق",
-      fr: "Accompagnement post-lancement",
-      en: "Post-launch technical support",
+      ar: "شروط ترقية Collab المجانية",
+      fr: "Conditions de l'offre Collab",
+      en: "Collab upgrade terms",
     },
     description: {
-      ar: "تصحيح أي خلل تقني وضمان استقرار النظام بعد الإطلاق دون تكاليف إضافية.",
-      fr: "Correction des anomalies techniques et suivi de stabilité après mise en ligne sans frais.",
-      en: "Bug fixes and stability follow-up after launch at zero extra cost.",
+      ar: "يُمنح Design Mid مجاناً مقابل نشر Video Collab على Instagram + Facebook + TikTok مع Stories عند إطلاق الموقع.",
+      fr: "Le Design Mid est offert en échange d'une vidéo Collab sur Instagram + Facebook + TikTok + Stories au lancement.",
+      en: "Design Mid is granted free in exchange for a launch Video Collab on Instagram + Facebook + TikTok + Stories.",
     },
   },
   {
     id: "transparent",
     title: {
-      ar: "تكاليف واضحة دون مفاجآت",
-      fr: "Tarification claire sans surprise",
-      en: "Transparent costs, zero surprises",
+      ar: "بدون مصاريف استضافة مخفية",
+      fr: "Zéro frais d'hébergement caché",
+      en: "Zero hidden hosting fees",
     },
     description: {
-      ar: "الاستضافة الأولية بـ 0 DA. الرسوم السنوية الوحيدة الاختيارية هي اسم النطاق المختار ($).",
-      fr: "Hébergement initial à 0 DA. Le seul coût annuel optionnel correspond au nom de domaine ($).",
-      en: "Initial hosting is 0 DA. The only optional recurring cost is the chosen domain ($).",
+      ar: "الاستضافة مجانية بـ 0 DA. التكلفة الإضافية الوحيدة الاختيارية هي شراء اسم نطاق سنوي ($).",
+      fr: "Hébergement gratuit à 0 DA. Le seul coût annuel optionnel est le nom de domaine ($).",
+      en: "Hosting is 0 DA. The only optional recurring cost is an annual custom domain ($).",
     },
   },
 ];
 
-export interface AyloraInstallmentRow {
-  month: number;
-  baseShareDa: number;
-  monthlyFeeDa: number;
-  totalDueDa: number;
-}
-
 export interface AyloraQuoteResult {
   baseTotalDa: number;
-  collabDiscountDa: number;
-  projectNetDa: number;
-  paymentPlan: PaymentPlanId;
+  designTier: AyloraDesignTier;
+  designUpgradeDa: number;
+  collabCreditDa: number;
+  netTotalDa: number;
   firstPaymentPct: number;
   firstPaymentDa: number;
-  remainingPrincipalPct: number;
-  remainingPrincipalDa: number;
-  installmentFeeTotalDa: number;
-  installmentRows: AyloraInstallmentRow[];
-  grandTotalPayableDa: number;
+  secondPaymentPct: number;
+  secondPaymentDa: number;
   domain: AyloraDomainOption;
-}
-
-/**
- * Splits a principal amount into 3 clean 50 DA multiples whose sum is EXACTLY `principal`.
- * Any remaining 50 DA step(s) go onto Month 1 (and Month 2 if needed) so there is 0 DA rounding error.
- */
-function splitRemainingIntoThree(principal: number): [number, number, number] {
-  const unit = 50;
-  const totalUnits = Math.round(principal / unit);
-  if (totalUnits * unit === principal) {
-    const baseUnits = Math.floor(totalUnits / 3);
-    const remUnits = totalUnits - baseUnits * 3;
-    return [
-      (baseUnits + (remUnits >= 1 ? 1 : 0)) * unit,
-      (baseUnits + (remUnits >= 2 ? 1 : 0)) * unit,
-      baseUnits * unit,
-    ];
-  }
-  const base = Math.floor(principal / 3);
-  const rem = principal - base * 3;
-  return [base + (rem >= 1 ? 1 : 0), base + (rem >= 2 ? 1 : 0), base];
 }
 
 export function calculateAyloraQuote(params: {
   domainId: DomainOptionId;
+  designTierId: DesignTierId;
   collabEnabled: boolean;
-  paymentPlan: PaymentPlanId;
 }): AyloraQuoteResult {
   const domain =
     AYLORA_DOMAIN_OPTIONS.find((opt) => opt.id === params.domainId) ??
-    AYLORA_DOMAIN_OPTIONS[1];
-  const collabDiscountDa = params.collabEnabled ? AYLORA_COLLAB_DISCOUNT_DA : 0;
-  const projectNetDa = AYLORA_BASE_TOTAL_DA - collabDiscountDa;
+    AYLORA_DOMAIN_OPTIONS[0];
+  const designTier =
+    AYLORA_DESIGN_TIERS.find((t) => t.id === params.designTierId) ??
+    AYLORA_DESIGN_TIERS[0];
 
-  const firstPaymentDa = Math.round(
-    (projectNetDa * AYLORA_FIRST_PAYMENT_PCT) / 100
-  );
-  const remainingPrincipalDa = projectNetDa - firstPaymentDa;
-
-  const isInstallments = params.paymentPlan === "installments_3m";
-  const [m1, m2, m3] = splitRemainingIntoThree(remainingPrincipalDa);
-  const installmentRows: AyloraInstallmentRow[] = isInstallments
-    ? [m1, m2, m3].map((share, idx) => ({
-        month: idx + 1,
-        baseShareDa: share,
-        monthlyFeeDa: AYLORA_INSTALLMENT_MONTHLY_FEE_DA,
-        totalDueDa: share + AYLORA_INSTALLMENT_MONTHLY_FEE_DA,
-      }))
-    : [];
-
-  const installmentFeeTotalDa = isInstallments
-    ? AYLORA_INSTALLMENT_TOTAL_FEE_DA
+  const designUpgradeDa = designTier.priceDa;
+  const collabCreditDa = params.collabEnabled
+    ? Math.min(designUpgradeDa, AYLORA_COLLAB_OFFER.creditDa)
     : 0;
-  const grandTotalPayableDa = projectNetDa + installmentFeeTotalDa;
+
+  const netTotalDa = AYLORA_BASE_TOTAL_DA + designUpgradeDa - collabCreditDa;
+  const firstPaymentDa = Math.round(
+    (netTotalDa * AYLORA_FIRST_PAYMENT_PCT) / 100
+  );
+  const secondPaymentDa = netTotalDa - firstPaymentDa;
 
   return {
     baseTotalDa: AYLORA_BASE_TOTAL_DA,
-    collabDiscountDa,
-    projectNetDa,
-    paymentPlan: params.paymentPlan,
+    designTier,
+    designUpgradeDa,
+    collabCreditDa,
+    netTotalDa,
     firstPaymentPct: AYLORA_FIRST_PAYMENT_PCT,
     firstPaymentDa,
-    remainingPrincipalPct: AYLORA_SECOND_PAYMENT_PCT,
-    remainingPrincipalDa,
-    installmentFeeTotalDa,
-    installmentRows,
-    grandTotalPayableDa,
+    secondPaymentPct: AYLORA_SECOND_PAYMENT_PCT,
+    secondPaymentDa,
     domain,
   };
 }
@@ -679,132 +519,85 @@ export function formatDa(amount: number): string {
 }
 
 export const AYLORA_UI_COPY = {
-  gate: {
-    badge: {
-      ar: "وصول خاص ومحمي",
-      fr: "Accès Privé & Protégé",
-      en: "Private & Protected Access",
-    },
-    title: {
-      ar: "دخول خاص إلى العقد",
-      fr: "Accès Privé au Contrat",
-      en: "Private Contract Access",
-    },
-    subtitle: {
-      ar: "أدخل رمز الدخول الشخصي للاطلاع على تفاصيل المشروع والتسعيرة.",
-      fr: "Entrez votre code d'accès personnel pour consulter la proposition détaillée.",
-      en: "Enter your personal access code to view the project scope and pricing.",
-    },
-    placeholder: {
-      ar: "أدخل رمز الدخول",
-      fr: "Code d'accès",
-      en: "Enter access code",
-    },
-    submit: {
-      ar: "فتح العقد",
-      fr: "Déverrouiller le contrat",
-      en: "Unlock Contract",
-    },
-    submitting: {
-      ar: "جاري التحقق...",
-      fr: "Vérification...",
-      en: "Verifying...",
-    },
-    errorInvalid: {
-      ar: "رمز الدخول غير صحيح. يرجى المحاولة مجدداً.",
-      fr: "Code d'accès incorrect. Veuillez réessayer.",
-      en: "Incorrect access code. Please try again.",
-    },
-    errorGeneric: {
-      ar: "حدث خطأ أثناء التحقق. أعد المحاولة بعد لحظة.",
-      fr: "Une erreur est survenue. Veuillez réessayer dans un instant.",
-      en: "A verification error occurred. Please try again shortly.",
-    },
-    footerNote: {
-      ar: "وثيقة سرية مخصصة حصرياً لعلامة AYLORA",
-      fr: "Document confidentiel réservé exclusivement à AYLORA",
-      en: "Confidential document prepared exclusively for AYLORA",
-    },
-  },
   header: {
     pdf: {
       ar: "طباعة / PDF",
       fr: "PDF",
       en: "PDF",
     },
-    lock: {
-      ar: "قفل",
-      fr: "Verrouiller",
-      en: "Lock",
-    },
     privateLabel: {
-      ar: "وثيقة خاصة — AYLORA",
-      fr: "Document privé — AYLORA",
-      en: "Private document — AYLORA",
+      ar: "عرض مشروع — AYLORA",
+      fr: "Proposition — AYLORA",
+      en: "Project Proposal — AYLORA",
     },
   },
   hero: {
     eyebrow: {
-      ar: "عرض سعر ودفتر شروط — نسخة خاصة",
-      fr: "Proposition commerciale & cahier des charges",
-      en: "Commercial proposal & project scope",
+      ar: "عرض تطوير متجر واجهة + طلبات WhatsApp",
+      fr: "Proposition Site Vitrine E-Commerce & Commandes WhatsApp",
+      en: "Storefront Website & WhatsApp Order Proposal",
     },
     title: {
-      ar: "AYLORA — العرض التقني والمالي",
-      fr: "AYLORA — Proposition & Cahier des Charges",
-      en: "AYLORA — Proposal & Scope of Work",
+      ar: "AYLORA — العرض المبسّط والعملي",
+      fr: "AYLORA — Offre Essentielle & Sur Mesure",
+      en: "AYLORA — Essential Storefront Proposal",
     },
     subtitle: {
-      ar: "متجر إلكتروني مخصص، فضاء موزعين B2B خاص، برنامج إدارة مكتبي مع مزامنة فورية، وربط Yalidine API عبر 58 ولاية.",
-      fr: "Site E-Commerce Personnalisé, Espace Revendeurs B2B, Logiciel de Gestion Desktop & Intégration Yalidine API.",
-      en: "Custom E-Commerce Store, Private B2B Reseller Portal, Desktop Management App & Yalidine API Integration.",
+      ar: "موقع بتصميم أنيق ومتجاوب لعرض منتجات AYLORA مع نموذج طلب ذكي يملؤه الزبون ويُرسل مباشرة إلى WhatsApp.",
+      fr: "Un site au design soigné pour présenter les produits AYLORA avec formulaire de commande envoyé directement sur WhatsApp.",
+      en: "A refined, responsive storefront showcasing AYLORA products with an order form sent straight to WhatsApp.",
     },
     kpiTotal: {
-      ar: "السعر الأساسي المفصل",
-      fr: "Valeur Totale Détaillée",
-      en: "Total Itemized Value",
+      ar: "السعر الأساسي (Design Simple)",
+      fr: "Prix de base (Design Simple)",
+      en: "Base Price (Design Simple)",
     },
     kpiTotalSub: {
-      ar: "4 وحدات متكاملة (22 ميزة)",
-      fr: "4 modules complets (22 fonctions)",
-      en: "4 complete modules (22 features)",
+      ar: "تصميم + كتالوج + فورم WhatsApp",
+      fr: "Design + Catalogue + Form WhatsApp",
+      en: "Design + Catalog + WhatsApp Form",
     },
-    kpiDiscount: {
-      ar: "تخفيض Collab + Stories",
-      fr: "Remise Collab + Stories",
-      en: "Collab + Stories Discount",
+    kpiCollab: {
+      ar: "ميزة عرض Collab",
+      fr: "Avantage Offre Collab",
+      en: "Collab Offer Bonus",
     },
-    kpiDiscountSub: {
-      ar: "فيديو + ستوري في كل المنصات",
-      fr: "Vidéo + Stories tous réseaux",
-      en: "Video + Stories across all media",
+    kpiCollabValue: {
+      ar: "Design Mid مجاناً",
+      fr: "Design Mid Offert",
+      en: "Design Mid FREE",
+    },
+    kpiCollabSub: {
+      ar: "فيديو IG + FB + TikTok + Stories",
+      fr: "Vidéo IG + FB + TikTok + Stories",
+      en: "IG + FB + TikTok Video + Stories",
     },
     kpiTimeline: {
-      ar: "مدة الإنجاز الكاملة",
-      fr: "Délai Total",
-      en: "Total Delivery Time",
+      ar: "مدة الإنجاز",
+      fr: "Délai de Livraison",
+      en: "Delivery Timeline",
     },
     kpiDaysValue: {
-      ar: "25 يوماً",
-      fr: "25 Jours",
-      en: "25 Days",
+      ar: "7 أيام",
+      fr: "7 Jours",
+      en: "7 Days",
     },
     kpiDaysBreak: {
-      ar: "(21 يوم + 3 أيام + 1 يوم)",
-      fr: "(21j + 3j + 1j)",
-      en: "(21d + 3d + 1d)",
+      ar: "(5 أيام + 1 يوم + 1 يوم)",
+      fr: "(5j + 1j + 1j)",
+      en: "(5d + 1d + 1d)",
     },
   },
   modules: {
     sectionTitle: {
-      ar: "تفصيل الوحدات والتسعيرة",
-      fr: "Détail des Modules & Tarification",
-      en: "Itemized Modules & Pricing",
+      ar: "ما سنقوم ببنائه في الباقة الأساسية (20,000 DA)",
+      fr: "Ce que nous construisons dans l'offre de base (20,000 DA)",
+      en: "What We Build in the Base Package (20,000 DA)",
     },
     sectionSubtitle: {
-      ar: "اضغط على أي بند لعرض شرحه المختصر، أو افتح كل التفاصيل دفعة واحدة.",
-      fr: "Cliquez sur une ligne pour voir son descriptif, ou développez tout en un clic.",
-      en: "Click any item to view its description, or expand all details at once.",
+      ar: "اضغط على أي بند لعرض شرحه، أو اعرض كل التفاصيل دفعة واحدة.",
+      fr: "Cliquez sur une ligne pour voir son détail, ou développez tout.",
+      en: "Tap any item to see details, or expand all at once.",
     },
     expandAll: {
       ar: "عرض كل التفاصيل",
@@ -817,9 +610,9 @@ export const AYLORA_UI_COPY = {
       en: "Collapse all",
     },
     ledgerProofLabel: {
-      ar: "مجموع الوحدات الأربع",
-      fr: "Somme des 4 modules",
-      en: "Sum of all 4 modules",
+      ar: "مجموع الباقة الأساسية",
+      fr: "Total de l'offre de base",
+      en: "Base package total",
     },
   },
   timeline: {
@@ -829,26 +622,56 @@ export const AYLORA_UI_COPY = {
       en: "Execution Timeline",
     },
     sectionSubtitle: {
-      ar: "توزيع واضح للمراحل على مدار 25 يوماً من الانطلاق حتى التسليم والتدريب.",
-      fr: "Répartition transparente des phases sur 25 jours du lancement à la livraison.",
-      en: "Transparent phase breakdown across 25 days from kickoff to handover.",
+      ar: "تسليم سريع ومتكامل خلال 7 أيام من الانطلاق حتى الإطلاق.",
+      fr: "Livraison complète en 7 jours du démarrage à la mise en ligne.",
+      en: "Fast end-to-end delivery across 7 days from kickoff to launch.",
     },
   },
   configurator: {
     sectionTitle: {
-      ar: "تهيئة العرض وخطة الدفع",
-      fr: "Configuration & Modalités de Paiement",
-      en: "Quote Configurator & Payment Plan",
+      ar: "اختر مستوى التصميم وعرض Collab",
+      fr: "Choisissez votre niveau de Design & Offre Collab",
+      en: "Choose Your Design Tier & Collab Offer",
+    },
+    designTitle: {
+      ar: "مستوى التصميم والواجهة",
+      fr: "Niveau de Design & Interface",
+      en: "Design & Interface Tier",
+    },
+    designSubtitle: {
+      ar: "يمكنك الاكتفاء بـ Design Simple الموجود في العقد أو الترقية إلى Mid / Professional.",
+      fr: "Gardez le Design Simple inclus ou passez à Mid / Professional.",
+      en: "Keep the included Design Simple or upgrade to Mid / Professional.",
+    },
+    includedLabel: {
+      ar: "مشمول (+0 DA)",
+      fr: "Inclus (+0 DA)",
+      en: "Included (+0 DA)",
+    },
+    freeWithCollabLabel: {
+      ar: "مجاني بـ Collab (0 DA)",
+      fr: "OFFERT via Collab (0 DA)",
+      en: "FREE via Collab (0 DA)",
+    },
+    collabTitle: {
+      ar: "عرض التعاون الإعلامي (Collab)",
+      fr: "Offre Collaboration (Collab)",
+      en: "Collab Partnership Offer",
+    },
+    collabNote: {
+      ar: "اقبل نشر Video Collab على Instagram + Facebook + TikTok + Stories واحصل على Design Mid مجاناً!",
+      fr: "Acceptez la vidéo Collab sur Instagram + Facebook + TikTok + Stories et obtenez Design Mid gratuitement !",
+      en: "Accept the Video Collab on Instagram + Facebook + TikTok + Stories and get Design Mid for FREE!",
     },
     domainTitle: {
-      ar: "اسم النطاق (سنوي — مستقل عن تكلفة الإنجاز)",
-      fr: "Nom de domaine (Annuel — séparé du projet)",
-      en: "Domain name (Annual — separate from project fee)",
+      ar: "اسم النطاق (سنوي — اختياري)",
+      fr: "Nom de domaine (Annuel — optionnel)",
+      en: "Domain Name (Annual — optional)",
     },
     hostingNote: {
-      ar: "الاستضافة الأولية مشمولة بـ 0 DA",
-      fr: "Hébergement initial inclus à 0 DA",
-      en: "Initial hosting included at 0 DA",
+      ar: "الاستضافة مشمولة بـ 0 DA",
+      fr: "Hébergement inclus à 0 DA",
+      en: "Hosting included at 0 DA",
     },
     recommended: {
       ar: "مُوصى به",
@@ -860,43 +683,13 @@ export const AYLORA_UI_COPY = {
       fr: "/ an",
       en: "/ yr",
     },
-    collabTitle: {
-      ar: "تخفيض التعاون الإعلامي (Collab)",
-      fr: "Réduction Collaboration (Collab)",
-      en: "Collab Partnership Discount",
-    },
-    collabNote: {
-      ar: "يخفض إجمالي المشروع مباشرة بـ 9,000 DA (من 125,000 إلى 116,000 DA) وقابل للدمج مع التقسيط.",
-      fr: "Déduit 9,000 DA du projet (125,000 → 116,000 DA), cumulable avec le paiement en 3 mois.",
-      en: "Deducts 9,000 DA from the project (125,000 → 116,000 DA), combinable with 3-month installments.",
-    },
     paymentTitle: {
-      ar: "طريقة الدفع (الدفع المباشر أو التقسيط على 3 أشهر)",
-      fr: "Mode de Paiement (Direct ou Échelonné sur 3 mois)",
-      en: "Payment Method (Standard or 3-Month Installments)",
-    },
-    planStandardTitle: {
-      ar: "دفع مباشر (15% + 85%)",
-      fr: "Paiement direct (15% + 85%)",
-      en: "Standard (15% + 85%)",
-    },
-    planStandardBadge: {
-      ar: "0 DA رسوم",
-      fr: "0 DA de frais",
-      en: "0 DA fees",
-    },
-    planInstallmentsTitle: {
-      ar: "تقسيط على 3 أشهر",
-      fr: "Échelonné sur 3 mois",
-      en: "3-Month Installments",
-    },
-    planInstallmentsBadge: {
-      ar: "+2,000 DA / شهر",
-      fr: "+2,000 DA / mois",
-      en: "+2,000 DA / mo",
+      ar: "نظام الدفع (15% + 85%)",
+      fr: "Modalité de Paiement (15% + 85%)",
+      en: "Payment Schedule (15% + 85%)",
     },
     paymentStep1Title: {
-      ar: "الدفعة الأولى — 15% (قبل الانطلاق)",
+      ar: "الدفعة الأولى — 15% (عند البدء)",
       fr: "1er versement — 15% (au démarrage)",
       en: "First payment — 15% (at kickoff)",
     },
@@ -911,36 +704,9 @@ export const AYLORA_UI_COPY = {
       en: "Second payment — 85% (after delivery)",
     },
     paymentStep2Desc: {
-      ar: "تُدفع في اليوم 25 بعد المراجعة النهائية، التثبيت، والتدريب.",
-      fr: "Réglé au Jour 25 après validation finale, installation et formation.",
-      en: "Paid on Day 25 following final review, installation, and training.",
-    },
-    installmentExplain: {
-      ar: "يُدفع 15% قبل الانطلاق، وتُقسّم الـ 85% المتبقية على 3 دفعات شهرية مع إضافة 2,000 DA عن كل شهر (+6,000 DA إجمالاً).",
-      fr: "15% au démarrage, puis les 85% restants répartis sur 3 mensualités avec +2,000 DA par mois (+6,000 DA au total).",
-      en: "15% paid at kickoff; the remaining 85% is divided across 3 monthly payments with +2,000 DA added per month (+6,000 DA total).",
-    },
-    monthLabels: {
-      1: {
-        ar: "الشهر 1 (عند الاستلام)",
-        fr: "Mois 1 (à la livraison)",
-        en: "Month 1 (on delivery)",
-      },
-      2: {
-        ar: "الشهر 2 (+30 يوماً)",
-        fr: "Mois 2 (+30 jours)",
-        en: "Month 2 (+30 days)",
-      },
-      3: {
-        ar: "الشهر 3 (+60 يوماً)",
-        fr: "Mois 3 (+60 jours)",
-        en: "Month 3 (+60 days)",
-      },
-    } as Record<number, LocalizedText>,
-    installmentMathPrefix: {
-      ar: "القسط الأساسي",
-      fr: "Part 85%",
-      en: "85% share",
+      ar: "تُدفع عند التسليم في اليوم السابع بعد المراجعة والاختبار.",
+      fr: "Réglé à la livraison au Jour 7 après validation et tests.",
+      en: "Paid upon delivery on Day 7 after final review and testing.",
     },
   },
   receipt: {
@@ -950,24 +716,29 @@ export const AYLORA_UI_COPY = {
       en: "Final Summary — AYLORA",
     },
     baseProject: {
-      ar: "السعر الأساسي للمشروع",
-      fr: "Total Projet de base",
-      en: "Base Project Total",
+      ar: "الباقة الأساسية (Design Simple)",
+      fr: "Offre de base (Design Simple)",
+      en: "Base Package (Design Simple)",
     },
-    discountCollab: {
-      ar: "تخفيض Collab + Stories",
-      fr: "Remise Collab + Stories",
-      en: "Collab + Stories Discount",
+    designUpgrade: {
+      ar: "ترقية التصميم",
+      fr: "Mise à niveau Design",
+      en: "Design Upgrade",
     },
-    installmentFee: {
-      ar: "رسوم التقسيط (3 × 2,000 DA)",
-      fr: "Frais échelonnement (3 × 2,000 DA)",
-      en: "Installment fee (3 × 2,000 DA)",
+    collabBonus: {
+      ar: "هدية Collab (Design Mid مجاناً)",
+      fr: "Avantage Collab (Design Mid offert)",
+      en: "Collab Bonus (Design Mid FREE)",
     },
     netTotal: {
       ar: "الإجمالي النهائي للدفع",
-      fr: "Total Final à Payer",
-      en: "Final Total Payable",
+      fr: "Total Net à Payer",
+      en: "Net Total Due",
+    },
+    selectedDesign: {
+      ar: "التصميم المختار",
+      fr: "Design choisi",
+      en: "Selected design",
     },
     selectedDomain: {
       ar: "النطاق المختار",
@@ -975,19 +746,19 @@ export const AYLORA_UI_COPY = {
       en: "Selected domain",
     },
     hostingLabel: {
-      ar: "الاستضافة الأولية",
-      fr: "Hébergement initial",
-      en: "Initial hosting",
+      ar: "الاستضافة",
+      fr: "Hébergement",
+      en: "Hosting",
     },
     pay1Label: {
-      ar: "قبل الانطلاق (15% — العمل والبناء)",
-      fr: "Démarrage (15% — Travail & build)",
-      en: "Kickoff (15% — Work & build)",
+      ar: "الدفعة 1 (15% — عند البدء)",
+      fr: "Versement 1 (15% — Démarrage)",
+      en: "Payment 1 (15% — Kickoff)",
     },
     pay2Label: {
-      ar: "بعد الاستلام (85% — اليوم 25)",
-      fr: "Après livraison (85% — Jour 25)",
-      en: "After delivery (85% — Day 25)",
+      ar: "الدفعة 2 (85% — بعد الاستلام)",
+      fr: "Versement 2 (85% — Livraison)",
+      en: "Payment 2 (85% — Delivery)",
     },
     whatsappCta: {
       ar: "تأكيد العرض عبر WhatsApp",
@@ -1002,43 +773,16 @@ export const AYLORA_UI_COPY = {
   },
   terms: {
     sectionTitle: {
-      ar: "التزامات وضمانات التنفيذ",
-      fr: "Engagements & Garanties",
-      en: "Commitments & Guarantees",
-    },
-  },
-  mobileBar: {
-    planStandard: {
-      ar: "15% + 85%",
-      fr: "15% + 85%",
-      en: "15% + 85%",
-    },
-    planInstallments: {
-      ar: "تقسيط 3 أشهر",
-      fr: "3 Mois",
-      en: "3 Months",
-    },
-    collabBadge: {
-      ar: "Collab -9k",
-      fr: "Collab -9k",
-      en: "Collab -9k",
-    },
-    summaryBtn: {
-      ar: "الملخص",
-      fr: "Détails",
-      en: "Summary",
-    },
-    confirmBtn: {
-      ar: "تأكيد",
-      fr: "Valider",
-      en: "Confirm",
+      ar: "شروط وتفاصيل الاتفاق",
+      fr: "Conditions & Détails de l'Accord",
+      en: "Terms & Agreement Details",
     },
   },
   footer: {
     note: {
-      ar: "Salon DZ Tech × AYLORA — جميع مبالغ المشروع بالدينار الجزائري (DA) باستثناء رسوم النطاق السنوية ($).",
-      fr: "Salon DZ Tech × AYLORA — Tous les montants du projet sont en DA hors nom de domaine annuel ($).",
-      en: "Salon DZ Tech × AYLORA — All project fees are in DA excluding the optional annual domain ($).",
+      ar: "Salon DZ Tech × AYLORA — جميع المبالغ بالدينار الجزائري (DA) باستثناء رسوم النطاق السنوية الاختيارية ($).",
+      fr: "Salon DZ Tech × AYLORA — Tous les montants sont en DA hors nom de domaine annuel optionnel ($).",
+      en: "Salon DZ Tech × AYLORA — All project fees are in DA excluding optional annual domain ($).",
     },
   },
 };
@@ -1048,104 +792,56 @@ export function buildAyloraWhatsAppUrl(
   quote: AyloraQuoteResult,
   collabEnabled: boolean
 ): string {
-  const collabLine = collabEnabled
+  const collabText = collabEnabled
     ? locale === "ar"
-      ? "تخفيض Collab + Stories في كل المنصات (-9,000 DA)"
+      ? "نعم (Video Collab IG + FB + TikTok + Stories ← Design Mid مجاناً)"
       : locale === "fr"
-        ? "Offre Collab + Stories tous réseaux (-9,000 DA)"
-        : "Collab Video + Stories all media (-9,000 DA)"
+        ? "Oui (Vidéo Collab IG + FB + TikTok + Stories → Design Mid offert)"
+        : "Yes (Video Collab IG + FB + TikTok + Stories → Design Mid FREE)"
     : locale === "ar"
-      ? "بدون تخفيض Collab"
+      ? "لا (بدون عرض Collab)"
       : locale === "fr"
-        ? "Sans remise Collab"
-        : "No Collab discount";
+        ? "Non (sans offre Collab)"
+        : "No (without Collab offer)";
 
   const domainText = `${quote.domain.label} ($${quote.domain.annualUsd}/${locale === "ar" ? "سنة" : locale === "fr" ? "an" : "yr"})`;
-  const isInstallments = quote.paymentPlan === "installments_3m";
-
-  let paymentLines: string[];
-  if (isInstallments) {
-    const [r1, r2, r3] = quote.installmentRows;
-    if (locale === "ar") {
-      paymentLines = [
-        `- طريقة الدفع: تقسيط على 3 أشهر (+2,000 DA / شهر = +6,000 DA)`,
-        `- الإجمالي النهائي للدفع: ${formatDa(quote.grandTotalPayableDa)}`,
-        `  • الدفعة الأولى (15% قبل الانطلاق): ${formatDa(quote.firstPaymentDa)}`,
-        `  • الشهر 1 (عند الاستلام): ${formatDa(r1.totalDueDa)}`,
-        `  • الشهر 2 (+30 يوماً): ${formatDa(r2.totalDueDa)}`,
-        `  • الشهر 3 (+60 يوماً): ${formatDa(r3.totalDueDa)}`,
-      ];
-    } else if (locale === "fr") {
-      paymentLines = [
-        `- Mode de paiement : Échelonné sur 3 mois (+2,000 DA / mois = +6,000 DA)`,
-        `- Total Final à Payer : ${formatDa(quote.grandTotalPayableDa)}`,
-        `  • Démarrage (15% travail & build) : ${formatDa(quote.firstPaymentDa)}`,
-        `  • Mois 1 (livraison) : ${formatDa(r1.totalDueDa)}`,
-        `  • Mois 2 (+30 jours) : ${formatDa(r2.totalDueDa)}`,
-        `  • Mois 3 (+60 jours) : ${formatDa(r3.totalDueDa)}`,
-      ];
-    } else {
-      paymentLines = [
-        `- Payment Plan: 3-Month Installments (+2,000 DA / mo = +6,000 DA)`,
-        `- Final Total Payable: ${formatDa(quote.grandTotalPayableDa)}`,
-        `  • Kickoff (15% work & build): ${formatDa(quote.firstPaymentDa)}`,
-        `  • Month 1 (on delivery): ${formatDa(r1.totalDueDa)}`,
-        `  • Month 2 (+30 days): ${formatDa(r2.totalDueDa)}`,
-        `  • Month 3 (+60 days): ${formatDa(r3.totalDueDa)}`,
-      ];
-    }
-  } else {
-    if (locale === "ar") {
-      paymentLines = [
-        `- طريقة الدفع: مباشر (15% + 85% — بدون رسوم إضافية)`,
-        `- الإجمالي النهائي للدفع: ${formatDa(quote.grandTotalPayableDa)}`,
-        `  • الدفعة الأولى (15% مصاريف العمل والبناء): ${formatDa(quote.firstPaymentDa)}`,
-        `  • الدفعة الثانية (85% بعد الاستلام): ${formatDa(quote.remainingPrincipalDa)}`,
-      ];
-    } else if (locale === "fr") {
-      paymentLines = [
-        `- Mode de paiement : Direct (15% + 85% — 0 DA de frais)`,
-        `- Total Final à Payer : ${formatDa(quote.grandTotalPayableDa)}`,
-        `  • 1er versement (15% travail & build) : ${formatDa(quote.firstPaymentDa)}`,
-        `  • 2e versement (85% après livraison) : ${formatDa(quote.remainingPrincipalDa)}`,
-      ];
-    } else {
-      paymentLines = [
-        `- Payment Plan: Standard (15% + 85% — 0 DA fees)`,
-        `- Final Total Payable: ${formatDa(quote.grandTotalPayableDa)}`,
-        `  • First payment (15% work & build): ${formatDa(quote.firstPaymentDa)}`,
-        `  • Second payment (85% after delivery): ${formatDa(quote.remainingPrincipalDa)}`,
-      ];
-    }
-  }
 
   let message: string;
   if (locale === "ar") {
     message = [
-      "السلام عليكم، أؤكد عرض مشروع AYLORA:",
-      `- السعر الأساسي: ${formatDa(quote.baseTotalDa)}`,
-      `- التخفيض: ${collabLine}`,
-      ...paymentLines,
+      "السلام عليكم، أؤكد عرض موقع AYLORA:",
+      `- الباقة الأساسية: ${formatDa(quote.baseTotalDa)}`,
+      `- مستوى التصميم: ${quote.designTier.title.ar}`,
+      `- عرض Collab: ${collabText}`,
+      `- الإجمالي الصافي: ${formatDa(quote.netTotalDa)}`,
+      `- الدفعة الأولى (15% عند البدء): ${formatDa(quote.firstPaymentDa)}`,
+      `- الدفعة الثانية (85% بعد الاستلام): ${formatDa(quote.secondPaymentDa)}`,
       `- النطاق المختار: ${domainText}`,
-      "- مدة الإنجاز: 25 يوماً (21 + 3 + 1)",
+      "- مدة الإنجاز: 7 أيام",
     ].join("\n");
   } else if (locale === "fr") {
     message = [
-      "Bonjour, je valide la proposition du projet AYLORA :",
-      `- Total de base : ${formatDa(quote.baseTotalDa)}`,
-      `- Remise : ${collabLine}`,
-      ...paymentLines,
+      "Bonjour, je valide la proposition du site AYLORA :",
+      `- Offre de base : ${formatDa(quote.baseTotalDa)}`,
+      `- Niveau de Design : ${quote.designTier.title.fr}`,
+      `- Offre Collab : ${collabText}`,
+      `- Total Net : ${formatDa(quote.netTotalDa)}`,
+      `- 1er versement (15% démarrage) : ${formatDa(quote.firstPaymentDa)}`,
+      `- 2e versement (85% livraison) : ${formatDa(quote.secondPaymentDa)}`,
       `- Domaine choisi : ${domainText}`,
-      "- Délai : 25 jours (21 + 3 + 1)",
+      "- Délai : 7 jours",
     ].join("\n");
   } else {
     message = [
-      "Hello, I confirm the AYLORA project proposal:",
-      `- Base total: ${formatDa(quote.baseTotalDa)}`,
-      `- Discount: ${collabLine}`,
-      ...paymentLines,
+      "Hello, I confirm the AYLORA website proposal:",
+      `- Base package: ${formatDa(quote.baseTotalDa)}`,
+      `- Design tier: ${quote.designTier.title.en}`,
+      `- Collab offer: ${collabText}`,
+      `- Net Total: ${formatDa(quote.netTotalDa)}`,
+      `- First payment (15% kickoff): ${formatDa(quote.firstPaymentDa)}`,
+      `- Second payment (85% delivery): ${formatDa(quote.secondPaymentDa)}`,
       `- Selected domain: ${domainText}`,
-      "- Timeline: 25 days (21 + 3 + 1)",
+      "- Timeline: 7 days",
     ].join("\n");
   }
 
