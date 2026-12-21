@@ -15,6 +15,8 @@ import {
   Bot,
   ListOrdered,
   Smartphone,
+  QrCode,
+  BellRing,
 } from "lucide-react";
 import FeatureCarousel, { type FeatureCarouselItem } from "./FeatureCarousel";
 
@@ -32,6 +34,8 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   whatsapp: MessageSquare,
   chatbot: Bot,
   remoteAccess: Smartphone,
+  clientPortal: QrCode,
+  smartUpdates: BellRing,
   multilang: Globe,
 };
 
@@ -42,12 +46,14 @@ const OPERATIONS_KEYS = new Set([
   "queue",
   "payroll",
   "inventory",
+  "smartUpdates",
 ]);
 
 const GROWTH_KEYS = new Set([
+  "clientPortal",
+  "remoteAccess",
   "whatsapp",
   "chatbot",
-  "remoteAccess",
   "loyalty",
   "analytics",
   "multilang",

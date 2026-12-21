@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { motion } from "framer-motion";
@@ -25,11 +25,14 @@ import {
   Monitor,
   ShieldCheck,
   LayoutDashboard,
-  Wallet,
   Tv,
   CalendarCheck,
   Briefcase,
-  ArrowUpRight
+  ArrowUpRight,
+  Settings,
+  Smartphone,
+  Wifi,
+  BellRing,
 } from "lucide-react";
 
 export default function GuidePdfViewer() {
@@ -48,11 +51,12 @@ export default function GuidePdfViewer() {
     containerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  useEffect(() => {
+  const switchToGoogleViewer = () => {
     if (typeof window !== "undefined") {
       setFullDomainUrl(`${window.location.origin}${pdfUrl}`);
     }
-  }, [pdfUrl]);
+    setViewerMode("google");
+  };
 
   const toggleFullscreen = () => {
     if (!isFullscreen) {
@@ -83,8 +87,8 @@ export default function GuidePdfViewer() {
       icon: Laptop,
       title: t("chapter1Title"),
       desc: t("chapter1Desc"),
-      page: 6,
-      pageRange: "6–8",
+      page: 5,
+      pageRange: "5–8",
     },
     {
       icon: ShieldCheck,
@@ -98,70 +102,91 @@ export default function GuidePdfViewer() {
       title: t("chapter3Title"),
       desc: t("chapter3Desc"),
       page: 11,
-      pageRange: "11",
+      pageRange: "11–12",
     },
     {
-      icon: CreditCard,
+      icon: Settings,
       title: t("chapter4Title"),
       desc: t("chapter4Desc"),
-      page: 12,
-      pageRange: "12",
+      page: 13,
+      pageRange: "13–15",
     },
     {
-      icon: Wallet,
+      icon: Briefcase,
       title: t("chapter5Title"),
       desc: t("chapter5Desc"),
-      page: 13,
-      pageRange: "13",
+      page: 16,
+      pageRange: "16–17",
     },
     {
-      icon: Tv,
+      icon: Users,
       title: t("chapter6Title"),
       desc: t("chapter6Desc"),
-      page: 14,
-      pageRange: "14–15",
+      page: 18,
+      pageRange: "18",
     },
     {
       icon: CalendarCheck,
       title: t("chapter7Title"),
       desc: t("chapter7Desc"),
-      page: 16,
-      pageRange: "16",
+      page: 19,
+      pageRange: "19–20",
+    },
+    {
+      icon: Tv,
+      title: t("chapter8Title"),
+      desc: t("chapter8Desc"),
+      page: 21,
+      pageRange: "21–22",
     },
     {
       icon: Package,
-      title: t("chapter8Title"),
-      desc: t("chapter8Desc"),
-      page: 17,
-      pageRange: "17–18",
-    },
-    {
-      icon: Users,
       title: t("chapter9Title"),
       desc: t("chapter9Desc"),
-      page: 19,
-      pageRange: "19",
+      page: 23,
+      pageRange: "23–24",
     },
     {
-      icon: Briefcase,
+      icon: CreditCard,
       title: t("chapter10Title"),
       desc: t("chapter10Desc"),
-      page: 20,
-      pageRange: "20",
+      page: 25,
+      pageRange: "25–27",
     },
     {
       icon: BarChart3,
       title: t("chapter11Title"),
       desc: t("chapter11Desc"),
-      page: 21,
-      pageRange: "21–22",
+      page: 28,
+      pageRange: "28",
     },
     {
       icon: MessageSquareCode,
       title: t("chapter12Title"),
       desc: t("chapter12Desc"),
-      page: 23,
-      pageRange: "23–25",
+      page: 29,
+      pageRange: "29–30",
+    },
+    {
+      icon: Smartphone,
+      title: t("chapter13Title"),
+      desc: t("chapter13Desc"),
+      page: 31,
+      pageRange: "31–33",
+    },
+    {
+      icon: Wifi,
+      title: t("chapter14Title"),
+      desc: t("chapter14Desc"),
+      page: 34,
+      pageRange: "34",
+    },
+    {
+      icon: BellRing,
+      title: t("chapter15Title"),
+      desc: t("chapter15Desc"),
+      page: 35,
+      pageRange: "35–37",
     },
   ];
 
@@ -279,7 +304,7 @@ export default function GuidePdfViewer() {
               </button>
               <button
                 type="button"
-                onClick={() => setViewerMode("google")}
+                onClick={switchToGoogleViewer}
                 className={`relative px-3 py-1 text-xs font-bold rounded-full transition-colors cursor-pointer flex items-center gap-1.5 ${
                   viewerMode === "google"
                     ? "text-white"

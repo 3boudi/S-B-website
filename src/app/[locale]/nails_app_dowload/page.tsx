@@ -1,30 +1,16 @@
 import { setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
 import {
   Download,
   Sparkles,
   ShieldCheck,
-  Package,
-  Layers,
-  FileText,
-  Printer,
-  Calendar,
-  CreditCard,
   Cpu,
   CheckCircle2,
   PhoneCall,
-  Clock,
-  ArrowRight,
-  HardDrive,
-  Monitor,
-  Palette,
   Bell,
-  Zap,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 export default async function NailsAppDownloadPage({
   params,
@@ -67,7 +53,7 @@ export default async function NailsAppDownloadPage({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-600 text-white text-xs font-black uppercase tracking-wider shadow-sm animate-pulse">
                     <Bell className="w-3.5 h-3.5" />
-                    <span>{isAr ? "تحديث جديد متوفر الآن — الإصدار v2.1.0" : "Nouvelle Mise à Jour Disponible — Version v2.1.0"}</span>
+                    <span>{isAr ? "تحديث جديد متوفر الآن — الإصدار v2.2.2" : "Nouvelle Mise à Jour Disponible — Version v2.2.2"}</span>
                   </div>
                   <span className="text-xs font-bold text-pink-600 dark:text-pink-400 bg-pink-500/10 border border-pink-500/20 px-3 py-1 rounded-full">
                     {isAr ? "أكتوبر 2026 • ترقية تلقائية 100%" : "Octobre 2026 • Mise à niveau 100% sans perte"}
@@ -76,7 +62,7 @@ export default async function NailsAppDownloadPage({
 
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                    {isAr ? "ما الجديد في هذا التحديث الجديد لتطبيق SHEYMSS؟" : "Quoi de neuf dans la mise à jour majeure v2.1.0 ?"}
+                    {isAr ? "ما الجديد في تحديث تطبيق SHEYMSS (v2.2.2)؟" : "Quoi de neuf dans la mise à jour SHEYMSS v2.2.2 ?"}
                   </h2>
                   <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5 leading-relaxed">
                     {isAr
@@ -153,7 +139,7 @@ export default async function NailsAppDownloadPage({
                     className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-black text-xs shadow-md shadow-pink-500/30 transition-all cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
-                    <span>{isAr ? "تحميل التحديث v2.1.0 مباشرة" : "Télécharger le Setup v2.1.0"}</span>
+                    <span>{isAr ? "تحميل التحديث v2.2.2 مباشرة" : "Télécharger le Setup v2.2.2"}</span>
                   </a>
                 </div>
               </div>
@@ -164,7 +150,7 @@ export default async function NailsAppDownloadPage({
           <div className="max-w-4xl mx-auto mb-16 overflow-hidden rounded-3xl border border-pink-500/30 bg-[var(--bg-card)] dark:bg-[#111B21] p-6 sm:p-10 shadow-xl relative">
             <div className="absolute top-0 right-0 bg-pink-600 text-white text-xs font-black uppercase px-6 py-2 rounded-bl-2xl tracking-wider shadow-sm flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 fill-current" />
-              <span>{isAr ? "أحدث إصدار v2.1.0" : "Dernière Version v2.1.0"}</span>
+              <span>{isAr ? "أحدث إصدار v2.2.2" : "Dernière Version v2.2.2"}</span>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 items-center">
@@ -182,7 +168,7 @@ export default async function NailsAppDownloadPage({
                   </div>
                   <div>
                     <h2 className="text-2xl font-black text-slate-900 dark:text-white">
-                      SHEYMSS v2.1.0 Setup
+                      SHEYMSS v2.2.2 Setup
                     </h2>
                     <p className="text-xs font-semibold text-pink-600 dark:text-pink-400 mt-0.5">
                       Windows 10 / 11 (64-bit) • ~109 MB • {isAr ? "تحديث جديد 2026" : "Nouvelle Mise à Jour 2026"}
@@ -193,7 +179,7 @@ export default async function NailsAppDownloadPage({
                 <ul className="space-y-3 text-sm text-[var(--text-secondary)]">
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0" />
-                    <span>{isAr ? "فترة تجريبية مجانية 7 أيام مدمجة تلقائياً" : "Période d'essai gratuite 7 jours incluse"}</span>
+                    <span>{isAr ? "إصدار خاص ومخصّص حصرياً لمتجر SHEYMSS" : "Édition dédiée exclusivement à la boutique SHEYMSS"}</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0" />
@@ -206,18 +192,6 @@ export default async function NailsAppDownloadPage({
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0" />
                     <span>{isAr ? "تتبع الكبسولات والمخزون ووحدات Vernis UV برقم ولون" : "Suivi capsules, matières premières et matrice Vernis UV"}</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0" />
-                    <span>{isAr ? "وصول وتحكم لحظي عن بُعد من الهاتف والتابلت عبر QR مع التقاط الصور مباشرة بالكاميرا" : "Accès & gestion à distance en temps réel (mobile/tablette via QR) avec capture photo directe"}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5 p-3 rounded-2xl bg-gradient-to-r from-pink-500/15 via-rose-500/10 to-pink-500/5 border border-pink-500/30 text-pink-900 dark:text-pink-200 font-bold text-xs sm:text-sm shadow-2xs">
-                    <Palette className="w-4 h-4 text-pink-600 dark:text-pink-400 shrink-0 mt-0.5" />
-                    <span>
-                      {isAr
-                        ? "عند شراء نسخة خاصة بك انت يا عزيزي الزبون نغير لك theme لون التطبيق و لوغو لى حسب الطلب"
-                        : "Personnalisation sur mesure : À l'achat de votre version, nous adaptons le thème (couleurs) et le logo selon votre demande"}
-                    </span>
                   </li>
                 </ul>
 
@@ -314,8 +288,8 @@ export default async function NailsAppDownloadPage({
                 <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 font-black text-lg flex items-center justify-center mx-auto">
                   4
                 </div>
-                <h3 className="font-bold text-sm">{isAr ? "ابدأ التجربة" : "Lancer SHEYMSS"}</h3>
-                <p className="text-xs text-[var(--text-secondary)]">{isAr ? "يفتح التطبيق فوراً وتبدأ فترة الـ 7 أيام المجانية" : "L'application s'ouvre avec 7 jours d'essai gratuits"}</p>
+                <h3 className="font-bold text-sm">{isAr ? "افتح التطبيق" : "Lancer SHEYMSS"}</h3>
+                <p className="text-xs text-[var(--text-secondary)]">{isAr ? "يفتح التطبيق فوراً مع استرجاع بياناتك السابقة تلقائياً" : "L'application s'ouvre immédiatement avec vos données conservées"}</p>
               </div>
             </div>
           </div>

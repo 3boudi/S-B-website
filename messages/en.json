@@ -14,7 +14,8 @@
     "mobileDockAria": "Quick mobile navigation",
     "dockDownload": "Download",
     "dockOrder": "Order Now",
-    "settingsLabel": "Preferences"
+    "settingsLabel": "Preferences",
+    "nailsApp": "Nails App"
   },
   "hero": {
     "badge": "Intelligent WhatsApp Booking Chatbot & Salon Management System",
@@ -134,7 +135,7 @@
     "offlineBadge": "Native Offline",
     "includedBadge": "Included ✓",
     "tabs": {
-      "all": "All Tools (12)",
+      "all": "All Tools (14)",
       "operations": "POS, Queue & Team",
       "growth": "WhatsApp & Analytics"
     },
@@ -162,7 +163,7 @@
       {
         "key": "payroll",
         "title": "Automated Employee Payroll",
-        "description": "One-click attendance, accurate salary, commission, and advance tracking, plus automatic WhatsApp notifications to staff on every withdrawal (VIP)."
+        "description": "Modernized worker cards, one-click attendance, exact salary, commission & advance math, plus automatic WhatsApp alerts on staff withdrawals (VIP)."
       },
       {
         "key": "inventory",
@@ -172,7 +173,7 @@
       {
         "key": "loyalty",
         "title": "Built-in Loyalty Program",
-        "description": "Automatic points for every service. Complete client history — services, frequency, and lifetime spend — always at your fingertips."
+        "description": "Classic loyalty points included in Standard, upgrading to an interactive 3D Loyalty Card & branded Client Portal in VIP."
       },
       {
         "key": "analytics",
@@ -192,13 +193,23 @@
       {
         "key": "remoteAccess",
         "title": "Mobile & Tablet Remote Access",
-        "description": "Monitor and manage your salon in real time from any phone or tablet via a password-protected QR link: live revenue, expenses, appointments, inventory, and clients — with 100% local data and zero cloud fees (VIP).",
+        "description": "Monitor and manage your salon live from anywhere via a password-protected QR link on phone or tablet: revenue, expenses, bookings, stock, and clients — 100% local data (VIP).",
         "badge": "100% Local Data"
       },
       {
         "key": "multilang",
         "title": "Arabic, French & English",
         "description": "Switch the entire interface between three languages instantly with full RTL layout, light & dark modes, and responsive scaling for every PC screen size."
+      },
+      {
+        "key": "clientPortal",
+        "title": "Digital Client App & 3D Loyalty Card",
+        "description": "Custom salon link (yourname.salondz.tech) & iPhone/Android PWA featuring an interactive 3D loyalty card, 5-step booking, live queue tickets, account requests, and offline mode (VIP)."
+      },
+      {
+        "key": "smartUpdates",
+        "title": "Background Alerts & Zero-Touch Auto-Update",
+        "description": "Instant Telegram-style Windows background notifications for bookings and tickets, plus automatic silent background update downloads with a 1-click smooth restart."
       }
     ]
   },
@@ -347,6 +358,10 @@
               {
                 "label": "Offline-first encrypted SQLite database",
                 "tooltip": "Runs 100% locally on Windows without internet dependency; online only for activation."
+              },
+              {
+                "label": "Telegram-Style Background Alerts & Auto-Updates",
+                "tooltip": "Instant Windows background notifications and silent automatic updates with 1-click restart."
               }
             ]
           },
@@ -408,6 +423,10 @@
               {
                 "label": "Everything in Standard + Unlimited staff",
                 "tooltip": "Add unlimited barbers, stylists, or beauticians with individual role permissions."
+              },
+              {
+                "label": "Digital Client Portal (3D Loyalty Card & Custom Link)",
+                "tooltip": "Custom yourname.salondz.tech link & mobile PWA with 3D loyalty card, 5-step booking, live queue tickets, and offline viewing."
               },
               {
                 "label": "Smart chair dispatching & Lounge TV mode",
@@ -578,6 +597,20 @@
               "standard": false,
               "vip": "Live Real-Time (QR)",
               "custom": "Dedicated App"
+            },
+            {
+              "feature": "Digital Client Portal (3D Loyalty Card + PWA)",
+              "subtitle": "Custom *.salondz.tech link, 3D loyalty card, 5-step booking, live queue tickets & offline view",
+              "standard": "Classic points",
+              "vip": "Full Portal + 3D + PWA",
+              "custom": "Custom store app"
+            },
+            {
+              "feature": "Background Notifications & Silent Auto-Update",
+              "subtitle": "Instant Telegram-style Windows alerts + automatic background updates with 1-click restart",
+              "standard": true,
+              "vip": true,
+              "custom": true
             }
           ]
         },
@@ -783,6 +816,16 @@
       },
       {
         "category": "features",
+        "q": "Do I receive background notifications for requests, and how do updates work?",
+        "a": "Yes! Windows background notifications work like Telegram to alert you immediately on new booking requests, queue tickets, or client account requests even when minimized. Updates also check and download silently in the background, showing a single Restart to Update button with zero data loss."
+      },
+      {
+        "category": "features",
+        "q": "How do the VIP Digital Client Portal and 3D Loyalty Card work?",
+        "a": "VIP gives your salon a permanent custom HTTPS link (e.g. yourname.salondz.tech) and QR code that clients can install as a PWA on iPhone or Android styled in your salon colors. Clients view their interactive 3D loyalty card (customizable, e.g. 6 visits + 7th free), request appointments in 5 steps or queue tickets subject to your approval, and still access their card offline when the salon PC is shut down."
+      },
+      {
+        "category": "features",
         "q": "How does the Lounge TV Waiting Queue Display work?",
         "a": "Included in both Standard and VIP! With one click inside the Queue page, you can either broadcast live over your shop Wi-Fi to any Smart TV / Android TV (via QR scan, salontv.local, or a 4-digit pairing code at salondz.tech/tv) OR open a dedicated fullscreen HDMI window on a 2nd monitor — updating in real time while the cashier freely uses POS, appointments, and settings."
       },
@@ -844,7 +887,9 @@
       "downloadPage": "Download App",
       "guide": "User Guide",
       "tutorials": "Tutorials",
-      "support": "Support"
+      "support": "Support",
+      "nailsApp": "Nails DZ Tech App",
+      "nailsGuide": "Nails User Guide"
     },
     "contact": {
       "title": "Contact",
@@ -893,22 +938,56 @@
     "androidStandardTitle": "Essential Android App",
     "androidStandardDesc": "Essential version for Android tablets and phones. Easy checkout, client tracking, and appointment booking on any Android device.",
     "androidStandardCta": "Download APK",
-    "androidNote": "⚠️ NOTE: For best experience and comfortable daily use, it is highly recommended to run the system on a tablet or computer.",
+    "androidNote": "NOTE: For the best daily workflow, we recommend running our desktop suites on a Windows PC or tablet.",
     "downloadLinkAndroidVip": "https://salondz.tech/download/salondztech-vip.apk",
     "downloadLinkAndroidStandard": "https://salondz.tech/download/salondztech-standard.apk",
-    "comingSoonBadge": "Coming Soon",
+    "comingSoonBadge": "Soon",
     "androidComingSoonTitle": "Android App is Coming Soon",
     "androidComingSoonDesc": "Our native Android application is currently under active development. We are optimizing it to deliver a seamless experience on tablets and smartphones, allowing you to manage appointments, track clients, and checkout easily on the go.",
     "androidComingSoonNote": "Once released, you will be able to download it directly from the Google Play Store or as a standalone APK file.",
-    "nailsBadge": "Press-on Nails Wholesale Special Edition",
-    "nailsTitle": "SHEYMSS Application — Press-on Nails & Beauty Management",
-    "nailsDesc": "Complete Windows software for managing orders, raw capsules & UV vernis stock, 58 Wilayas multi-carrier thermal shipping labels, and real-time mobile remote access with direct camera capture.",
-    "nailsCta": "Download SHEYMSS (Windows)"
+    "salonSectionBadge": "01 · Salon Management Suite",
+    "salonSectionTitle": "Salon DZ Tech",
+    "salonSectionSubtitle": "Complete offline-first Windows software for barbershops and beauty salons — choose VIP Pro or Core Standard.",
+    "nailsSectionBadge": "02 · Nails & Beauty Wholesale Suite",
+    "nailsBadge": "Flagship Press-on Nails & Beauty App",
+    "nailsVersionBadge": "v1.0 · 7-Day Free Trial",
+    "nailsTitle": "Nails DZ Tech",
+    "nailsSubtitle": "Press-on Nails & Wholesale Management",
+    "nailsDesc": "100% offline Windows desktop app with automatic updates and a 7-day free trial: product catalog, capsules & UV Vernis bottle tracking, 58-Wilaya thermal labels, bilateral finance, and mobile remote control.",
+    "nailsDirectDownloadCta": "Download Nails DZ Tech (.exe)",
+    "nailsCta": "Pricing & Details",
+    "nailsGuideCta": "User Guide PDF",
+    "nailsMetaNote": "Windows 10 / 11 (64-bit) · nailsdztech-setup.exe · 28,000 DA lifetime or 3 × 11,000 DA",
+    "upcomingSectionBadge": "Upcoming DZ Tech Ecosystem Releases",
+    "upcomingSectionTitle": "Coming Soon Applications",
+    "cosmeticSectionBadge": "03 · Cosmetics & Fragrance Retail",
+    "cosmeticTitle": "Cosmetic DZ Tech",
+    "cosmeticBadge": "Soon",
+    "cosmeticDesc": "Dedicated offline desktop system for cosmetics shops and wholesale distributors: fast barcode POS, batch & expiry tracking, brand/shade inventory, and supplier accounting.",
+    "cosmeticNote": "Windows 10 / 11 · Under active development",
+    "salonMobSectionBadge": "04 · Mobile Application",
+    "salonMobTitle": "Salon DZ Mob",
+    "salonMobSubtitle": "Mobile App",
+    "salonMobBadge": "Soon",
+    "salonMobDesc": "Native mobile app for Android & iOS to manage bookings, live waiting queue, clients, and daily salon performance directly from your smartphone.",
+    "salonMobNote": "Mobile App (Android / iOS) · Under active development",
+    "nailsPricingLink": "View Nails DZ Tech Pricing (28,000 DA or 3 × 11,000 DA)",
+    "shymessPrivate": {
+      "sectionTag": "Private Edition — Dedicated Client",
+      "badge": "Private Client — SHEYMSS",
+      "title": "SHEYMSS Desktop Download",
+      "subtitle": "Bespoke desktop software built exclusively for SHEYMSS (completely separated from our main Nails DZ Tech application).",
+      "metaWindows": "Windows 10 / 11 (64-bit)",
+      "metaOffline": "100% Local Offline Database",
+      "cta": "Download SHEYMSS (v2.2.2)",
+      "detailsLink": "SHEYMSS Edition Page",
+      "versionNote": "Private installer: sheymss-vip-setup.exe · v2.2.2 · Dedicated to SHEYMSS only"
+    }
   },
   "guidePage": {
-    "badge": "Updated Visual Guide 2026 • 26 Pages",
+    "badge": "Complete Visual Guide 2026 • 37 Pages (v2 Update)",
     "title": "Comprehensive Visual User Guide",
-    "desc": "Browse the complete illustrated manual for salondztech (26 step-by-step visual pages with arrows). Click any chapter in the interactive table of contents below to jump directly to its page.",
+    "desc": "Browse the complete illustrated manual for Salon DZ Tech (37 step-by-step pages covering the 3D Customer Portal, Remote Control Anywhere, Background Notifications, and Auto-Updates). Click any chapter below to jump directly to its page.",
     "downloadPdf": "Download Guide (PDF)",
     "openNewTab": "Open in New Tab",
     "printPdf": "Print Guide",
@@ -918,36 +997,42 @@
     "fullscreen": "Fullscreen",
     "exitFullscreen": "Exit Fullscreen",
     "viewMode": "View Mode",
-    "mobileNotice": "💡 If you are using a mobile phone, you can download the PDF or open it in fullscreen for a comfortable reading experience.",
-    "chaptersTitle": "Interactive Guide Table of Contents (12 Chapters)",
-    "chapter1Title": "1. Website, Updated Pricing & Installation",
-    "chapter1Desc": "7-day free trial, Standard vs VIP comparison, 7-step Windows installer walkthrough, and SmartScreen bypass.",
-    "chapter2Title": "2. Admin vs Worker Roles & Demo Mode",
-    "chapter2Desc": "Admin password setup, limited Worker access (5 daily pages), interface tour, Dark Mode, and Demo Data.",
-    "chapter3Title": "3. Dashboard & Live Business Analytics",
-    "chapter3Desc": "Track today's revenue, expenses, net profit, and weekly, monthly, and yearly performance charts.",
-    "chapter4Title": "4. Cashier & Point of Sale (POS)",
-    "chapter4Desc": "Select client, worker, and services, apply VIP loyalty points, and print thermal or WhatsApp receipts.",
-    "chapter5Title": "5. Daily Cashbox Float & Z-Report",
-    "chapter5Desc": "Morning opening float lock, instant shortage or match detection at closing, and automatic 00:00 archiving.",
-    "chapter6Title": "6. Live Queue & Waiting-Room Lounge TV",
-    "chapter6Desc": "Manage walk-in tickets and connect a Lounge TV screen via Wi-Fi / QR / salondz.tech/tv or HDMI cable.",
+    "mobileNotice": "Mobile tip: download the PDF or open it in fullscreen for the most comfortable reading experience.",
+    "chaptersTitle": "Interactive Guide Table of Contents (15 Chapters · 37 Pages)",
+    "chapter1Title": "1. Website, Updated 2026 Pricing & Installation",
+    "chapter1Desc": "7-day free trial, updated Standard vs VIP comparison, Windows setup walkthrough, and SmartScreen.",
+    "chapter2Title": "2. Overview, Admin / Worker Roles & Demo Data",
+    "chapter2Desc": "Admin password setup, limited Worker access (5 daily pages), Dark Mode, and Demo Data.",
+    "chapter3Title": "3. Dashboard, Analytics Charts & Top 10 Clients",
+    "chapter3Desc": "Live daily income, expenses, net profit, weekly/monthly/yearly charts, and smart alerts.",
+    "chapter4Title": "4. Settings, Thermal Printers (58/80mm) & Backup",
+    "chapter4Desc": "Custom brand colors & 3 languages, receipt/A4 printer setup, daily auto-backups & JSON restore.",
+    "chapter5Title": "5. Staff (Modern Cards), Attendance & Payroll",
+    "chapter5Desc": "Redesigned staff cards, fixed salary or % commission calculation, attendance, and withdrawals.",
+    "chapter6Title": "6. Clients CRM, Loyalty & Return Reminders",
+    "chapter6Desc": "Client history, visit tracking, automatic chatbot capture, and automated return reminders.",
     "backHome": "Back to Home",
     "tocQuickJump": "Contents (p. 4)",
     "pageLabel": "p.",
     "chaptersSubtitle": "Click any chapter card to jump directly to that page inside the PDF viewer.",
     "chapter7Title": "7. Smart Appointments & WhatsApp Requests",
-    "chapter7Desc": "Conflict-free daily calendar plus WhatsApp booking inbox to approve, edit, or decline with auto reminders.",
-    "chapter8Title": "8. Services, Inventory & Low-Stock Alerts",
-    "chapter8Desc": "Manage services and pricing, link consumables for VIP auto-deduction, low-stock alerts, and suppliers.",
-    "chapter9Title": "9. Clients CRM, VIP Loyalty & Return Reminders",
-    "chapter9Desc": "Client history, loyalty point rewards, automatic bot capture, and +5-day return reminders via WhatsApp.",
-    "chapter10Title": "10. Workers, Payroll, Commissions & Advances",
-    "chapter10Desc": "Team roles, automatic fixed salary or percentage commission calculation, attendance, and cash advances.",
-    "chapter11Title": "11. Financial PDF Reports, Printer & Backup",
-    "chapter11Desc": "Export PDF financial summaries, themes & 3 languages, 58/80mm thermal printers, and local backup/restore.",
-    "chapter12Title": "12. 24/7 WhatsApp AI Bot, Activation & Tutorials",
-    "chapter12Desc": "QR linking with Windows 24/7 background run, 8/10/12-digit license codes, and YouTube video series."
+    "chapter7Desc": "Conflict-free daily timeline plus request inbox to approve, edit, or decline with auto reminders.",
+    "chapter8Title": "8. Live Queue & Waiting-Room Lounge TV",
+    "chapter8Desc": "Priority bookings (#R), walk-ins, and live Lounge TV display via Wi-Fi / QR or HDMI cable.",
+    "chapter9Title": "9. Inventory, Suppliers & Consumable-Linked Services",
+    "chapter9Desc": "Low-stock alerts, restock receipts, and automatic consumable deduction per service (VIP).",
+    "chapter10Title": "10. Cashier (POS), Daily Cashbox Float & Z-Report",
+    "chapter10Desc": "Fast checkout, automatic loyalty visit credit, morning float lock, discrepancy check & 00:00 archive.",
+    "chapter11Title": "11. Financial PDF Reports & Archive",
+    "chapter11Desc": "Full, monthly, and yearly profit summaries, profit margin, and official A4 PDF export.",
+    "chapter12Title": "12. 24/7 WhatsApp AI Chatbot (3 Languages + Darja)",
+    "chapter12Desc": "QR pairing with Windows background run, autonomous booking journey, reminders, and anti-spam.",
+    "chapter13Title": "13. 3D Customer Portal, Mobile PWA & 5-Step Booking",
+    "chapter13Desc": "Custom salon link, 3D loyalty card, PWA install & offline mode, 5-step booking, and account approvals.",
+    "chapter14Title": "14. Remote Control Anywhere from Phone & Tablet (VIP)",
+    "chapter14Desc": "Monitor and manage revenue, bookings, staff, and stock via QR, encrypted HTTPS, and password.",
+    "chapter15Title": "15. Background Notifications, Auto-Update & Activation",
+    "chapter15Desc": "Telegram-style Windows alerts, silent 1-click restart updates, and subscription license keys."
   },
   "tutorialsPage": {
     "badge": "Official Video Academy",
@@ -1076,5 +1161,50 @@
     "guideCardTitle": "User Guide & Tutorials",
     "guideCardDesc": "Illustrated step-by-step manuals",
     "viewGuide": "Open Guide"
+  },
+  "whatsNewV2": {
+    "eyebrow": "WHAT'S NEW IN V2 · SALON & CLIENT CONNECTED",
+    "title": "A Digital App for Your Clients & Full Remote Control Anywhere",
+    "subtitle": "Version 2 brings our biggest upgrades yet: a custom-branded 3D loyalty & booking PWA for your clients, live remote control from your phone, Telegram-style Windows background alerts, and zero-touch silent auto-updates.",
+    "portal": {
+      "badge": "New in v2 · VIP — Digital Client App",
+      "title": "Digital Customer Portal & 3D Loyalty Card",
+      "desc": "Give clients your salon's custom HTTPS link (yourname.salondz.tech) and QR code installable as an iOS/Android PWA automatically styled with your salon colors.",
+      "bullets": [
+        "Interactive 3D Loyalty Card (e.g. 6 visits + 7th free) customizable straight from Clients",
+        "5-step appointment booking, live queue tickets, and owner-approved new client registration",
+        "Offline localStorage mode so clients can view their card even after your salon PC powers off"
+      ]
+    },
+    "remote": {
+      "badge": "Upgraded v2 · VIP — Remote Control",
+      "title": "Control Your Salon Live From Anywhere on Mobile",
+      "desc": "Monitor net revenue, expenses, calendar bookings, waiting queue, and staff live from your smartphone or tablet via a password-protected QR link.",
+      "bullets": [
+        "Real-time revenue, expense, and profit visibility with zero cloud subscription fees",
+        "Add and update bookings, expenses, clients, and inventory straight from mobile",
+        "Database stays 100% local on your salon PC with full security audit logs and session control"
+      ]
+    },
+    "notifications": {
+      "badge": "Standard & VIP · Background Alerts",
+      "title": "Telegram-Style Windows Background Notifications",
+      "desc": "Get instant Windows desktop notifications for booking requests, queue tickets, and account approvals even when minimized, backed by a guided first-launch prompt."
+    },
+    "updater": {
+      "badge": "Standard & VIP · Zero-Touch Auto-Update",
+      "title": "Silent Automatic Updates With 1-Click Restart",
+      "desc": "The desktop app checks and downloads new versions automatically in the background, revealing a single clean restart button to update seamlessly without data loss."
+    },
+    "ctaDownload": "Download v2 (7-Day Free Trial)",
+    "ctaGuide": "Read Updated User Guide",
+    "nailsSpotlight": {
+      "badge": "Dedicated Suite · Nails DZ Tech",
+      "priceTag": "28,000 DA lifetime cash · or 3 installments × 11,000 DA",
+      "title": "Running a Press-on Nails or Beauty Wholesale Store?",
+      "desc": "Explore Nails DZ Tech: nail product catalog, capsules & UV Vernis tracking, 58-Wilaya shipping labels, and bilateral finance — 7-day free trial and free custom name, logo & color branding upon purchase.",
+      "ctaPage": "Explore Nails DZ Tech",
+      "ctaGuide": "Nails Guide (PDF)"
+    }
   }
 }

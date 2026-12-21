@@ -13,6 +13,8 @@ import { FaYoutube, FaTiktok } from "react-icons/fa";
 const FOOTER_NAV = [
   { key: "features", href: "#features" },
   { key: "pricing", href: "#pricing" },
+  { key: "nailsApp", href: "nails" },
+  { key: "nailsGuide", href: "nails/guide" },
   { key: "downloadPage", href: "download" },
   { key: "guide", href: "guide" },
   { key: "tutorials", href: "tutorials" },

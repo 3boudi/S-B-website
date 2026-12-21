@@ -9,16 +9,13 @@ import {
   Printer,
   Calendar,
   CreditCard,
-  Cpu,
   CheckCircle2,
   PhoneCall,
   Download,
   Percent,
   Clock,
-  ArrowRight,
   Database,
   Truck,
-  Award,
   BadgePercent,
   Flame,
   Building2,
@@ -26,9 +23,7 @@ import {
   Palette,
   Laptop,
   Bell,
-  Smartphone,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 export default async function SheymssAppDealPage({
@@ -63,7 +58,7 @@ export default async function SheymssAppDealPage({
           <div className="text-center mb-16 space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full apple-glass border-pink-500/20 text-pink-600 dark:text-pink-400 text-xs font-semibold tracking-wider uppercase mb-1 shadow-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-pink-500" />
-              <span>SHEYMSS B2B • NATIVE SUITE V2.1.0</span>
+              <span>SHEYMSS B2B • NATIVE SUITE V2.2.2</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -73,7 +68,7 @@ export default async function SheymssAppDealPage({
               </div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-600 text-white text-xs font-semibold tracking-tight shadow-xs">
                 <Bell className="w-3 h-3" />
-                <span>{isAr ? "إصدار v2.1.0 متوفر" : "Version v2.1.0"}</span>
+                <span>{isAr ? "إصدار v2.2.2 متوفر" : "Version v2.2.2"}</span>
               </div>
             </div>
 
@@ -95,7 +90,7 @@ export default async function SheymssAppDealPage({
                 className="apple-press px-7 py-3.5 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-sm shadow-lg shadow-pink-500/25 flex items-center gap-2.5 transition-all cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                <span>{isAr ? "تحميل التحديث للكمبيوتر (v2.1.0)" : "Télécharger SHEYMSS (v2.1.0)"}</span>
+                <span>{isAr ? "تحميل التحديث للكمبيوتر (v2.2.2)" : "Télécharger SHEYMSS (v2.2.2)"}</span>
               </a>
 
               <a
@@ -608,34 +603,12 @@ export default async function SheymssAppDealPage({
                   </span>
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                  {isAr ? "11. تخصيص الثيم والشعار مجاناً عند الشراء" : "11. Thème & Logo Personnalisés à l'Achat"}
+                  {isAr ? "11. تخصيص الثيم والشعار الخاص بالمتجر" : "11. Thème & Logo Personnalisés"}
                 </h3>
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   {isAr
-                    ? "عند شراء نسخة خاصة بك انت يا عزيزي الزبون نغير لك theme لون التطبيق و لوغو لى حسب الطلب لتناسب علامتك التجارية تماماً."
-                    : "À l'achat de votre version, nous adaptons le thème (couleurs) et le logo selon votre demande pour correspondre parfaitement à votre identité de marque."}
-                </p>
-              </div>
-
-              {/* 12. Real-Time Mobile & Tablet Remote Access */}
-              <div className="hairline-card-pink p-6 rounded-2xl relative overflow-hidden group space-y-3">
-                <span className="hairline-corner -top-1.5 -left-1.5 text-pink-400/60">+</span>
-                <span className="hairline-corner -top-1.5 -right-1.5 text-pink-400/60">+</span>
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
-                    <Smartphone className="w-5 h-5" />
-                  </div>
-                  <span className="font-mono text-[10px] text-pink-600 dark:text-pink-400 font-bold tracking-wider">
-                    [ MOD-12 // REMOTE_MOBILE ]
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                  {isAr ? "12. الوصول والتحكم عن بُعد من الهاتف والتابلت (مباشر)" : "12. Accès & Gestion à Distance Mobile / Tablette"}
-                </h3>
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  {isAr
-                    ? "تابع المبيعات والمالية والطلبيات والمخزون لحظياً من هاتفك أو التابلت عبر رمز QR محمي بكلمة مرور، مع إمكانية الإضافة والتعديل والتقاط صور المنتجات والمواد مباشرة من كاميرا الهاتف دون تخزين سحابي."
-                    : "Pilotez vos ventes, finances, commandes, stock et rapports en temps réel depuis votre téléphone ou tablette via QR code protégé, avec ajout/modification et prise de photo directe depuis la caméra."}
+                    ? "نسخة مصمّمة خصيصاً بهوية وألوان وشعار متجر SHEYMSS."
+                    : "Édition personnalisée aux couleurs et à l'identité visuelle de la boutique SHEYMSS."}
                 </p>
               </div>
 
@@ -665,8 +638,8 @@ export default async function SheymssAppDealPage({
 
             <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed">
               {isAr
-                ? "حمّل النسخة الكاملة لويندوز الآن واستفد من 7 أيام تجربة مجانية لكافة الميزات المتقدمة وطباعة بوالص الشحن بدون أي التزام."
-                : "Téléchargez la version complète pour Windows dès maintenant et profitez de 7 jours d'essai gratuit avec toutes les fonctionnalités débloquées."}
+                ? "حمّل أحدث إصدار مخصّص لمتجر SHEYMSS على ويندوز (v2.2.2) مع الحفاظ التلقائي على كامل بياناتك وسجلاتك السابقة."
+                : "Téléchargez la dernière mise à jour Windows dédiée à SHEYMSS (v2.2.2) avec conservation automatique de vos données."}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">

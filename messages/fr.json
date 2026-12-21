@@ -14,7 +14,8 @@
     "mobileDockAria": "Navigation rapide mobile",
     "dockDownload": "Télécharger",
     "dockOrder": "Commander",
-    "settingsLabel": "Préférences"
+    "settingsLabel": "Préférences",
+    "nailsApp": "App Nails"
   },
   "hero": {
     "badge": "Système intelligent de Chatbot WhatsApp et de gestion de salon",
@@ -134,7 +135,7 @@
     "offlineBadge": "100% Hors ligne",
     "includedBadge": "Inclus ✓",
     "tabs": {
-      "all": "Tous les outils (12)",
+      "all": "Tous les outils (14)",
       "operations": "Caisse, File & Équipe",
       "growth": "WhatsApp & Analyses"
     },
@@ -162,7 +163,7 @@
       {
         "key": "payroll",
         "title": "Paie automatisée",
-        "description": "Pointage en un clic, calcul précis des salaires, commissions et avances, avec notification WhatsApp automatique à l'employé lors d'un retrait (VIP)."
+        "description": "Cartes équipe modernisées, pointage en 1 clic, calcul exact des salaires, commissions et avances avec alertes WhatsApp à chaque retrait (VIP)."
       },
       {
         "key": "inventory",
@@ -172,7 +173,7 @@
       {
         "key": "loyalty",
         "title": "Programme de fidélité intégré",
-        "description": "Points automatiques pour chaque service. Historique complet du client — services, fréquence et dépenses — toujours à portée de main."
+        "description": "Points de fidélité intégrés en Standard, et carte de fidélité 3D interactive + portail client aux couleurs du salon dans l'édition VIP."
       },
       {
         "key": "analytics",
@@ -192,13 +193,23 @@
       {
         "key": "remoteAccess",
         "title": "Accès & Pilotage à Distance (Mobile / Tablette)",
-        "description": "Suivez votre salon en temps réel depuis votre téléphone ou tablette via QR code protégé par mot de passe : revenus, dépenses, rendez-vous, stock et clients — vos données restent 100% locales sans frais cloud (VIP).",
+        "description": "Pilotez votre salon partout depuis votre smartphone ou tablette via QR code sécurisé : revenus, dépenses, RDV, stock et clients en direct — 100% données locales sans cloud (VIP).",
         "badge": "100% données locales"
       },
       {
         "key": "multilang",
         "title": "Arabe, Français & Anglais",
         "description": "Changez la langue de l'interface instantanément (RTL complet en arabe), mode clair et sombre, et affichage adapté à toutes les tailles d'écrans PC."
+      },
+      {
+        "key": "clientPortal",
+        "title": "Portail & App Client (Carte Fidélité 3D)",
+        "description": "Lien dédié (votre-nom.salondz.tech) et PWA iPhone/Android avec carte de fidélité 3D, réservation en 5 étapes, ticket file d'attente live, demande d'inscription et mode hors-ligne (VIP)."
+      },
+      {
+        "key": "smartUpdates",
+        "title": "Notifications Arrière-Plan & Auto-Update",
+        "description": "Alertes Windows instantanées façon Telegram pour chaque demande de RDV ou ticket, combinées à un téléchargement automatique silencieux des mises à jour avec redémarrage fluide."
       }
     ]
   },
@@ -347,6 +358,10 @@
               {
                 "label": "Base SQLite locale hors ligne chiffrée",
                 "tooltip": "Fonctionne 100% hors connexion sous Windows ; internet requis uniquement à l'activation."
+              },
+              {
+                "label": "Notifications arrière-plan (Telegram) & Auto-Update",
+                "tooltip": "Alertes Windows natives instantanées et mises à jour automatiques silencieuses en 1 clic."
               }
             ]
           },
@@ -408,6 +423,10 @@
               {
                 "label": "Tout Standard + Employés illimités",
                 "tooltip": "Ajoutez un nombre illimité de coiffeurs et esthéticiennes avec rôles dédiés."
+              },
+              {
+                "label": "Portail & App Client (Carte Fidélité 3D + Lien dédié)",
+                "tooltip": "Lien personnalisé votre-nom.salondz.tech et PWA mobile avec carte 3D, prise de RDV 5 étapes, tickets file d'attente et consultation hors-ligne."
               },
               {
                 "label": "Dispatch intelligent des fauteuils & TV Salle",
@@ -578,6 +597,20 @@
               "standard": false,
               "vip": "Temps réel (QR)",
               "custom": "App dédiée"
+            },
+            {
+              "feature": "Portail & App Client (Carte Fidélité 3D + PWA)",
+              "subtitle": "Sous-domaine *.salondz.tech, carte 3D, réservation 5 étapes, tickets et mode hors-ligne",
+              "standard": "Points classiques",
+              "vip": "Portail complet + 3D + PWA",
+              "custom": "App Store dédiée"
+            },
+            {
+              "feature": "Notifications arrière-plan & Auto-Update silencieux",
+              "subtitle": "Alertes Windows natives instantanées + téléchargement auto et redémarrage fluide",
+              "standard": true,
+              "vip": true,
+              "custom": true
             }
           ]
         },
@@ -783,6 +816,16 @@
       },
       {
         "category": "features",
+        "q": "Recevrai-je des notifications en arrière-plan et comment se font les mises à jour ?",
+        "a": "Oui ! Les notifications natives Windows fonctionnent en arrière-plan façon Telegram pour vous avertir immédiatement de chaque demande de RDV, ticket ou inscription client. Les nouvelles versions se téléchargent aussi automatiquement en arrière-plan avec un simple bouton pour redémarrer à jour."
+      },
+      {
+        "category": "features",
+        "q": "Comment fonctionne le Portail Client et la Carte de Fidélité 3D en VIP ?",
+        "a": "L'édition VIP inclut un lien dédié (ex. votre-nom.salondz.tech) et un QR code que vos clients installent en PWA sur iPhone ou Android aux couleurs du salon. Ils consultent leur carte de fidélité 3D (paramétrable, ex. 6 visites + 7ᵉ offerte), réservent un créneau en 5 étapes ou demandent un ticket de file d'attente sous votre validation, avec consultation hors-ligne lorsque le PC est éteint."
+      },
+      {
+        "category": "features",
         "q": "Comment fonctionne l'affichage de la file d'attente sur TV ?",
         "a": "Inclus en Standard et VIP ! En un clic depuis la page File d'attente, diffusez l'écran en direct sur n'importe quelle Smart TV / Android TV via Wi-Fi (QR code, salontv.local ou code 4 chiffres sur salondz.tech/tv) ou ouvrez une fenêtre plein écran sur un 2ᵉ écran HDMI — pendant que le caissier continue d'utiliser le logiciel librement."
       },
@@ -844,7 +887,9 @@
       "downloadPage": "Télécharger l'app",
       "guide": "Guide de l'utilisateur",
       "tutorials": "Tutoriels",
-      "support": "Support"
+      "support": "Support",
+      "nailsApp": "Logiciel Nails DZ Tech",
+      "nailsGuide": "Guide Nails DZ Tech"
     },
     "contact": {
       "title": "Contact",
@@ -893,22 +938,56 @@
     "androidStandardTitle": "Version Android Essentielle",
     "androidStandardDesc": "Version essentielle pour tablettes et téléphones Android. Enregistrement des rendez-vous, encaissement rapide et gestion client simplifiée.",
     "androidStandardCta": "Télécharger l'APK",
-    "androidNote": " NOTE : Pour un confort d'utilisation optimal au quotidien, il est fortement conseillé d'utiliser ce système sur tablette ou ordinateur.",
+    "androidNote": "NOTE : Pour un confort d'utilisation optimal au quotidien, il est fortement conseillé d'utiliser nos logiciels sur ordinateur Windows ou tablette.",
     "downloadLinkAndroidVip": "https://salondz.tech/download/salondztech-vip.apk",
     "downloadLinkAndroidStandard": "https://salondz.tech/download/salondztech-standard.apk",
-    "comingSoonBadge": "Bientôt Disponible",
+    "comingSoonBadge": "Bientôt",
     "androidComingSoonTitle": "L'application Android arrive bientôt",
     "androidComingSoonDesc": "Notre application Android native est actuellement en cours de développement. Nous l'optimisons pour offrir une expérience fluide sur tablettes et smartphones, vous permettant de gérer vos rendez-vous, de suivre vos clients et d'encaisser facilement lors de vos déplacements.",
     "androidComingSoonNote": "Une fois publiée, vous pourrez la télécharger directement sur le Google Play Store ou sous forme de fichier APK autonome.",
-    "nailsBadge": "Édition Spéciale Grossiste Press-on Nails",
-    "nailsTitle": "Application SHEYMSS — Gestion Press-on Nails & Beauté",
-    "nailsDesc": "Logiciel Windows complet pour la gestion des commandes, stock capsules & vernis UV, étiquettes colis multi-transporteurs 58 Wilayas et accès à distance mobile en temps réel avec caméra.",
-    "nailsCta": "Télécharger SHEYMSS (Windows)"
+    "salonSectionBadge": "01 · Logiciel Gestion Salons",
+    "salonSectionTitle": "Salon DZ Tech",
+    "salonSectionSubtitle": "Suite Windows complète pour salons de coiffure et d'esthétique — choisissez l'édition VIP Pro ou Core Standard.",
+    "nailsSectionBadge": "02 · Logiciel Onglerie & Beauté",
+    "nailsBadge": "Application Principale Press-on Nails & Beauté",
+    "nailsVersionBadge": "v1.0 · Essai 7 jours gratuit",
+    "nailsTitle": "Nails DZ Tech",
+    "nailsSubtitle": "Gestion Press-on Nails & Vente en Gros",
+    "nailsDesc": "Logiciel Windows 100% hors-ligne avec mises à jour automatiques et essai gratuit 7 jours : catalogue, stock capsules & flacons Vernis UV, étiquettes colis 58 Wilayas, trésorerie bilatérale et accès mobile.",
+    "nailsDirectDownloadCta": "Télécharger Nails DZ Tech (.exe)",
+    "nailsCta": "Tarifs & Détails",
+    "nailsGuideCta": "Guide PDF",
+    "nailsMetaNote": "Windows 10 / 11 (64-bit) · nailsdztech-setup.exe · 28 000 DA à vie ou 3 × 11 000 DA",
+    "upcomingSectionBadge": "Prochaines sorties de l'écosystème DZ Tech",
+    "upcomingSectionTitle": "Applications à venir — Bientôt",
+    "cosmeticSectionBadge": "03 · Boutiques Cosmétiques & Parfums",
+    "cosmeticTitle": "Cosmetic DZ Tech",
+    "cosmeticBadge": "Bientôt",
+    "cosmeticDesc": "Logiciel bureau dédié aux boutiques et grossistes en cosmétiques et parfumerie : caisse code-barres rapide, suivi des dates d'expiration, variantes/teintes et gestion de stock hors-ligne.",
+    "cosmeticNote": "Windows 10 / 11 · En cours de développement",
+    "salonMobSectionBadge": "04 · Application Mobile",
+    "salonMobTitle": "Salon DZ Mob",
+    "salonMobSubtitle": "Application mobile",
+    "salonMobBadge": "Bientôt",
+    "salonMobDesc": "Application mobile dédiée Android & iOS pour piloter votre salon, suivre la file d'attente, les rendez-vous et vos recettes quotidiennes depuis votre téléphone.",
+    "salonMobNote": "Application mobile (Android / iOS) · En cours de développement",
+    "nailsPricingLink": "Voir les tarifs Nails DZ Tech (28 000 DA ou 3 × 11 000 DA)",
+    "shymessPrivate": {
+      "sectionTag": "Édition privée — cliente dédiée",
+      "badge": "Édition Privée — SHEYMSS",
+      "title": "Télécharger SHEYMSS",
+      "subtitle": "Logiciel bureau sur mesure réservé exclusivement à la boutique SHEYMSS (totalement indépendant de l'application principale Nails DZ Tech).",
+      "metaWindows": "Windows 10 / 11 (64-bit)",
+      "metaOffline": "Base de données 100% locale hors-ligne",
+      "cta": "Télécharger SHEYMSS (v2.2.2)",
+      "detailsLink": "Page dédiée SHEYMSS",
+      "versionNote": "Installateur privé : sheymss-vip-setup.exe · v2.2.2 · Usage exclusif SHEYMSS"
+    }
   },
   "guidePage": {
-    "badge": "Guide Visuel Mis à Jour 2026 • 26 Pages",
+    "badge": "Guide Visuel Complet 2026 • 37 Pages (Mise à jour v2)",
     "title": "Guide de l'utilisateur complet et illustré",
-    "desc": "Parcourez le manuel visuel complet de salondztech (26 pages illustrées pas à pas avec flèches). Cliquez sur un chapitre du sommaire ci-dessous pour sauter directement à sa page.",
+    "desc": "Parcourez le manuel visuel complet de Salon DZ Tech (37 pages illustrées pas à pas : portail clients 3D, contrôle à distance, notifications d'arrière-plan et mise à jour auto). Cliquez sur un chapitre pour y accéder directement.",
     "downloadPdf": "Télécharger le Guide (PDF)",
     "openNewTab": "Ouvrir dans un nouvel onglet",
     "printPdf": "Imprimer le Guide",
@@ -918,36 +997,42 @@
     "fullscreen": "Plein écran",
     "exitFullscreen": "Quitter plein écran",
     "viewMode": "Mode d'affichage",
-    "mobileNotice": "💡 Si vous utilisez un téléphone mobile, vous pouvez télécharger le PDF ou l'ouvrir en plein écran pour une lecture confortable.",
-    "chaptersTitle": "Sommaire interactif du guide (12 chapitres)",
+    "mobileNotice": "Astuce mobile : téléchargez le PDF ou ouvrez-le en plein écran pour une lecture plus confortable.",
+    "chaptersTitle": "Sommaire interactif du guide (15 chapitres · 37 pages)",
     "chapter1Title": "1. Site officiel, tarifs 2026 et installation",
-    "chapter1Desc": "Essai gratuit 7 jours, comparaison Standard vs VIP, installation Windows en 7 étapes et SmartScreen.",
-    "chapter2Title": "2. Rôles Admin / Employé et Mode Démo",
-    "chapter2Desc": "Mot de passe administrateur, accès employé limité (5 pages), tour de l'interface, mode sombre et données démo.",
-    "chapter3Title": "3. Tableau de bord et statistiques",
-    "chapter3Desc": "Suivi des revenus du jour, dépenses, bénéfice net et graphiques hebdomadaires, mensuels et annuels.",
-    "chapter4Title": "4. Caisse et Point de Vente (POS)",
-    "chapter4Desc": "Sélection client, coiffeur et prestations, fidélité VIP, impression de tickets thermiques et reçus WhatsApp.",
-    "chapter5Title": "5. Caisse journalière et Rapport Z (Z-Report)",
-    "chapter5Desc": "Fond de caisse matinal, détection instantanée d'écart le soir et archivage automatique à 00:00.",
-    "chapter6Title": "6. File d'attente en direct et Écran TV",
-    "chapter6Desc": "Gestion des tickets en temps réel et connexion de la TV d'attente via Wi-Fi / QR / salondz.tech/tv ou HDMI.",
+    "chapter1Desc": "Essai gratuit 7 jours, comparaison Standard vs VIP actualisée, installation Windows et SmartScreen.",
+    "chapter2Title": "2. Vue d'ensemble, rôles Admin / Employé et Démo",
+    "chapter2Desc": "Mot de passe admin, accès employé (5 pages), tour de l'interface, mode sombre et données démo.",
+    "chapter3Title": "3. Tableau de bord, graphiques et Top 10 clients",
+    "chapter3Desc": "Revenus du jour, dépenses, bénéfice net, courbes d'évolution et cloche d'alertes intelligente.",
+    "chapter4Title": "4. Paramètres, imprimantes (58/80mm) et sauvegarde",
+    "chapter4Desc": "Thèmes et langues du salon, imprimante thermique/A4 et sauvegarde automatique ou JSON.",
+    "chapter5Title": "5. Personnel (cartes modernes), pointage et paie",
+    "chapter5Desc": "Nouvelles cartes d'équipe, salaire fixe ou commission %, présences quotidiennes et retraits.",
+    "chapter6Title": "6. Clients CRM, fidélité et relances de retour",
+    "chapter6Desc": "Fiches clients, historique des visites, ajout automatique par le bot et rappels des absents.",
     "backHome": "Retour à l'accueil",
     "tocQuickJump": "Sommaire (p. 4)",
     "pageLabel": "p.",
     "chaptersSubtitle": "Cliquez sur une carte pour ouvrir directement la page correspondante dans le lecteur PDF.",
-    "chapter7Title": "7. Rendez-vous et demandes WhatsApp",
-    "chapter7Desc": "Planning anti-conflit et boîte de demandes WhatsApp pour valider, modifier ou refuser en un clic.",
-    "chapter8Title": "8. Prestations, stock et alertes de rupture",
-    "chapter8Desc": "Catalogue de services, liaison aux consommables pour déduction auto (VIP), alertes de stock bas et fournisseurs.",
-    "chapter9Title": "9. Clients, fidélité VIP et relances",
-    "chapter9Desc": "Fiches clients, points de fidélité, ajout automatique par le bot et rappels de retour (+5 jours).",
-    "chapter10Title": "10. Personnel, salaires, % et avances",
-    "chapter10Desc": "Gestion de l'équipe, salaire fixe ou commission %, pointage quotidien et déduction automatique des avances.",
-    "chapter11Title": "11. Rapports PDF, imprimante et sauvegarde",
-    "chapter11Desc": "Export financier PDF, thèmes et 3 langues, imprimante thermique 58/80mm et sauvegarde/restauration locale.",
-    "chapter12Title": "12. Chatbot WhatsApp 24/7, codes et tutoriels",
-    "chapter12Desc": "Connexion QR en arrière-plan Windows, codes de licence (8 / 10 / 12 caractères) et vidéos YouTube."
+    "chapter7Title": "7. Rendez-vous intelligents et demandes WhatsApp",
+    "chapter7Desc": "Planning anti-conflit + validation, modification ou refus des demandes avec rappels auto.",
+    "chapter8Title": "8. File d'attente en direct et Écran TV (Lounge TV)",
+    "chapter8Desc": "Priorité RDV (#R), sans rendez-vous et diffusion sur la TV d'attente via Wi-Fi / QR ou HDMI.",
+    "chapter9Title": "9. Stock, fournisseurs et services liés aux produits",
+    "chapter9Desc": "Alertes de rupture, réapprovisionnement et déduction automatique des consommables (VIP).",
+    "chapter10Title": "10. Caisse (POS), fond de caisse et Rapport Z",
+    "chapter10Desc": "Encaissement, visite fidélité auto, ouverture matinale, écart de caisse et archivage 00:00.",
+    "chapter11Title": "11. Rapports financiers professionnels (PDF)",
+    "chapter11Desc": "Bilan global, mensuel et annuel, marge nette et impression/export A4 officiel.",
+    "chapter12Title": "12. Chatbot WhatsApp 24/7 (3 langues + Darja)",
+    "chapter12Desc": "Connexion QR en arrière-plan Windows, réservation autonome, rappels et protection anti-spam.",
+    "chapter13Title": "13. Portail Clients 3D, App Mobile PWA & RDV 5 étapes",
+    "chapter13Desc": "Lien dédié, carte 3D, installation PWA & hors-ligne, réservation 5 étapes et comptes clients.",
+    "chapter14Title": "14. Contrôle à distance depuis mobile & tablette (VIP)",
+    "chapter14Desc": "Pilotez revenus, RDV, équipe et stock partout via QR, HTTPS chiffré et mot de passe dédié.",
+    "chapter15Title": "15. Notifications arrière-plan, MAJ auto et activation",
+    "chapter15Desc": "Alertes Windows instantanées (style Telegram), mise à jour silencieuse en 1 clic et licences."
   },
   "tutorialsPage": {
     "badge": "Académie Vidéo Officielle",
@@ -1076,5 +1161,50 @@
     "guideCardTitle": "Guide & Tutoriels",
     "guideCardDesc": "Manuels illustrés étape par étape",
     "viewGuide": "Ouvrir le guide"
+  },
+  "whatsNewV2": {
+    "eyebrow": "NOUVEAUTÉS VERSION V2 · SALON & CLIENTS CONNECTÉS",
+    "title": "Une App Dédiée pour Vos Clients et un Pilotage Total à Distance",
+    "subtitle": "La mise à jour v2 transforme votre salon : portail client PWA avec carte de fidélité 3D, contrôle complet à distance depuis votre smartphone, notifications arrière-plan façon Telegram et mises à jour automatiques silencieuses.",
+    "portal": {
+      "badge": "Nouveau v2 · VIP — Portail Client PWA",
+      "title": "Application Client & Carte de Fidélité 3D",
+      "desc": "Offrez à vos clients un lien dédié (votre-nom.salondz.tech) et un QR code installable en PWA sur iPhone et Android aux couleurs exactes de votre salon.",
+      "bullets": [
+        "Carte de fidélité 3D interactive (ex. 6 prestations, la 7ᵉ offerte) entièrement personnalisable",
+        "Prise de rendez-vous en 5 étapes, ticket file d'attente en direct et demande de compte validée par le gérant",
+        "Mode hors-ligne intelligent : vos clients consultent leur carte même lorsque le PC du salon est éteint"
+      ]
+    },
+    "remote": {
+      "badge": "Mis à jour v2 · VIP — Contrôle à Distance",
+      "title": "Pilotez Votre Salon Partout Depuis Votre Téléphone",
+      "desc": "Suivez chiffre d'affaires, dépenses, planning, file d'attente et équipe en temps réel depuis votre smartphone via un QR code sécurisé par mot de passe.",
+      "bullets": [
+        "Suivi instantané des revenus, dépenses et bénéfices nets sans aucun frais cloud",
+        "Ajout et modification des rendez-vous, dépenses, clients et produits depuis le mobile",
+        "Base de données 100% locale sur votre PC avec journal de sécurité et gestion des sessions"
+      ]
+    },
+    "notifications": {
+      "badge": "Standard & VIP · Arrière-Plan Windows",
+      "title": "Notifications Instantanées en Arrière-Plan (Style Telegram)",
+      "desc": "Recevez instantanément sur Windows les demandes de rendez-vous, tickets de file d'attente et nouveaux comptes clients même fenêtre réduite, avec invite d'activation dès le premier lancement."
+    },
+    "updater": {
+      "badge": "Standard & VIP · Auto-Update Silencieux",
+      "title": "Mises à Jour Automatiques sans Intervention",
+      "desc": "L'application vérifie et télécharge les nouvelles versions silencieusement en arrière-plan, puis affiche un simple bouton pour redémarrer à jour sans perdre la moindre donnée."
+    },
+    "ctaDownload": "Télécharger v2 (Essai 7 jours gratuit)",
+    "ctaGuide": "Consulter le Guide Mis à Jour",
+    "nailsSpotlight": {
+      "badge": "Logiciel Dédié · Nails DZ Tech",
+      "priceTag": "28 000 DA comptant à vie · ou 3 tranches × 11 000 DA",
+      "title": "Vous gérez une activité Press-on Nails ou vente en gros beauté ?",
+      "desc": "Découvrez Nails DZ Tech : gestion catalogue, stock capsules & flacons Vernis UV, étiquettes colis 58 Wilayas et échéanciers — essai gratuit 7 jours et personnalisation nom/logo/thème offerte à l'achat.",
+      "ctaPage": "Découvrir Nails DZ Tech",
+      "ctaGuide": "Guide Nails (PDF)"
+    }
   }
 }

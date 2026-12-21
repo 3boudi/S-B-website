@@ -18,6 +18,7 @@ import { useBuyModal } from "@/components/ui/BuyModal";
 const NAV_ITEMS = [
   { key: "features", href: "#features" },
   { key: "pricing", href: "#pricing" },
+  { key: "nailsApp", href: "nails" },
   { key: "guide", href: "guide" },
   { key: "tutorials", href: "tutorials" },
 ] as const;
@@ -27,7 +28,9 @@ export default function Navbar() {
   const locale = useLocale();
   const isRtl = locale === "ar";
   const pathname = usePathname();
-  const routeNav = pathname.includes("guide")
+  const routeNav = pathname.includes("/nails")
+    ? "nailsApp"
+    : pathname.includes("guide")
     ? "guide"
     : pathname.includes("tutorials")
     ? "tutorials"

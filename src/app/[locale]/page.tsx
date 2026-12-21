@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 
 // Code-split below-the-fold sections while preserving full SSR HTML for SEO & zero CLS
+const WhatsNewV2 = dynamic(() => import("@/components/sections/WhatsNewV2"), { ssr: true });
 const Dashboard = dynamic(() => import("@/components/sections/Dashboard"), { ssr: true });
 const Features = dynamic(() => import("@/components/sections/Features"), { ssr: true });
 const HowItWorks = dynamic(() => import("@/components/sections/HowItWorks"), { ssr: true });
@@ -26,6 +27,7 @@ export default async function HomePage({
       <Navbar />
       <main>
         <Hero />
+        <WhatsNewV2 />
         <Dashboard />
         <div className="cv-auto">
           <Features />
