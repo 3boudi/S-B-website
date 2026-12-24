@@ -4,8 +4,6 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import {
-  BellRing,
-  RefreshCw,
   CheckCircle2,
   ArrowUpRight,
   BookOpen,
@@ -55,7 +53,7 @@ export default function WhatsNewV2() {
         </div>
 
         {/* 2 Flagship Visual v2 Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10">
           {/* Card 1: Digital Salon Customer Portal & 3D Loyalty Card */}
           <article className="apple-card apple-specular-edge rounded-3xl border border-black/[0.08] dark:border-white/[0.1] overflow-hidden shadow-lg flex flex-col justify-between bg-[var(--bg-card)]">
             <div className="relative w-full aspect-video bg-[#0B120E] overflow-hidden border-b border-black/[0.06] dark:border-white/[0.08]">
@@ -137,43 +135,6 @@ export default function WhatsNewV2() {
               </ul>
             </div>
           </article>
-        </div>
-
-        {/* 2 Compact System-Wide v2 Upgrades (Background Notifications + Zero-Touch Auto-Update) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-8 sm:mb-10">
-          <div className="apple-card rounded-3xl border border-black/[0.08] dark:border-white/[0.1] p-5 sm:p-6 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-green/12 border border-brand-green/25 text-brand-green flex items-center justify-center shrink-0">
-              <BellRing className="h-5 w-5" />
-            </div>
-            <div className="space-y-1.5">
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-brand-green">
-                {t("notifications.badge")}
-              </span>
-              <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] leading-snug">
-                {t("notifications.title")}
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                {t("notifications.desc")}
-              </p>
-            </div>
-          </div>
-
-          <div className="apple-card rounded-3xl border border-black/[0.08] dark:border-white/[0.1] p-5 sm:p-6 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-green/12 border border-brand-green/25 text-brand-green flex items-center justify-center shrink-0">
-              <RefreshCw className="h-5 w-5" />
-            </div>
-            <div className="space-y-1.5">
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-brand-green">
-                {t("updater.badge")}
-              </span>
-              <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-primary)] leading-snug">
-                {t("updater.title")}
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                {t("updater.desc")}
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Action Bar + Organized Nails DZ Tech Spotlight */}
