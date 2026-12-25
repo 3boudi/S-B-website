@@ -204,7 +204,7 @@
       {
         "key": "clientPortal",
         "title": "Portail & App Client (Carte Fidélité 3D)",
-        "description": "Lien dédié (votre-nom.salondz.tech) et PWA iPhone/Android avec carte de fidélité 3D, réservation en 5 étapes, ticket file d'attente live, demande d'inscription et mode hors-ligne (VIP)."
+        "description": "Lien dédié (votre-nom.salondz.tech) et app iPhone/Android avec carte de fidélité 3D, réservation en 5 étapes, ticket file d'attente live, demande d'inscription et mode hors-ligne (VIP)."
       },
       {
         "key": "smartUpdates",
@@ -426,7 +426,7 @@
               },
               {
                 "label": "Portail & App Client (Carte Fidélité 3D + Lien dédié)",
-                "tooltip": "Lien personnalisé votre-nom.salondz.tech et PWA mobile avec carte 3D, prise de RDV 5 étapes, tickets file d'attente et consultation hors-ligne."
+                "tooltip": "Lien personnalisé votre-nom.salondz.tech et app mobile avec carte 3D, prise de RDV 5 étapes, tickets file d'attente et consultation hors-ligne."
               },
               {
                 "label": "Dispatch intelligent des fauteuils & TV Salle",
@@ -599,10 +599,10 @@
               "custom": "App dédiée"
             },
             {
-              "feature": "Portail & App Client (Carte Fidélité 3D + PWA)",
+              "feature": "Portail & App Client (Carte Fidélité 3D)",
               "subtitle": "Sous-domaine *.salondz.tech, carte 3D, réservation 5 étapes, tickets et mode hors-ligne",
               "standard": "Points classiques",
-              "vip": "Portail complet + 3D + PWA",
+              "vip": "Portail complet + 3D",
               "custom": "App Store dédiée"
             },
             {
@@ -822,7 +822,7 @@
       {
         "category": "features",
         "q": "Comment fonctionne le Portail Client et la Carte de Fidélité 3D en VIP ?",
-        "a": "L'édition VIP inclut un lien dédié (ex. votre-nom.salondz.tech) et un QR code que vos clients installent en PWA sur iPhone ou Android aux couleurs du salon. Ils consultent leur carte de fidélité 3D (paramétrable, ex. 6 visites + 7ᵉ offerte), réservent un créneau en 5 étapes ou demandent un ticket de file d'attente sous votre validation, avec consultation hors-ligne lorsque le PC est éteint."
+        "a": "L'édition VIP inclut un lien dédié (ex. votre-nom.salondz.tech) et un QR code que vos clients installent en application sur iPhone ou Android aux couleurs du salon. Ils consultent leur carte de fidélité 3D (paramétrable, ex. 6 visites + 7ᵉ offerte), réservent un créneau en 5 étapes ou demandent un ticket de file d'attente sous votre validation, avec consultation hors-ligne lorsque le PC est éteint."
       },
       {
         "category": "features",
@@ -1027,8 +1027,8 @@
     "chapter11Desc": "Bilan global, mensuel et annuel, marge nette et impression/export A4 officiel.",
     "chapter12Title": "12. Chatbot WhatsApp 24/7 (3 langues + Darja)",
     "chapter12Desc": "Connexion QR en arrière-plan Windows, réservation autonome, rappels et protection anti-spam.",
-    "chapter13Title": "13. Portail Clients 3D, App Mobile PWA & RDV 5 étapes",
-    "chapter13Desc": "Lien dédié, carte 3D, installation PWA & hors-ligne, réservation 5 étapes et comptes clients.",
+    "chapter13Title": "13. Portail Clients 3D, App Mobile & RDV 5 étapes",
+    "chapter13Desc": "Lien dédié, carte 3D, installation de l'app & hors-ligne, réservation 5 étapes et comptes clients.",
     "chapter14Title": "14. Contrôle à distance depuis mobile & tablette (VIP)",
     "chapter14Desc": "Pilotez revenus, RDV, équipe et stock partout via QR, HTTPS chiffré et mot de passe dédié.",
     "chapter15Title": "15. Notifications arrière-plan, MAJ auto et activation",
@@ -1165,11 +1165,11 @@
   "whatsNewV2": {
     "eyebrow": "NOUVEAUTÉS VERSION V2 · SALON & CLIENTS CONNECTÉS",
     "title": "Une App Dédiée pour Vos Clients et un Pilotage Total à Distance",
-    "subtitle": "La mise à jour v2 transforme votre salon : portail client PWA avec carte de fidélité 3D, contrôle complet à distance depuis votre smartphone, notifications arrière-plan façon Telegram et mises à jour automatiques silencieuses.",
+    "subtitle": "La mise à jour v2 transforme votre salon : portail client mobile avec carte de fidélité 3D, contrôle complet à distance depuis votre smartphone, notifications arrière-plan façon Telegram et mises à jour automatiques silencieuses.",
     "portal": {
-      "badge": "Nouveau v2 · VIP — Portail Client PWA",
+      "badge": "Nouveau v2 · VIP — Portail Client Mobile",
       "title": "Application Client & Carte de Fidélité 3D",
-      "desc": "Offrez à vos clients un lien dédié (votre-nom.salondz.tech) et un QR code installable en PWA sur iPhone et Android aux couleurs exactes de votre salon.",
+      "desc": "Offrez à vos clients un lien dédié (votre-nom.salondz.tech) et un QR code installable en application sur iPhone et Android aux couleurs exactes de votre salon.",
       "bullets": [
         "Carte de fidélité 3D interactive (ex. 6 prestations, la 7ᵉ offerte) entièrement personnalisable",
         "Prise de rendez-vous en 5 étapes, ticket file d'attente en direct et demande de compte validée par le gérant",

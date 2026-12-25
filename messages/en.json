@@ -204,7 +204,7 @@
       {
         "key": "clientPortal",
         "title": "Digital Client App & 3D Loyalty Card",
-        "description": "Custom salon link (yourname.salondz.tech) & iPhone/Android PWA featuring an interactive 3D loyalty card, 5-step booking, live queue tickets, account requests, and offline mode (VIP)."
+        "description": "Custom salon link (yourname.salondz.tech) & iPhone/Android app featuring an interactive 3D loyalty card, 5-step booking, live queue tickets, account requests, and offline mode (VIP)."
       },
       {
         "key": "smartUpdates",
@@ -426,7 +426,7 @@
               },
               {
                 "label": "Digital Client Portal (3D Loyalty Card & Custom Link)",
-                "tooltip": "Custom yourname.salondz.tech link & mobile PWA with 3D loyalty card, 5-step booking, live queue tickets, and offline viewing."
+                "tooltip": "Custom yourname.salondz.tech link & mobile app with 3D loyalty card, 5-step booking, live queue tickets, and offline viewing."
               },
               {
                 "label": "Smart chair dispatching & Lounge TV mode",
@@ -599,10 +599,10 @@
               "custom": "Dedicated App"
             },
             {
-              "feature": "Digital Client Portal (3D Loyalty Card + PWA)",
+              "feature": "Digital Client Portal (3D Loyalty Card)",
               "subtitle": "Custom *.salondz.tech link, 3D loyalty card, 5-step booking, live queue tickets & offline view",
               "standard": "Classic points",
-              "vip": "Full Portal + 3D + PWA",
+              "vip": "Full Portal + 3D",
               "custom": "Custom store app"
             },
             {
@@ -822,7 +822,7 @@
       {
         "category": "features",
         "q": "How do the VIP Digital Client Portal and 3D Loyalty Card work?",
-        "a": "VIP gives your salon a permanent custom HTTPS link (e.g. yourname.salondz.tech) and QR code that clients can install as a PWA on iPhone or Android styled in your salon colors. Clients view their interactive 3D loyalty card (customizable, e.g. 6 visits + 7th free), request appointments in 5 steps or queue tickets subject to your approval, and still access their card offline when the salon PC is shut down."
+        "a": "VIP gives your salon a permanent custom HTTPS link (e.g. yourname.salondz.tech) and QR code that clients can install as an app on iPhone or Android styled in your salon colors. Clients view their interactive 3D loyalty card (customizable, e.g. 6 visits + 7th free), request appointments in 5 steps or queue tickets subject to your approval, and still access their card offline when the salon PC is shut down."
       },
       {
         "category": "features",
@@ -1027,8 +1027,8 @@
     "chapter11Desc": "Full, monthly, and yearly profit summaries, profit margin, and official A4 PDF export.",
     "chapter12Title": "12. 24/7 WhatsApp AI Chatbot (3 Languages + Darja)",
     "chapter12Desc": "QR pairing with Windows background run, autonomous booking journey, reminders, and anti-spam.",
-    "chapter13Title": "13. 3D Customer Portal, Mobile PWA & 5-Step Booking",
-    "chapter13Desc": "Custom salon link, 3D loyalty card, PWA install & offline mode, 5-step booking, and account approvals.",
+    "chapter13Title": "13. 3D Customer Portal, Mobile App & 5-Step Booking",
+    "chapter13Desc": "Custom salon link, 3D loyalty card, app install & offline mode, 5-step booking, and account approvals.",
     "chapter14Title": "14. Remote Control Anywhere from Phone & Tablet (VIP)",
     "chapter14Desc": "Monitor and manage revenue, bookings, staff, and stock via QR, encrypted HTTPS, and password.",
     "chapter15Title": "15. Background Notifications, Auto-Update & Activation",
@@ -1165,11 +1165,11 @@
   "whatsNewV2": {
     "eyebrow": "WHAT'S NEW IN V2 · SALON & CLIENT CONNECTED",
     "title": "A Digital App for Your Clients & Full Remote Control Anywhere",
-    "subtitle": "Version 2 brings our biggest upgrades yet: a custom-branded 3D loyalty & booking PWA for your clients, live remote control from your phone, Telegram-style Windows background alerts, and zero-touch silent auto-updates.",
+    "subtitle": "Version 2 brings our biggest upgrades yet: a custom-branded 3D loyalty & booking app for your clients, live remote control from your phone, Telegram-style Windows background alerts, and zero-touch silent auto-updates.",
     "portal": {
       "badge": "New in v2 · VIP — Digital Client App",
       "title": "Digital Customer Portal & 3D Loyalty Card",
-      "desc": "Give clients your salon's custom HTTPS link (yourname.salondz.tech) and QR code installable as an iOS/Android PWA automatically styled with your salon colors.",
+      "desc": "Give clients your salon's custom HTTPS link (yourname.salondz.tech) and QR code installable as an iOS/Android app automatically styled with your salon colors.",
       "bullets": [
         "Interactive 3D Loyalty Card (e.g. 6 visits + 7th free) customizable straight from Clients",
         "5-step appointment booking, live queue tickets, and owner-approved new client registration",
