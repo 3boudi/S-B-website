@@ -15,14 +15,14 @@ const CONTACT_META = {
     homeCrumb: "الرئيسية",
   },
   fr: {
-    title: "Contactez Salon DZ Tech | WhatsApp 0660 99 67 54",
+    title: "Contactez Salon DZ Tech en Algérie | WhatsApp 0660996754",
     description:
       "Contactez l'équipe Salon DZ Tech sur WhatsApp (0660 99 67 54), Facebook ou Instagram pour activer votre licence ou demander un devis.",
     crumb: "Contact",
     homeCrumb: "Accueil",
   },
   en: {
-    title: "Contact Salon DZ Tech | WhatsApp +213 660 99 67 54",
+    title: "Contact Salon DZ Tech Algeria | WhatsApp +213660996754",
     description:
       "Message Salon DZ Tech on WhatsApp (+213 660 99 67 54), Facebook, or Instagram for instant activation codes or custom salon software quotes.",
     crumb: "Contact",

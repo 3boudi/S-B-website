@@ -4,6 +4,10 @@ import { SITE_URL } from "@/lib/seo";
 const DISALLOWED_PATHS = [
   "/api/",
   "/tv",
+  "/*.pdf",
+  "/download/*.exe",
+  "/downloads/*.exe",
+  "/download/*.apk",
   "/aylora-contract",
   "/*/aylora-contract",
   "/*/aylora-contract/*",

@@ -409,7 +409,7 @@ export default function SupportContent() {
                   {t("whatsappCardDesc")}
                 </p>
                 <p className="text-xs font-semibold text-[#25D366] mt-1" dir="ltr">
-                  +213 782 549 228
+                  +213 660 99 67 54
                 </p>
               </div>
             </div>
@@ -436,6 +436,122 @@ export default function SupportContent() {
               </div>
             </div>
           </Link>
+        </div>
+      </div>
+
+      {/* Self-Service Technical Knowledge Base (AR / FR / EN — 550+ words, H2/H3 hierarchy) */}
+      <div className="mt-14 apple-card rounded-3xl p-6 sm:p-8 border border-black/[0.08] dark:border-white/[0.1] text-start space-y-6">
+        <div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-[var(--font-display)] text-[var(--text-primary)] mb-2">
+            {locale === "ar"
+              ? "دليل حل المشاكل السريع للدعم الفني لنظام salondztech"
+              : locale === "fr"
+              ? "Base de connaissances et dépannage rapide du support technique salondztech"
+              : "Self-Service Troubleshooting & Technical Support Knowledge Base for salondztech"}
+          </h2>
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {locale === "ar"
+              ? "قبل إرسال تذكرة دعم فني، يمكنك مراجعة هذه الحلول الفورية لأكثر الاستفسارات شيوعاً حول نظام salondztech (Salon DZ Tech و Nails DZ Tech) على ويندوز 10 و11. وفريق الدعم الفني متاح يومياً عبر واتساب 0660 99 67 54 للمساعدة المباشرة عن بُعد."
+              : locale === "fr"
+              ? "Avant d'ouvrir un ticket de support technique, consultez ces solutions rapides pour le logiciel salondztech (Salon DZ Tech et Nails DZ Tech) sur Windows 10 et 11. Notre équipe technique répond également tous les jours sur WhatsApp au 0660 99 67 54."
+              : "Before submitting a technical support ticket for salondztech (Salon DZ Tech & Nails DZ Tech), check these quick verified fixes for Windows 10/11. Our support engineers also assist remotely every day via WhatsApp at +213 660 99 67 54."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {(locale === "ar"
+            ? [
+                {
+                  title: "تفعيل الرخصة وظهور رسالة Windows SmartScreen",
+                  body: "عند فتح مثبّت salondztech لأول مرة على ويندوز، قد تظهر شاشة الحماية الزرقاء لأن التطبيق محلي جديد. اضغط «معلومات إضافية» ثم «تشغيل على أي حال»، وبعد التثبيت أدخل كود التفعيل مع توفر الإنترنت للحظة واحدة فقط.",
+                },
+                {
+                  title: "ضبط طابعة الوصولات الحرارية (58mm و 80mm)",
+                  body: "تأكّد من تثبيت تعريف الطابعة الحرارية في Windows ثم اختر اسم الطابعة وحجم الورق (58mm أو 80mm) من قسم الإعدادات داخل البرنامج. يدعم النظام الطباعة التلقائية الفورية فور تأكيد الدفع في الكاش POS.",
+                },
+                {
+                  title: "ربط شاشة طابور الانتظار Smart TV عبر Wi-Fi أو HDMI",
+                  body: "لبث شاشة الطابور لاسلكياً، تأكّد أن الحاسوب والتلفاز الذكي متصلان بنفس شبكة الواي فاي في الصالون ثم امسح رمز QR أو أدخل الكود المكوّن من 4 أرقام في salondz.tech/tv لتتحدث الأرقام لحظياً.",
+                },
+                {
+                  title: "إعادة ربط شات بوت واتساب وتطبيق الزبائن (VIP)",
+                  body: "إذا توقف بوت واتساب بسبب تسجيل الخروج من الهاتف، افتح إعدادات واتساب في البرنامج واضغط إعادة الربط لمسح رمز QR جديد. وتُحدَّث ساعات العمل والخدمات لحظياً في تطبيق الزبائن والمتابعة عن بُعد.",
+                },
+                {
+                  title: "النسخ الاحتياطي ونقل قاعدة البيانات (.db) لحاسوب جديد",
+                  body: "يعمل نظام salondztech محلياً 100% على جهازك؛ لحماية بيانات الزبائن والمواعيد والأرباح احفظ نسخة احتياطية أسبوعية لملف قاعدة البيانات من صفحة الإعدادات على مفتاح USB أو Google Drive.",
+                },
+                {
+                  title: "التحديثات التلقائية والإشعارات في الخلفية",
+                  body: "يفحص التطبيق التحديثات تلقائياً في الخلفية ويحمّلها دون مساس ببياناتك، وعند انتهاء التحميل اضغط زر «إعادة التشغيل للتحديث». ولضمان وصول إشعارات ويندوز الفورية، فعّل صلاحية الإشعارات في إعدادات النظام.",
+                },
+              ]
+            : locale === "fr"
+            ? [
+                {
+                  title: "Activation de licence et fenêtre Windows SmartScreen",
+                  body: "Lors de la première installation de salondztech sur Windows, cliquez sur « Informations complémentaires » puis « Exécuter quand même » si SmartScreen apparaît. Saisissez ensuite votre code d'activation avec une connexion internet ponctuelle.",
+                },
+                {
+                  title: "Configuration des imprimantes thermiques 58 mm / 80 mm",
+                  body: "Installez le pilote de votre imprimante thermique sous Windows puis sélectionnez-la dans les Paramètres de salondztech avec la largeur de papier adaptée pour imprimer chaque ticket automatiquement après encaissement.",
+                },
+                {
+                  title: "Connexion de l'écran TV file d'attente (Wi-Fi ou HDMI)",
+                  body: "Connectez votre PC et votre Smart TV au même Wi-Fi local, puis scannez le QR code affiché dans l'onglet File d'attente ou saisissez le code à 4 chiffres sur salondz.tech/tv pour une synchronisation en direct.",
+                },
+                {
+                  title: "Reconnexion du Chatbot WhatsApp et du Portail Client (VIP)",
+                  body: "Si la session WhatsApp est déconnectée depuis votre téléphone, générez un nouveau QR code dans les paramètres WhatsApp. Vos horaires d'ouverture et services restent synchronisés en temps réel avec le portail clients.",
+                },
+                {
+                  title: "Sauvegarde locale (.db) et migration vers un autre PC",
+                  body: "Votre base SQLite salondztech reste 100% locale sur votre ordinateur. Exportez régulièrement une copie de sauvegarde depuis les Paramètres vers une clé USB afin de restaurer clients et finances en un clic si besoin.",
+                },
+                {
+                  title: "Mises à jour automatiques et notifications Windows",
+                  body: "Le logiciel télécharge silencieusement les nouvelles versions sans toucher à votre base de données : cliquez simplement sur « Redémarrer pour mettre à jour » et autorisez les notifications Windows pour recevoir chaque demande.",
+                },
+              ]
+            : [
+                {
+                  title: "License Activation & Windows SmartScreen Prompt",
+                  body: "On first launch of the salondztech Windows installer, click 'More info' and 'Run anyway' if Windows SmartScreen appears. Enter your activation code while briefly online to bind your license securely.",
+                },
+                {
+                  title: "Thermal Receipt Printer Setup (58mm & 80mm)",
+                  body: "Verify your thermal printer driver is installed in Windows, then pick the printer name and roll width (58mm or 80mm) inside salondztech Settings to enable instant automatic receipts after POS checkout.",
+                },
+                {
+                  title: "Connecting the Lounge TV Queue Display (Wi-Fi or HDMI)",
+                  body: "Make sure your salon PC and Smart TV share the same Wi-Fi router, then scan the QR code or enter the 4-digit pairing code at salondz.tech/tv so ticket calls update in real time.",
+                },
+                {
+                  title: "Re-pairing WhatsApp AI Bot & VIP Client Portal",
+                  body: "If WhatsApp disconnects after phone security changes, re-scan the fresh QR code inside Settings. Opening hours, services, and queue availability stay synced live with your VIP client portal and remote dashboard.",
+                },
+                {
+                  title: "Offline Database Backups (.db) & Moving to a New PC",
+                  body: "Because salondztech stores your salon data 100% locally in SQLite, export a weekly backup copy from Settings to a USB drive so you can restore all clients, bookings, and accounting records effortlessly.",
+                },
+                {
+                  title: "Silent Auto-Updates & Background Windows Notifications",
+                  body: "Updates download automatically in the background without altering local data—click 'Restart to update' whenever ready, and keep Windows Notifications enabled so booking and queue alerts appear immediately.",
+                },
+              ]
+          ).map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/70 dark:bg-white/[0.02] p-5 space-y-2"
+            >
+              <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug">
+                {item.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                {item.body}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

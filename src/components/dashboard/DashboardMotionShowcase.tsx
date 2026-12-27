@@ -340,46 +340,6 @@ export default function DashboardMotionShowcase() {
         {/* Subtle Bottom Gradient Vignette solely on sm+ where callout floats over video */}
         <div className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 via-black/10 to-transparent" />
 
-        {/* Desktop/Tablet Floating Timestamp-Synced Callout Card (hidden on <sm so video stays 100% unobstructed) */}
-        <div className="hidden sm:flex pointer-events-none absolute bottom-5 inset-x-5 items-end justify-between gap-3">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${activeScene.id}-${activeBeat.id}`}
-              initial={{ opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.97 }}
-              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-md rounded-2xl px-4 py-3 apple-glass-prominent border border-black/10 dark:border-white/15 shadow-xl"
-            >
-              <div className="flex items-center gap-2 mb-1">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold border ${accentStyle.pill}`}
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${accentStyle.dot}`} />
-                  <span>{t(activeBeat.tagKey)}</span>
-                </span>
-                <span className="text-[10px] font-mono font-bold text-muted-foreground tabular-nums">
-                  {activeScene.indexLabel} / 05
-                </span>
-              </div>
-              <p className="text-sm font-extrabold text-foreground leading-snug">
-                {t(activeBeat.titleKey)}
-              </p>
-              <p className="text-[11.5px] text-muted-foreground leading-snug mt-0.5">
-                {t(activeBeat.descKey)}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Compact Live Time Progress Chip */}
-          <div className="flex items-center gap-2 rounded-full px-3 py-1.5 apple-glass-prominent border border-black/10 dark:border-white/15 text-[11px] font-bold text-foreground shadow-lg">
-            <span className="h-2 w-2 rounded-full bg-brand-green animate-pulse" />
-            <span className="tabular-nums">
-              {Math.round(progress * 100)}%
-            </span>
-          </div>
-        </div>
-
         {/* Hidden Preloader for Zero-Gap Next Scene Transition (only once visible) */}
         {!reducedMotion && (isInView || expanded) && (
           <video
@@ -402,25 +362,32 @@ export default function DashboardMotionShowcase() {
         />
       </div>
 
-      {/* Mobile Unobstructed Callout Strip (sits cleanly BELOW the video on <sm phones!) */}
-      <div className="sm:hidden px-3.5 py-3 bg-[#fafaf8] dark:bg-[#0c1611] border-t border-black/[0.06] dark:border-white/[0.08] text-start">
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold border ${accentStyle.pill}`}
-          >
-            <span className={`h-1.5 w-1.5 rounded-full ${accentStyle.dot}`} />
-            <span>{t(activeBeat.tagKey)}</span>
-          </span>
-          <span className="text-[10px] font-mono font-bold text-muted-foreground tabular-nums">
-            {activeScene.indexLabel} / 05 · {Math.round(progress * 100)}%
-          </span>
+      {/* Single Semantic Callout Strip (sits below video on mobile, docks over video on sm+ with zero duplicate DOM) */}
+      <div className="px-3.5 py-3 sm:px-5 sm:py-3.5 bg-[#fafaf8] dark:bg-[#0c1611] border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-start">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 mb-1">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold border ${accentStyle.pill}`}
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${accentStyle.dot}`} />
+              <span>{t(activeBeat.tagKey)}</span>
+            </span>
+            <span className="text-[10px] font-mono font-bold text-muted-foreground tabular-nums">
+              {activeScene.indexLabel} / 05
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
+            {t(activeBeat.titleKey)}
+          </p>
+          <p className="text-[11px] sm:text-xs text-muted-foreground leading-relaxed mt-0.5">
+            {t(activeBeat.descKey)}
+          </p>
         </div>
-        <p className="text-xs font-extrabold text-foreground leading-snug">
-          {t(activeBeat.titleKey)}
-        </p>
-        <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">
-          {t(activeBeat.descKey)}
-        </p>
+
+        <div className="hidden sm:flex items-center gap-2 rounded-full px-3 py-1.5 apple-glass border border-black/10 dark:border-white/15 text-[11px] font-bold text-foreground shrink-0">
+          <span className="h-2 w-2 rounded-full bg-brand-green animate-pulse" />
+          <span className="tabular-nums">{Math.round(progress * 100)}%</span>
+        </div>
       </div>
     </div>
   );

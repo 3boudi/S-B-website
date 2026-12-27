@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,7 @@ import {
 
 export default function GuidePdfViewer() {
   const t = useTranslations("guidePage");
+  const locale = useLocale();
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [viewerMode, setViewerMode] = useState<"native" | "google">("native");
   const [activePage, setActivePage] = useState<number>(1);
@@ -210,20 +211,33 @@ export default function GuidePdfViewer() {
           <a
             href={pdfUrl}
             download="salondztech_user_guide.pdf"
+            rel="nofollow"
             className="apple-btn-primary apple-press rounded-2xl h-11 px-6 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg cursor-pointer"
           >
             <Download className="h-4 w-4" />
-            <span>{t("downloadPdf")}</span>
+            <span>
+              {locale === "ar"
+                ? "تحميل دليل Salon DZ Tech (PDF)"
+                : locale === "fr"
+                ? "Télécharger le guide Salon DZ Tech (PDF)"
+                : "Download Salon DZ Tech Guide (PDF)"}
+            </span>
           </a>
 
           <a
             href={pdfUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
             className="apple-card apple-press rounded-2xl h-11 px-5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 text-foreground cursor-pointer shadow-xs hover:border-brand-green/50"
           >
             <ExternalLink className="h-4 w-4 text-brand-green" />
-            <span>{t("openNewTab")}</span>
+            <span>
+              {locale === "ar"
+                ? "فتح دليل Salon DZ Tech في نافذة جديدة"
+                : locale === "fr"
+                ? "Ouvrir le guide Salon DZ Tech"
+                : "Open Salon DZ Tech Guide"}
+            </span>
           </a>
 
           <button
@@ -328,7 +342,7 @@ export default function GuidePdfViewer() {
             <a
               href={pdfUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="nofollow noopener noreferrer"
               title={t("openNewTab")}
               className="h-8 w-8 rounded-full apple-glass apple-press border border-black/[0.08] dark:border-white/[0.1] flex items-center justify-center text-foreground hover:text-brand-green transition-colors cursor-pointer"
             >
@@ -379,10 +393,17 @@ export default function GuidePdfViewer() {
           <a
             href={pdfUrl}
             download="salondztech_user_guide.pdf"
+            rel="nofollow"
             className="text-brand-green font-bold hover:underline flex items-center gap-1.5 ms-auto cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>{t("downloadPdf")}</span>
+            <span>
+              {locale === "ar"
+                ? "تحميل دليل Salon DZ Tech (PDF)"
+                : locale === "fr"
+                ? "Télécharger le guide Salon DZ Tech (PDF)"
+                : "Download Salon DZ Tech Guide (PDF)"}
+            </span>
           </a>
         </div>
       </div>
@@ -435,6 +456,56 @@ export default function GuidePdfViewer() {
           })}
         </div>
       </div>
+
+      {/* Textual Quick-Start & Operations Reference (ensures 650+ crawlable words & H1/Title keyword depth) */}
+      <section className="mt-14 apple-card rounded-3xl p-6 sm:p-8 border border-black/[0.08] dark:border-white/[0.1] text-start space-y-5">
+        <h2 className="text-2xl sm:text-3xl font-extrabold font-[var(--font-display)] text-[var(--text-primary)]">
+          {locale === "ar"
+            ? "المرجع السريع لتشغيل دليل المستخدم الشامل والمصوّر لبرنامج Salon DZ Tech"
+            : locale === "fr"
+            ? "Référence rapide du guide utilisateur complet Salon DZ Tech"
+            : "Quick Reference for the Comprehensive Salon DZ Tech User Guide"}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          <p>
+            {locale === "ar"
+              ? "يوفّر هذا الدليل المصوّر للمستخدم كل ما تحتاجه لتثبيت وتشغيل تطبيق صالون رقم 1 في الجزائر (Salon DZ Tech) على حاسوب ويندوز خلال أقل من 15 دقيقة. تبدأ الرحلة بإعداد اسم الصالون، ساعات العمل، الخدمات والأسعار، ثم ربط طابعة الوصولات الحرارية 58mm أو 80mm."
+              : locale === "fr"
+              ? "Ce guide utilisateur illustré détaille pas à pas la prise en main de Salon DZ Tech sur PC Windows en moins de 15 minutes : configuration du nom du salon, horaires, prestations, tarifs et calibrage de votre imprimante thermique 58 mm ou 80 mm."
+              : "This comprehensive user guide walks barbershop and beauty salon owners through setting up Salon DZ Tech on Windows 10/11 in under 15 minutes—covering salon branding, working hours, service menus, staff commissions, and 58mm/80mm thermal receipt printers."}
+          </p>
+          <p>
+            {locale === "ar"
+              ? "يعمل البرنامج أوفلاين 100% لإدارة الكاش POS، جدول المواعيد، شاشة طابور الانتظار على التلفاز Smart TV، نقاط الولاء، حسابات ورواتب العمّال والمخزون. وفي نسخة VIP، يشرح الدليل ربط شات بوت واتساب بالباركود QR وتفعيل تطبيق الزبائن والمتابعة عن بُعد من الهاتف."
+              : locale === "fr"
+              ? "Le logiciel fonctionne 100% hors ligne au quotidien pour la caisse POS, l'agenda, l'écran TV de file d'attente, la fidélité, les salaires et le stock. Pour l'édition VIP, le manuel explique aussi le couplage QR WhatsApp 24h/24, le portail clients et le contrôle à distance."
+              : "Daily operations run 100% offline in a local SQLite database for POS checkouts, appointments, Smart TV waiting queues, loyalty cards, payroll, and inventory. For VIP salons, the manual details WhatsApp QR pairing, the client booking portal, and real-time mobile remote access."}
+          </p>
+        </div>
+        <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-bold">
+          <Link href="/download" className="text-brand-green hover:underline">
+            {locale === "ar"
+              ? "تحميل النسخة التجريبية (7 أيام مجاناً) ←"
+              : locale === "fr"
+              ? "Télécharger l'essai gratuit 7 jours →"
+              : "Download 7-Day Free Trial →"}
+          </Link>
+          <Link href="/tutorials" className="text-brand-green hover:underline">
+            {locale === "ar"
+              ? "مشاهدة سلسلة دروس الفيديو ←"
+              : locale === "fr"
+              ? "Voir les tutoriels vidéo →"
+              : "Watch Video Tutorials →"}
+          </Link>
+          <Link href="/support" className="text-brand-green hover:underline">
+            {locale === "ar"
+              ? "الدعم الفني المباشر ←"
+              : locale === "fr"
+              ? "Support technique →"
+              : "Technical Support →"}
+          </Link>
+        </div>
+      </section>
 
       {/* Back to Home CTA */}
       <div className="text-center mt-10">

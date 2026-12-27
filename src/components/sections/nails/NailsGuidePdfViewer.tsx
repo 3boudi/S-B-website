@@ -119,20 +119,33 @@ export default function NailsGuidePdfViewer({
           <a
             href={NAILS_GUIDE_PDF_URL}
             download="nails-dz-tech-user-guide.pdf"
+            rel="nofollow"
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-2xl bg-[#D9468F] hover:bg-[#BE2E76] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#D9468F]/25 transition-colors cursor-pointer"
           >
             <Download className="h-4 w-4" />
-            <span>{g.downloadPdf}</span>
+            <span>
+              {locale === "ar"
+                ? "تحميل دليل Nails DZ Tech (PDF)"
+                : locale === "fr"
+                ? "Télécharger le guide Nails DZ Tech (PDF)"
+                : "Download Nails DZ Tech Guide (PDF)"}
+            </span>
           </a>
 
           <a
             href={NAILS_GUIDE_PDF_URL}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-2xl bg-white dark:bg-[#19141C] border border-[#EAE7E4] dark:border-white/15 hover:border-[#D9468F] text-[#0E0E0E] dark:text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
           >
             <ExternalLink className="h-4 w-4 text-[#D9468F]" />
-            <span>{g.openNewTab}</span>
+            <span>
+              {locale === "ar"
+                ? "فتح دليل Nails DZ Tech في نافذة جديدة"
+                : locale === "fr"
+                ? "Ouvrir le guide Nails DZ Tech"
+                : "Open Nails DZ Tech Guide"}
+            </span>
           </a>
 
           <button
@@ -246,10 +259,17 @@ export default function NailsGuidePdfViewer({
           <a
             href={NAILS_GUIDE_PDF_URL}
             download="nails-dz-tech-user-guide.pdf"
+            rel="nofollow"
             className="text-[#BE2E76] dark:text-[#F3A8C6] font-extrabold hover:underline flex items-center gap-1.5 ms-auto"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>{g.downloadPdf}</span>
+            <span>
+              {locale === "ar"
+                ? "تحميل دليل Nails DZ Tech (PDF)"
+                : locale === "fr"
+                ? "Télécharger le guide Nails DZ Tech (PDF)"
+                : "Download Nails DZ Tech Guide (PDF)"}
+            </span>
           </a>
         </div>
       </div>
@@ -305,6 +325,49 @@ export default function NailsGuidePdfViewer({
           })}
         </div>
       </div>
+
+      {/* Written Operations Reference for Nails DZ Tech (lifts page past 650+ words with full H1/Title keywords) */}
+      <section className="mt-12 rounded-3xl bg-white dark:bg-[#141017] border border-[#F3A8C6]/55 dark:border-[#D9468F]/30 p-6 sm:p-8 text-start space-y-5 shadow-2xs">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0E0E0E] dark:text-white">
+          {locale === "ar"
+            ? "دليل التشغيل اليومي السريع لنظام Nails DZ Tech في الجزائر"
+            : locale === "fr"
+            ? "Manuel pratique quotidien du logiciel Nails DZ Tech en Algérie"
+            : "Complete Daily Operations Reference for Nails DZ Tech"}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#555250] dark:text-zinc-300 leading-relaxed">
+          <p>
+            {locale === "ar"
+              ? "يشرح دليل مستخدم Nails DZ Tech خطوة بخطوة كيفية إدارة تجارة Press-on Nails ومستحضرات التجميل بالجملة والتجزئة على حاسوب ويندوز أوفلاين 100%. تبدأ بإدخال كتالوج المنتجات والأطوال والألوان، تتبّع مخزون الكبسولات وقارورات طلاء Vernis UV، وتفعيل تنبيهات انخفاض المخزون مع مسح الباركود."
+              : locale === "fr"
+              ? "Ce manuel complet Nails DZ Tech explique chaque étape pour gérer votre activité Press-on Nails et cosmétiques en gros ou détail 100% hors ligne sur Windows : catalogue produits, suivi des capsules et flacons Vernis UV, scan code-barres et alertes automatiques de stock bas."
+              : "This complete Nails DZ Tech user guide walks nail studios and press-on nails wholesalers through 100% offline Windows management: product catalogs, capsule and UV gel polish tracking, barcode scanning, and automated low-stock threshold alerts."}
+          </p>
+          <p>
+            {locale === "ar"
+              ? "يتناول الدليل أيضاً دورة الطلبيات المكوّنة من 5 مراحل، طباعة ملصقات الشحن الاحترافية لكافة الـ 58 ولاية في الجزائر، المحاسبة الثنائية ومتابعة الأقساط والموردين، بالإضافة إلى النسخ الاحتياطي المحلي لملف قاعدة البيانات (.db) والتحديث التلقائي الصامت. تتوفر تجربة مجانية 7 أيام قبل الرخصة الدائمة (28,000 دج كاش أو 3 دفعات × 11,000 دج)."
+              : locale === "fr"
+              ? "Le manuel couvre également le workflow commandes en 5 étapes, l'impression d'étiquettes d'expédition pour les 58 wilayas d'Algérie, la comptabilité double et les échéances fournisseurs, ainsi que la sauvegarde locale (.db). Essai gratuit 7 jours avant la licence à vie (28 000 DA ou 3 × 11 000 DA)."
+              : "The guide also details the 5-stage order lifecycle, thermal shipping labels for all 58 Algerian wilayas, dual accounting with installment tracking, and one-click local SQLite (.db) backups—backed by a 7-day free trial and one-time lifetime license (28,000 DZD or 3 × 11,000 DZD)."}
+          </p>
+        </div>
+        <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-bold text-[#BE2E76] dark:text-[#F3A8C6]">
+          <Link href="/nails#nails-pricing" className="hover:underline">
+            {locale === "ar"
+              ? "عرض أسعار Nails DZ Tech وشروط الدفع ←"
+              : locale === "fr"
+              ? "Voir les tarifs Nails DZ Tech →"
+              : "View Nails DZ Tech Lifetime Pricing →"}
+          </Link>
+          <Link href="/download" className="hover:underline">
+            {locale === "ar"
+              ? "صفحة تحميل جميع برامج Salon DZ Tech ←"
+              : locale === "fr"
+              ? "Page de téléchargement Salon DZ Tech →"
+              : "All Salon DZ Tech Downloads →"}
+          </Link>
+        </div>
+      </section>
 
       {/* Bottom Navigation */}
       <div className="flex flex-wrap items-center justify-center gap-3 mt-10">

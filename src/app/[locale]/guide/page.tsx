@@ -10,21 +10,21 @@ import { LAYOUT_NAMESPACES, pickMessages } from "@/lib/i18nNamespaces";
 
 const GUIDE_META = {
   ar: {
-    title: "دليل المستخدم الشامل | Salon DZ Tech",
+    title: "دليل المستخدم الشامل والمصوّر لبرنامج | Salon DZ Tech",
     description:
       "دليل استخدام تطبيق صالون رقم 1 في الجزائر (Salon DZ Tech): شرح التثبيت، الكاش POS، طابور TV، شات بوت واتساب وتطبيق الزبائن خطوة بخطوة.",
     crumb: "دليل المستخدم",
     homeCrumb: "الرئيسية",
   },
   fr: {
-    title: "Guide de l'utilisateur complet | Salon DZ Tech",
+    title: "Guide Utilisateur Complet et Illustré | Salon DZ Tech",
     description:
       "Manuel complet de Salon DZ Tech : installation Windows, caisse POS, file d'attente TV, chatbot WhatsApp et portail client étape par étape.",
     crumb: "Guide",
     homeCrumb: "Accueil",
   },
   en: {
-    title: "Complete User Guide | Salon DZ Tech",
+    title: "Complete Illustrated Salon User Guide | Salon DZ Tech",
     description:
       "Step-by-step manual for Salon DZ Tech: Windows setup, offline POS checkout, Lounge TV queue, WhatsApp AI booking bot, and remote access.",
     crumb: "User Guide",

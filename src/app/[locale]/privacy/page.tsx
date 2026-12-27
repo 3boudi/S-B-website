@@ -1,25 +1,299 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
-import { buildLocalizedMetadata, normalizeLocale } from "@/lib/seo";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { Link } from "@/i18n/routing";
+import {
+  buildLocalizedMetadata,
+  normalizeLocale,
+  OFFICIAL_WHATSAPP_DISPLAY,
+  SITE_URL,
+  type SiteLocale,
+} from "@/lib/seo";
+import { buildBreadcrumbSchema } from "@/lib/structuredData";
 
-const PRIVACY_META = {
+interface PrivacySection {
+  title: string;
+  lead: string;
+  bullets?: Array<{ label: string; text: string }>;
+  closing?: string;
+}
+
+interface PrivacyCopy {
+  metaTitle: string;
+  metaDesc: string;
+  homeCrumb: string;
+  crumb: string;
+  h1: string;
+  subtitle: string;
+  noticeTitle: string;
+  noticeBody: string;
+  sections: PrivacySection[];
+  footerNote: string;
+  linksTitle: string;
+  ctaDownload: string;
+  ctaSupport: string;
+  ctaContact: string;
+}
+
+const PRIVACY_COPY: Record<SiteLocale, PrivacyCopy> = {
   ar: {
-    title: "سياسة الخصوصية وشروط الاستخدام | Salon DZ Tech",
-    description:
-      "سياسة الخصوصية واتفاقية ترخيص برنامج Salon DZ Tech و Nails DZ Tech: تخزين محلي 100% على جهازك بدون جمع بيانات وشروط التفعيل.",
+    metaTitle: "سياسة الخصوصية وشروط الاستخدام لبرنامج | Salon DZ Tech",
+    metaDesc:
+      "سياسة الخصوصية وشروط الاستخدام لبرامج Salon DZ Tech وNails DZ Tech: تخزين محلي 100% أوفلاين، قواعد أكواد التفعيل، والنسخ الاحتياطي.",
+    homeCrumb: "الرئيسية",
+    crumb: "سياسة الخصوصية",
+    h1: "سياسة الخصوصية وشروط الاستخدام",
+    subtitle:
+      "اتفاقية ترخيص برنامج Salon DZ Tech وNails DZ Tech، حماية الخصوصية المحلية وإخلاء المسؤولية في الجزائر.",
+    noticeTitle: "إشعار الموافقة الإلزامية قبل الشراء والتفعيل",
+    noticeBody:
+      "بمجرد تحميلك أو تثبيتك أو شرائك لكود تفعيل أي تطبيق من تطبيقات Salon DZ Tech أو Nails DZ Tech، فإنك تقرّ صراحة بموافقتك الكاملة على جميع بنود سياسة الخصوصية وشروط الاستخدام الموضحة أدناه. وقد وفرنا فترة تجربة مجانية كاملة لمدة 7 أيام لتختبر البرنامج على حاسوبك قبل الدفع.",
+    sections: [
+      {
+        title: "1. الخصوصية التامة وتخزين البيانات محلياً 100%",
+        lead: "نحن لا نجمع أو نبيع أو نطّلع على أي بيانات تخص زبائن صالونك أو مداخيلك اليومية.",
+        bullets: [
+          {
+            label: "التخزين المحلي (SQLite):",
+            text: "تُحفظ جميع السجلات (ملفات الزبائن، المواعيد، الكاش، المداخيل، والرواتب) حصرياً على حاسوبك الشخصي بنظام Windows دون أي خادم خارجي يحتفظ ببيانات نشاطك.",
+          },
+          {
+            label: "مسؤولية النسخ الاحتياطي:",
+            text: "بما أننا لا نملك وصولاً إلى قاعدة بياناتك المحلية، تقع مسؤولية أخذ نسخة احتياطية دورية لملف (.db) من إعدادات التطبيق على عاتق المستخدم لحماية بياناته من أعطال القرص أو الفرمتة.",
+          },
+        ],
+      },
+      {
+        title: "2. رخصة الاستخدام وأكواد التفعيل وشروط البيع",
+        lead: "يعمل نظام التراخيص في Salon DZ Tech وNails DZ Tech عبر أكواد تفعيل رقمية آمنة لكل جهاز:",
+        bullets: [
+          {
+            label: "عدم استرجاع المبالغ بعد التفعيل:",
+            text: "نظراً لتوفير تجربة مجانية لمدة 7 أيام قبل الشراء، يصبح البيع نهائياً وغير قابل للاسترداد أو الإلغاء فور استلام كود التفعيل.",
+          },
+          {
+            label: "رخصة لجهاز واحد:",
+            text: "يرتبط كل كود تفعيل بحاسوب واحد مُصرّح به ولا يجوز نسخه أو مشاركته أو إعادة بيعه لأطراف ثالثة.",
+          },
+          {
+            label: "حماية حقوق الملكية الفكرية:",
+            text: "يُمنع فك التشفير أو محاولة تجاوز نظام التفعيل أو إعادة توزيع ملفات التطبيق، وأي مخالفة تؤدي لإلغاء الرخصة تلقائياً دون تعويض.",
+          },
+        ],
+      },
+      {
+        title: "3. أمان التطبيق وبيئة تشغيل ويندوز",
+        lead: "نطوّر برامجنا وفق معايير أمان حديثة لحماية استقرار عملك اليومي داخل الصالون:",
+        bullets: [
+          {
+            label: "حماية الجهاز المحلي:",
+            text: "يلتزم المستخدم بحماية حاسوبه وتحديث نظام Windows 10/11 واستخدام برامج حماية مناسبة، ولا نتحمل مسؤولية الأعطال الناتجة عن الفيروسات أو الشبكات غير المؤمّنة.",
+          },
+        ],
+      },
+      {
+        title: "4. شات بوت واتساب والوصول عن بُعد وإخلاء المسؤولية",
+        lead: "بخصوص ميزات أتمتة واتساب وتطبيق الزبائن الاختيارية في نسخة VIP:",
+        bullets: [
+          {
+            label: "استقلالية كاملة:",
+            text: "Salon DZ Tech برنامج مستقل تماماً ولا يتبع رسمياً لشركة WhatsApp LLC أو Meta Platforms.",
+          },
+          {
+            label: "الاستخدام المسؤول للرسائل:",
+            text: "يتحمل صاحب الصالون كامل المسؤولية عن محتوى الرسائل المرسلة لزبائنه وتوافقها مع سياسات واتساب، ولا نتحمل مسؤولية أي تقييد أو حظر قد تفرضه منصة واتساب على الرقم.",
+          },
+        ],
+      },
+      {
+        title: "5. حدود المسؤولية وتحديث الشروط",
+        lead: "يُقدَّم البرنامج كما هو بعد معاينته طيلة فترة التجربة المجانية 7 أيام.",
+        closing:
+          "نحتفظ بحق تحديث بنود سياسة الخصوصية وشروط الاستخدام عند الحاجة مع نشر النسخة المحدثة في هذه الصفحة. لأي استفسار قانوني أو تقني، تواصل معنا عبر واتساب " +
+          OFFICIAL_WHATSAPP_DISPLAY +
+          ".",
+      },
+    ],
+    footerNote:
+      "باستمرارك في استخدام برامج Salon DZ Tech أو Nails DZ Tech فإنك تؤكد قراءتك وموافقتك على سياسة الخصوصية وشروط الاستخدام.",
+    linksTitle: "روابط مفيدة",
+    ctaDownload: "تحميل النسخة التجريبية (7 أيام)",
+    ctaSupport: "الدعم الفني",
+    ctaContact: "تواصل معنا",
   },
   fr: {
-    title: "Politique de confidentialité & CGU | Salon DZ Tech",
-    description:
-      "Politique de confidentialité et conditions de licence Salon DZ Tech et Nails DZ Tech : stockage 100% local sans collecte de données.",
+    metaTitle: "Politique de confidentialité et CGU | Salon DZ Tech",
+    metaDesc:
+      "Politique de confidentialité et conditions de licence Salon DZ Tech et Nails DZ Tech : stockage 100% local, codes d'activation et sauvegardes.",
+    homeCrumb: "Accueil",
+    crumb: "Confidentialité",
+    h1: "Politique de confidentialité et conditions d'utilisation",
+    subtitle:
+      "Contrat de licence Salon DZ Tech et Nails DZ Tech, confidentialité des données locales et clause de responsabilité en Algérie.",
+    noticeTitle: "Accord obligatoire avant achat et activation",
+    noticeBody:
+      "En téléchargeant, installant ou activant une licence Salon DZ Tech ou Nails DZ Tech, vous acceptez pleinement la présente politique de confidentialité et les conditions d'utilisation. Un essai gratuit complet de 7 jours est fourni afin de tester le logiciel sur votre PC avant tout paiement.",
+    sections: [
+      {
+        title: "1. Confidentialité totale et stockage 100% local",
+        lead: "Nous ne collectons, ne vendons et n'analysons aucune donnée client ou financière de votre salon.",
+        bullets: [
+          {
+            label: "Base de données locale (SQLite) :",
+            text: "Tous vos fichiers (clients, rendez-vous, encaissements, stocks et paie) restent exclusivement sur votre ordinateur Windows sans serveur cloud externe.",
+          },
+          {
+            label: "Responsabilité des sauvegardes :",
+            text: "N'ayant aucun accès à votre base locale, vous restez responsable d'exporter régulièrement votre sauvegarde (.db) depuis les paramètres pour prévenir toute panne matérielle.",
+          },
+        ],
+      },
+      {
+        title: "2. Licence logicielle, codes d'activation et conditions de vente",
+        lead: "Les licences Salon DZ Tech et Nails DZ Tech reposent sur des codes d'activation numériques sécurisés :",
+        bullets: [
+          {
+            label: "Vente définitive après essai gratuit :",
+            text: "Compte tenu de l'essai gratuit de 7 jours offert avant l'achat, tout code d'activation livré ou activé est définitif et non remboursable.",
+          },
+          {
+            label: "Licence mono-poste :",
+            text: "Chaque code d'activation est lié à un seul ordinateur autorisé et ne peut être partagé, cloné ou revendu à des tiers.",
+          },
+          {
+            label: "Protection anti-piratage :",
+            text: "Toute tentative de rétro-ingénierie ou contournement de licence entraîne la révocation immédiate du code sans compensation.",
+          },
+        ],
+      },
+      {
+        title: "3. Sécurité applicative et environnement Windows",
+        lead: "Nos logiciels bureau sont conçus selon les bonnes pratiques modernes pour Windows 10 et Windows 11 :",
+        bullets: [
+          {
+            label: "Sécurité du poste local :",
+            text: "L'utilisateur assure la sécurité physique et antivirus de son PC. Nous ne sommes pas responsables des pannes liées à des logiciels tiers ou réseaux locaux non protégés.",
+          },
+        ],
+      },
+      {
+        title: "4. Chatbot WhatsApp, accès mobile et limitation de responsabilité",
+        lead: "Concernant les modules optionnels WhatsApp et portail mobile de l'édition VIP :",
+        bullets: [
+          {
+            label: "Logiciel indépendant :",
+            text: "Salon DZ Tech est un éditeur indépendant sans affiliation officielle avec WhatsApp LLC ni Meta Platforms.",
+          },
+          {
+            label: "Utilisation conforme :",
+            text: "Le gérant est responsable des messages envoyés à ses clients ; nous ne pouvons être tenus responsables des restrictions ou suspensions décidées par WhatsApp/Meta.",
+          },
+        ],
+      },
+      {
+        title: "5. Garantie et mise à jour des conditions",
+        lead: "Les logiciels sont fournis en l'état après vérification durant la période d'essai gratuite de 7 jours.",
+        closing:
+          "Nous pouvons mettre à jour la présente politique de confidentialité et les conditions d'utilisation sur cette page. Pour toute question, contactez notre équipe sur WhatsApp au " +
+          OFFICIAL_WHATSAPP_DISPLAY +
+          ".",
+      },
+    ],
+    footerNote:
+      "En utilisant Salon DZ Tech ou Nails DZ Tech, vous confirmez avoir lu et accepté cette politique de confidentialité et ces conditions d'utilisation.",
+    linksTitle: "Liens utiles",
+    ctaDownload: "Télécharger l'essai (7 jours)",
+    ctaSupport: "Support technique",
+    ctaContact: "Nous contacter",
   },
   en: {
-    title: "Privacy Policy & Terms of Service | Salon DZ Tech",
-    description:
-      "Salon DZ Tech & Nails DZ Tech license agreement and privacy policy: 100% local offline data storage with zero user tracking.",
+    metaTitle: "Privacy Policy & Software License Terms | Salon DZ Tech",
+    metaDesc:
+      "Salon DZ Tech & Nails DZ Tech privacy policy and terms of service: 100% local offline SQLite storage, activation license rules, and backups.",
+    homeCrumb: "Home",
+    crumb: "Privacy Policy",
+    h1: "Privacy Policy & Terms of Service",
+    subtitle:
+      "Master license agreement, 100% offline local data privacy, and liability terms for Salon DZ Tech and Nails DZ Tech.",
+    noticeTitle: "Mandatory User Agreement Before Activation",
+    noticeBody:
+      "By downloading, installing, or purchasing an activation license for Salon DZ Tech or Nails DZ Tech, you agree to this Privacy Policy and Terms of Service. We provide a complete 7-day free trial on Windows so you can verify every feature before paying.",
+    sections: [
+      {
+        title: "1. Zero Data Collection & 100% Local Offline Storage",
+        lead: "We do not collect, track, sell, or access your salon client records or financial revenue.",
+        bullets: [
+          {
+            label: "Local SQLite Database:",
+            text: "All business data (clients, bookings, POS checkouts, inventory, and payroll) is stored strictly locally on your Windows PC with no external cloud server.",
+          },
+          {
+            label: "User Backup Responsibility:",
+            text: "Because we have zero access to your local machine, you are responsible for creating periodic backups (.db) from Settings to protect against hardware or OS failure.",
+          },
+        ],
+      },
+      {
+        title: "2. Software License, Activation Codes & Sales Rules",
+        lead: "Salon DZ Tech and Nails DZ Tech licenses operate via verified digital activation codes:",
+        bullets: [
+          {
+            label: "Final Sale After Free Trial:",
+            text: "Because a full 7-day free trial is provided prior to purchase, all delivered or activated license codes are final and non-refundable.",
+          },
+          {
+            label: "Single-Device License:",
+            text: "Each desktop activation code authorizes one Windows installation and may not be resold, cloned, or shared with third parties.",
+          },
+          {
+            label: "Anti-Tampering Protection:",
+            text: "Any attempt to reverse-engineer, crack, or bypass licensing checks results in immediate license revocation without refund.",
+          },
+        ],
+      },
+      {
+        title: "3. Application Security & Operating Environment",
+        lead: "Our Windows 10/11 desktop apps follow modern local security practices:",
+        bullets: [
+          {
+            label: "Local Machine Security:",
+            text: "Users are responsible for maintaining Windows updates, antivirus software, and physical PC security. We are not liable for third-party malware or local network issues.",
+          },
+        ],
+      },
+      {
+        title: "4. Optional WhatsApp Automation & Disclaimer",
+        lead: "Regarding optional WhatsApp booking automation and remote portal access in VIP:",
+        bullets: [
+          {
+            label: "Independent Software:",
+            text: "Salon DZ Tech is an independent software developer and is not affiliated with or endorsed by WhatsApp LLC or Meta Platforms, Inc.",
+          },
+          {
+            label: "Responsible Messaging:",
+            text: "Salon owners assume full responsibility for messages sent through their WhatsApp account; we are not liable for WhatsApp account limits or policy changes.",
+          },
+        ],
+      },
+      {
+        title: "5. Limitation of Liability & Policy Updates",
+        lead: "Software is provided as-is following hands-on evaluation during the 7-day free trial.",
+        closing:
+          "We may update this Privacy Policy and Terms of Service on this page as products evolve. For support or legal questions, reach us on WhatsApp at " +
+          OFFICIAL_WHATSAPP_DISPLAY +
+          ".",
+      },
+    ],
+    footerNote:
+      "By continuing to use Salon DZ Tech or Nails DZ Tech, you confirm that you have read and agreed to this Privacy Policy and Terms of Service.",
+    linksTitle: "Helpful Links",
+    ctaDownload: "Download 7-Day Free Trial",
+    ctaSupport: "Technical Support",
+    ctaContact: "Contact Us",
   },
-} as const;
+};
 
 export async function generateMetadata({
   params,
@@ -28,12 +302,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = normalizeLocale(rawLocale);
-  const meta = PRIVACY_META[locale];
+  const c = PRIVACY_COPY[locale];
   return buildLocalizedMetadata({
     locale,
     pathname: "/privacy",
-    title: meta.title,
-    description: meta.description,
+    title: c.metaTitle,
+    description: c.metaDesc,
   });
 }
 
@@ -42,179 +316,114 @@ export default async function PrivacyPolicyPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   setRequestLocale(locale);
+  const c = PRIVACY_COPY[locale];
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: c.homeCrumb, url: `${SITE_URL}/${locale}` },
+    { name: c.crumb, url: `${SITE_URL}/${locale}/privacy` },
+  ]);
 
   return (
-    <div style={{ backgroundColor: "#ffffff", color: "#111111", minHeight: "100vh", padding: "60px 20px", fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif" }}>
-      <div style={{ maxWidth: "860px", margin: "0 auto" }}>
-        
-        {/* Header with Logo */}
-        <div style={{ textAlign: "center", marginBottom: "45px" }}>
-          <Image
-            src="/logo2.png"
-            alt="Salon DZ Tech Logo"
-            width={180}
-            height={183}
-            style={{ maxWidth: "180px", height: "auto", display: "inline-block", marginBottom: "20px" }}
-          />
-          <h1 style={{ fontSize: "2.4rem", fontWeight: "800", letterSpacing: "-0.5px", margin: "0 0 10px 0", color: "#000000" }}>
-            Privacy Policy & Terms of Service
-          </h1>
-          <p style={{ fontSize: "1rem", color: "#444444", margin: 0 }}>
-            Master License Agreement, Data Privacy & Liability Disclaimer
-          </p>
-        </div>
-
-        {/* Mandatory Agreement Notice Box */}
-        <div style={{ 
-          backgroundColor: "#f9f9f9", 
-          border: "2px solid #111111", 
-          borderRadius: "8px", 
-          padding: "24px", 
-          marginBottom: "40px" 
-        }}>
-          <h2 style={{ fontSize: "1.2rem", fontWeight: "700", margin: "0 0 10px 0", color: "#000000", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-            ⚠️ Mandatory User Agreement & Confirmation
-          </h2>
-          <p style={{ fontSize: "1rem", lineHeight: "1.7", margin: 0, color: "#222222" }}>
-            By purchasing an activation code, downloading, installing, accessing, or using any of our applications, software, chatbot services, or websites, you explicitly, unconditionally, and irrevocably agree to comply with and be bound by all terms, conditions, and protective rules detailed in this policy. If you do not agree with any part of these terms, you must not purchase, activate, or use our software or services.
-          </p>
-        </div>
-
-        {/* Legal Sections */}
-        <div style={{ lineHeight: "1.8", fontSize: "1.05rem", color: "#222222" }}>
-
-          {/* Section 1: Data Collection & Complete Privacy */}
-          <section style={{ marginBottom: "35px", borderBottom: "1px solid #e5e5e5", paddingBottom: "30px" }}>
-            <h2 style={{ fontSize: "1.45rem", fontWeight: "700", marginBottom: "14px", color: "#000000" }}>
-              1. Zero Data Collection & Customer Privacy
-            </h2>
-            <p style={{ margin: "0 0 12px 0" }}>
-              <strong>We do not collect, track, store, monitor, or sell any of your personal or business data.</strong>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <Navbar />
+      <main className="min-h-screen pt-28 pb-20 px-4 sm:px-6">
+        <article className="mx-auto max-w-4xl apple-card rounded-3xl p-6 sm:p-10 md:p-12 border border-black/[0.08] dark:border-white/[0.1] text-start">
+          {/* Header with Official White Salon DZ Tech Logo */}
+          <header className="text-center mb-10 pb-8 border-b border-black/[0.08] dark:border-white/[0.1]">
+            <Image
+              src="/logo2.png"
+              alt="Salon DZ Tech Logo"
+              width={110}
+              height={112}
+              className="mx-auto mb-5 rounded-2xl bg-white p-2 shadow-xs"
+            />
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight font-[var(--font-display)] text-foreground mb-3">
+              {c.h1}
+            </h1>
+            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              {c.subtitle}
             </p>
-            <ul style={{ paddingLeft: "24px", margin: 0 }}>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>Local Data Storage:</strong> All application data (such as client files, services, appointments, revenue, receipts, and records) is stored exclusively locally on your own machine/device. We maintain no external database or server tracking your business information.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>User Responsibility for Backups:</strong> Because we have no access to your data, you are 100% responsible for backing up your files and databases. We are not liable for any data loss, hardware failure, corrupted files, accidental deletions, or operating system crashes.
-              </li>
-            </ul>
-          </section>
+          </header>
 
-          {/* Section 2: Activation Code & License Protection */}
-          <section style={{ marginBottom: "35px", borderBottom: "1px solid #e5e5e5", paddingBottom: "30px" }}>
-            <h2 style={{ fontSize: "1.45rem", fontWeight: "700", marginBottom: "14px", color: "#000000" }}>
-              2. Software License, Activation Codes & Sales Terms
+          {/* Mandatory Agreement Box */}
+          <section className="mb-10 rounded-2xl border border-brand-green/35 bg-brand-green/[0.06] p-5 sm:p-6">
+            <h2 className="text-base sm:text-lg font-extrabold text-foreground mb-2">
+              {c.noticeTitle}
             </h2>
-            <p style={{ margin: "0 0 12px 0" }}>
-              Our business model operates strictly on granting software licenses via digital activation codes:
-            </p>
-            <ul style={{ paddingLeft: "24px", margin: 0 }}>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>Strict No-Refund Policy:</strong> Once an activation license code is generated, delivered, or activated, the sale is final, non-refundable, non-exchangeable, and non-cancellable under any circumstances.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>Single-Device / Single-User License:</strong> Each activation code is issued for a single authorized device/installation as agreed during purchase. Codes cannot be transferred, shared, or cloned onto unauthorized systems.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>Prohibition of Resale & Redistribution:</strong> You are strictly forbidden from reselling, sublicensing, renting, leasing, distributing, publicizing, or sharing our activation codes or software files with third parties.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>Anti-Piracy & Anti-Tampering:</strong> Any attempt to decompile, reverse-engineer, crack, modify source code, bypass licensing checks, or exploit the software will result in the immediate and permanent revocation of your license without compensation, and may lead to legal action.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>Right to Invalidate Fraudulent Codes:</strong> We reserve the right to immediately deactivate any activation key associated with fraud, payment disputes, unauthorized sharing, or violation of these terms.
-              </li>
-            </ul>
-          </section>
-
-          {/* Section 3: App Security & Environment */}
-          <section style={{ marginBottom: "35px", borderBottom: "1px solid #e5e5e5", paddingBottom: "30px" }}>
-            <h2 style={{ fontSize: "1.45rem", fontWeight: "700", marginBottom: "14px", color: "#000000" }}>
-              3. Application Security & Operating Environment
-            </h2>
-            <p style={{ margin: "0 0 12px 0" }}>
-              We build our software with modern industry security practices to ensure safe operation:
-            </p>
-            <ul style={{ paddingLeft: "24px", margin: 0 }}>
-              <li style={{ marginBottom: "8px" }}>
-                The user is solely responsible for maintaining the physical and digital security of their own computer/device, including installing security updates, using antivirus protection, and guarding device access.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                We are not liable for security breaches, malware infections, or operational disruptions caused by third-party software, compromised local networks, or unauthorized local machine access.
-              </li>
-            </ul>
-          </section>
-
-          {/* Section 4: WhatsApp Chatbot Liability & Disclaimer */}
-          <section style={{ marginBottom: "35px", borderBottom: "1px solid #e5e5e5", paddingBottom: "30px" }}>
-            <h2 style={{ fontSize: "1.45rem", fontWeight: "700", marginBottom: "14px", color: "#000000" }}>
-              4. WhatsApp Chatbot Integration & Liability Exclusions
-            </h2>
-            <p style={{ margin: "0 0 12px 0" }}>
-              Regarding the optional WhatsApp automation and chatbot capabilities:
-            </p>
-            <ul style={{ paddingLeft: "24px", margin: 0 }}>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>Independent Software (No Affiliation):</strong> We are an independent provider and are not affiliated, associated, authorized, endorsed by, or in any way officially connected with WhatsApp LLC or Meta Platforms, Inc.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>No Responsibility for Misuse or Spam:</strong> You assume full legal responsibility for all messages, promotions, or interactions sent through your WhatsApp account. We have zero responsibility for spamming, improper usage, harassment, or violations of communication laws committed by the user.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>No Liability for Account Restrictions or Bans:</strong> You acknowledge that Meta/WhatsApp enforces automated policies. We are not responsible or liable if your WhatsApp account or phone number is blocked, restricted, rate-limited, or banned by WhatsApp/Meta.
-              </li>
-              <li style={{ marginBottom: "8px" }}>
-                <strong>No Guarantee Against Breakage or Downtime:</strong> WhatsApp and its web APIs frequently change. We do not guarantee uninterrupted chatbot operation and are not liable if the chatbot breaks, stops responding, undergoes downtime, or malfunctions due to WhatsApp updates, browser changes, network instability, or server outages.
-              </li>
-            </ul>
-          </section>
-
-          {/* Section 5: As-Is Warranty & Limitation of Liability */}
-          <section style={{ marginBottom: "35px", borderBottom: "1px solid #e5e5e5", paddingBottom: "30px" }}>
-            <h2 style={{ fontSize: "1.45rem", fontWeight: "700", marginBottom: "14px", color: "#000000" }}>
-              5. &ldquo;As-Is&rdquo; Warranty &amp; Total Limitation of Liability
-            </h2>
-            <p style={{ margin: "0 0 12px 0" }}>
-              All software, activation codes, websites, and integrations are provided strictly on an <strong>&ldquo;AS IS&rdquo;</strong> and <strong>&ldquo;AS AVAILABLE&rdquo;</strong> basis without warranties of any kind, whether express, implied, or statutory.
-            </p>
-            <p style={{ margin: 0 }}>
-              To the maximum extent permitted by applicable law, the software creators, owners, and developers shall under no circumstances be held liable for any direct, indirect, incidental, punitive, special, or consequential damages (including, but not limited to, loss of business revenue, lost profits, lost appointments, business interruption, or data corruption) arising out of the use or inability to use our software, activation codes, or chatbot services.
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {c.noticeBody}
             </p>
           </section>
 
-          {/* Section 6: Policy Changes & Legal Binding */}
-          <section style={{ marginBottom: "35px" }}>
-            <h2 style={{ fontSize: "1.45rem", fontWeight: "700", marginBottom: "14px", color: "#000000" }}>
-              6. Modifications & Governing Acceptance
-            </h2>
-            <p style={{ margin: 0 }}>
-              We reserve the right to amend, update, or revise these policies and terms at any time without prior individual notice. Any updates will be published on this page. Your continued use of the software, apps, or website following any changes constitutes full acknowledgment and acceptance of the revised terms.
+          {/* Legal Sections (uses semantic spans instead of excessive <strong> tags) */}
+          <div className="space-y-8">
+            {c.sections.map((sec) => (
+              <section
+                key={sec.title}
+                className="pb-7 border-b border-black/[0.06] dark:border-white/[0.08] last:border-b-0 last:pb-0"
+              >
+                <h2 className="text-lg sm:text-xl font-extrabold font-[var(--font-display)] text-foreground mb-3">
+                  {sec.title}
+                </h2>
+                <p className="text-sm sm:text-base text-foreground/90 font-medium leading-relaxed mb-3">
+                  {sec.lead}
+                </p>
+                {sec.bullets && (
+                  <ul className="space-y-2.5 ps-5 list-disc text-sm text-muted-foreground leading-relaxed">
+                    {sec.bullets.map((b) => (
+                      <li key={b.label}>
+                        <span className="font-bold text-foreground">
+                          {b.label}
+                        </span>{" "}
+                        {b.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {sec.closing && (
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                    {sec.closing}
+                  </p>
+                )}
+              </section>
+            ))}
+          </div>
+
+          {/* Footer Confirmation & Internal Navigation Links */}
+          <div className="mt-10 pt-8 border-t border-black/[0.08] dark:border-white/[0.1] space-y-5 text-center">
+            <p className="text-xs sm:text-sm font-semibold text-foreground">
+              <strong>Salon DZ Tech</strong> — {c.footerNote}
             </p>
-          </section>
-
-        </div>
-
-        {/* Footer Confirmation Notice */}
-        <div style={{ 
-          marginTop: "50px", 
-          paddingTop: "25px", 
-          borderTop: "2px solid #111111", 
-          textAlign: "center", 
-          fontSize: "0.95rem", 
-          color: "#444444" 
-        }}>
-          <p style={{ margin: "0 0 8px 0", fontWeight: "600", color: "#000000" }}>
-            By continuing to use our products or purchasing an activation license code, you confirm that you have read, understood, and agreed to all the rules above.
-          </p>
-          <p style={{ margin: 0, fontSize: "0.85rem", color: "#777777" }}>
-            © {new Date().getFullYear()} All Rights Reserved.
-          </p>
-        </div>
-
-      </div>
-    </div>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/download"
+                className="apple-btn-primary apple-press px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold"
+              >
+                {c.ctaDownload}
+              </Link>
+              <Link
+                href="/support"
+                className="apple-card px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-black/10 dark:border-white/15 hover:border-brand-green/50"
+              >
+                {c.ctaSupport}
+              </Link>
+              <Link
+                href="/contact"
+                className="apple-card px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-black/10 dark:border-white/15 hover:border-brand-green/50"
+              >
+                {c.ctaContact}
+              </Link>
+            </div>
+          </div>
+        </article>
+      </main>
+      <Footer />
+    </>
   );
 }

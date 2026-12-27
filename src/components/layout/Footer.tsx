@@ -161,16 +161,31 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 sm:flex-row md:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 sm:flex-row md:px-6">
           <p className="text-xs text-muted-foreground text-center sm:text-start">
             {t("copyright")}
           </p>
-          <Link
-            href="/privacy"
-            className="inline-flex items-center min-h-[36px] text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
-          >
-            {t("privacy")}
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
+            <nav aria-label="Language versions" className="inline-flex items-center gap-2.5">
+              <Link href="/" locale="ar" hrefLang="ar" className="hover:text-foreground transition-colors">
+                العربية
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/" locale="fr" hrefLang="fr" className="hover:text-foreground transition-colors">
+                Français
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/" locale="en" hrefLang="en" className="hover:text-foreground transition-colors">
+                English
+              </Link>
+            </nav>
+            <Link
+              href="/privacy"
+              className="inline-flex items-center min-h-[36px] text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
+            >
+              {t("privacy")}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

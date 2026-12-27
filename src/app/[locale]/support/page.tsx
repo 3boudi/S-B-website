@@ -8,6 +8,12 @@ import { buildLocalizedMetadata, normalizeLocale, SITE_URL } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/structuredData";
 import { LAYOUT_NAMESPACES, pickMessages } from "@/lib/i18nNamespaces";
 
+const SUPPORT_TITLES = {
+  ar: "الدعم الفني وحل المشاكل لبرنامج الصالون | Salon DZ Tech",
+  fr: "Support Technique et Dépannage Windows | Salon DZ Tech",
+  en: "Technical Support & Troubleshooting Hub | Salon DZ Tech",
+} as const;
+
 export async function generateMetadata({
   params,
 }: {
@@ -20,7 +26,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale,
     pathname: "/support",
-    title: `${t("title")} | Salon DZ Tech`,
+    title: SUPPORT_TITLES[locale],
     description: t("subtitle").slice(0, 155),
   });
 }

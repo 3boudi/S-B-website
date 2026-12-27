@@ -187,6 +187,75 @@ export function buildCoreGraph(locale: SiteLocale) {
         },
         sameAs: OFFICIAL_SAME_AS,
       },
+      {
+        "@type": "Product",
+        "@id": `${SITE_URL}/#product-standard`,
+        name: "Salon DZ Tech Standard",
+        sku: "SDZ-STD-WIN",
+        category: "Barbershop & Salon POS Software",
+        image: `${SITE_URL}/logo-standard.png`,
+        brand: { "@id": `${SITE_URL}/#organization` },
+        description: isAr
+          ? "نسخة Salon DZ Tech Standard الأوفلاين لصالونات الحلاقة والتجميل (حتى 5 عمال) مع الكاش POS، المواعيد، شاشة الطابور TV ونقاط الولاء — تجربة 7 أيام مجاناً ورخصة مدى الحياة 31,000 دج."
+          : isFr
+          ? "Édition bureau hors ligne Salon DZ Tech Standard (jusqu'à 5 employés) : caisse POS, rendez-vous, file TV et fidélité — essai 7 jours et licence à vie 31 000 DA."
+          : "Offline Windows POS software for barbershops and beauty salons up to 5 staff with appointments, Lounge TV queue, and loyalty points — 7-day trial & 31,000 DZD lifetime license.",
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "DZD",
+          lowPrice: "1500",
+          highPrice: "31000",
+          offerCount: "3",
+          availability: "https://schema.org/InStock",
+          url: `${SITE_URL}/${locale}/download`,
+        },
+      },
+      {
+        "@type": "Product",
+        "@id": `${SITE_URL}/#product-vip`,
+        name: "Salon DZ Tech VIP",
+        sku: "SDZ-VIP-WIN",
+        category: "Barbershop & Salon Automation Software",
+        image: DEFAULT_OG_IMAGE.url,
+        brand: { "@id": `${SITE_URL}/#organization` },
+        description: isAr
+          ? "نسخة Salon DZ Tech VIP الكاملة (عمال غير محدودين) مع شات بوت واتساب 24/7 بدون رسوم API، تطبيق الزبائن ببطاقة ولاء 3D، والتحكم اللحظي بالصالون عن بُعد من الهاتف — ابتداءً من 2,000 دج/شهر."
+          : isFr
+          ? "Édition complète Salon DZ Tech VIP (employés illimités) avec chatbot WhatsApp 24h/24 à 0 DA/message, appli clients fidélité 3D et contrôle mobile à distance — dès 2 000 DA/mois."
+          : "Full VIP edition for unlimited salon staff with 24/7 WhatsApp booking bot (0 DZD API fees), client mobile portal with 3D loyalty card, and real-time remote phone control — from 2,000 DZD/month.",
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "DZD",
+          lowPrice: "2000",
+          highPrice: "13990",
+          offerCount: "2",
+          availability: "https://schema.org/InStock",
+          url: `${SITE_URL}/${locale}/download`,
+        },
+      },
+      {
+        "@type": "Product",
+        "@id": `${SITE_URL}/#product-nails`,
+        name: "Nails DZ Tech Lifetime",
+        sku: "NDZ-LIFE-WIN",
+        category: "Nail Salon & Press-on Nails Inventory Software",
+        image: `${SITE_URL}/images/nails/icon.png`,
+        brand: { "@id": `${SITE_URL}/#organization` },
+        description: isAr
+          ? "تطبيق سطح مكتب أوفلاين لإدارة صالونات وتجارة Press-on Nails ومستحضرات التجميل في الجزائر: تتبع الكبسولات وطلاء Vernis UV، الباركود، تنبيهات النفاد وملصقات شحن 58 ولاية — رخصة دائمة 28,000 دج أو 3×11,000 دج."
+          : isFr
+          ? "Logiciel bureau hors ligne pour ongleries et vendeurs de Press-on Nails en Algérie : suivi stock UV/capsules, codes-barres, alertes stock bas et étiquettes 58 wilayas — 28 000 DA à vie ou 3×11 000 DA."
+          : "Offline Windows desktop software for nail salons and press-on nails businesses with barcode scanning, low-stock alerts, UV gel & capsule inventory, and 58-wilaya shipping labels — 28,000 DZD lifetime license.",
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "DZD",
+          lowPrice: "11000",
+          highPrice: "28000",
+          offerCount: "2",
+          availability: "https://schema.org/InStock",
+          url: `${SITE_URL}/${locale}/nails`,
+        },
+      },
     ],
   };
 }

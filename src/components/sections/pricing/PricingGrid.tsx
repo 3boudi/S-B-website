@@ -516,12 +516,7 @@ export default function PricingGrid({
             {paymentsTitle}
           </span>
           <div className="flex flex-wrap items-center gap-2">
-            <a
-              href="https://play.google.com/store/apps/details?id=ru.bpc.mobilebank.bpc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-black/10 dark:border-white/15 bg-white dark:bg-[#050505] rounded-sm text-xs font-semibold text-black/80 dark:text-white/85 hover:border-[#25d366]/60 transition-colors"
-            >
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-black/10 dark:border-white/15 bg-white dark:bg-[#050505] rounded-sm text-xs font-semibold text-black/80 dark:text-white/85">
               <Image
                 src="/baridimob.png"
                 alt="BaridiMob"
@@ -530,13 +525,8 @@ export default function PricingGrid({
                 className="h-4 w-auto object-contain"
               />
               <span>BaridiMob</span>
-            </a>
-            <a
-              href="https://en.wikipedia.org/wiki/Alg%C3%A9rie_Poste"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-black/10 dark:border-white/15 bg-white dark:bg-[#050505] rounded-sm text-xs font-semibold text-black/80 dark:text-white/85 hover:border-[#25d366]/60 transition-colors"
-            >
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-black/10 dark:border-white/15 bg-white dark:bg-[#050505] rounded-sm text-xs font-semibold text-black/80 dark:text-white/85">
               <Image
                 src="/ccp.svg"
                 alt="CCP"
@@ -545,7 +535,7 @@ export default function PricingGrid({
                 className="h-4 w-auto object-contain"
               />
               <span>CCP</span>
-            </a>
+            </div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-black/10 dark:border-white/15 bg-white dark:bg-[#050505] rounded-sm text-xs font-semibold text-black/80 dark:text-white/85">
               <FaCcVisa className="h-4 w-6 text-[#151D8F] dark:text-white" />
               <span>Visa</span>

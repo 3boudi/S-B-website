@@ -184,24 +184,8 @@ function BuyModalDialog({
                   {locale === "ar" ? "محلي (الجزائر)" : locale === "fr" ? "Local (Algérie)" : "Local (Algeria)"}
                 </span>
                 <div className="flex items-center gap-3">
-                  <a
-                    href="https://play.google.com/store/apps/details?id=ru.bpc.mobilebank.bpc"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-transform duration-200 hover:scale-105 cursor-pointer"
-                    title="BaridiMob Play Store"
-                  >
-                    <Image src="/baridimob.png" alt="BaridiMob" width={24} height={24} className="h-6 w-6 object-contain" />
-                  </a>
-                  <a
-                    href="https://en.wikipedia.org/wiki/Alg%C3%A9rie_Poste"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-transform duration-200 hover:scale-105 cursor-pointer"
-                    title="Algérie Poste CCP"
-                  >
-                    <Image src="/ccp.svg" alt="CCP" width={20} height={24} className="h-6 w-auto object-contain" />
-                  </a>
+                  <Image src="/baridimob.png" alt="BaridiMob" width={24} height={24} className="h-6 w-6 object-contain" />
+                  <Image src="/ccp.svg" alt="CCP" width={20} height={24} className="h-6 w-auto object-contain" />
                 </div>
                 <span className="text-[11px] font-semibold text-foreground mt-1.5">BaridiMob / CCP</span>
               </div>

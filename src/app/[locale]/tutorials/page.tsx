@@ -8,6 +8,12 @@ import { buildLocalizedMetadata, normalizeLocale, SITE_URL } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/structuredData";
 import { LAYOUT_NAMESPACES, pickMessages } from "@/lib/i18nNamespaces";
 
+const TUTORIALS_TITLES = {
+  ar: "سلسلة فيديوهات تعلم برنامج صالون الحلاقة | Salon DZ Tech",
+  fr: "Tutoriels Vidéo de Formation Coiffure | Salon DZ Tech",
+  en: "Video Tutorials & Salon Training Series | Salon DZ Tech",
+} as const;
+
 export async function generateMetadata({
   params,
 }: {
@@ -20,7 +26,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale,
     pathname: "/tutorials",
-    title: `${t("title")} | Salon DZ Tech`,
+    title: TUTORIALS_TITLES[locale],
     description: t("desc").slice(0, 155),
   });
 }

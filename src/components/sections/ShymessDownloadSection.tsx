@@ -63,6 +63,7 @@ export default function ShymessDownloadSection() {
               <a
                 href={SHYMESS_INSTALLER_URL}
                 download="sheymss-vip-setup.exe"
+                rel="nofollow"
                 className="apple-press inline-flex items-center justify-center gap-2 h-11 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4 shrink-0" />
@@ -71,6 +72,7 @@ export default function ShymessDownloadSection() {
 
               <Link
                 href="/sheymss_app"
+                rel="nofollow"
                 className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-2xl apple-glass border border-black/[0.08] dark:border-white/[0.1] hover:border-rose-500/30 text-[var(--text-secondary)] hover:text-foreground text-xs font-semibold transition-colors"
               >
                 <span>{t("detailsLink")}</span>

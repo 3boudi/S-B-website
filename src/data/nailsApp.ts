@@ -167,7 +167,7 @@ export const NAILS_WHATSAPP_NUMBER = "213660996754";
 export const NAILS_CONTENT: Record<NailsLocale, NailsAppContent> = {
   ar: {
     dir: "rtl",
-    metaTitle: "Nails DZ Tech — نظام إدارة تجارة الأظافر ومستحضرات التجميل | Salon DZ Tech",
+    metaTitle: "Nails DZ Tech — برنامج إدارة تجارة الأظافر في الجزائر",
     metaDesc:
       "تطبيق سطح مكتب احترافي لويندوز لإدارة تجارة Press-on Nails ومستحضرات التجميل بالجملة والتجزئة. تجربة مجانية 7 أيام، 28,000 دج كاش مدى الحياة أو 3 دفعات × 11,000 دج.",
     ribbon: "إصدار متخصص من Salon DZ Tech — نظام إدارة تجارة Press-on Nails ومستحضرات التجميل (Windows 10/11)",
@@ -522,7 +522,7 @@ export const NAILS_CONTENT: Record<NailsLocale, NailsAppContent> = {
   },
   fr: {
     dir: "ltr",
-    metaTitle: "Nails DZ Tech — Logiciel de Gestion Press-on Nails & Beauté | Salon DZ Tech",
+    metaTitle: "Nails DZ Tech — Logiciel Gestion Onglerie & Press-on DZ",
     metaDesc:
       "Application bureau Windows 100% hors-ligne pour la gestion Press-on Nails et gros beauté. Essai gratuit 7 jours, 28 000 DA comptant à vie ou 3 tranches de 11 000 DA.",
     ribbon: "Édition dédiée par Salon DZ Tech — Gestion Grossiste & Boutique Press-on Nails (Windows 10/11)",
@@ -877,7 +877,7 @@ export const NAILS_CONTENT: Record<NailsLocale, NailsAppContent> = {
   },
   en: {
     dir: "ltr",
-    metaTitle: "Nails DZ Tech — Press-on Nails & Beauty Wholesale Desktop Suite | Salon DZ Tech",
+    metaTitle: "Nails DZ Tech — Offline Nail Salon & Inventory Software",
     metaDesc:
       "100% offline Windows desktop software for Press-on Nails & beauty wholesale businesses. 7-day free trial, 28,000 DA lifetime cash or 3 × 11,000 DA installments.",
     ribbon: "Dedicated Edition by Salon DZ Tech — Press-on Nails & Beauty Wholesale Management (Windows 10/11)",

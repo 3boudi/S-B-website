@@ -7,6 +7,12 @@ import { NAILS_CONTENT, resolveNailsLocale } from "@/data/nailsApp";
 import { buildLocalizedMetadata, SITE_URL } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/structuredData";
 
+const NAILS_GUIDE_TITLES = {
+  ar: "دليل مستخدم Nails DZ Tech المصوّر والكامل | Salon DZ Tech",
+  fr: "Guide Utilisateur Complet Nails DZ Tech | Salon DZ Tech",
+  en: "Complete Nails DZ Tech User Guide & Manual | Salon DZ Tech",
+} as const;
+
 export async function generateMetadata({
   params,
 }: {
@@ -19,7 +25,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: resolved,
     pathname: "/nails/guide",
-    title: `${content.guideSection.title} | Salon DZ Tech`,
+    title: NAILS_GUIDE_TITLES[resolved],
     description: content.guideSection.desc.slice(0, 155),
   });
 }

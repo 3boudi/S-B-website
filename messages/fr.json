@@ -20,7 +20,7 @@
   "hero": {
     "badge": "Salon DZ Tech · Logiciel Salon de Coiffure N°1 en Algérie",
     "title": "Logiciel Salon de Coiffure N°1 en Algérie",
-    "titleHighlight": "avec assistant WhatsApp intelligent",
+    "titleHighlight": "et Bot WhatsApp",
     "subtitle": "Découvrez une gestion moderne avec Salon DZ Tech pour votre salon de coiffure, barbier ou institut de beauté en Algérie : logiciel hors ligne rapide, chatbot WhatsApp 24h/24, file d'attente TV et portail client mobile. Rejoignez le top 1% des salons d'élite.",
     "tryFree": "Essai Gratuit",
     "buyNow": "Rejoindre le top 1%",
@@ -729,7 +729,7 @@
     },
     "customProject": {
       "eyebrow": "PROJETS SUR MESURE · TOUTE IDÉE · 100% PROPRIÉTÉ",
-      "title": "Toute Idée Qui Vous Vient à l'Esprit — Construite de Zéro et 100% Votre Propriété",
+      "title": "Votre projet digital sur mesure, livré clé en main",
       "subtitle": "Vous avez une idée précise pour votre salon, clinique esthétique, boutique beauté ou tout autre projet digital ? Site web, logiciel ou application mobile, nous la concevons étape par étape sous contrat officiel et vous remettons 100% de la propriété, des droits et de la documentation complète (DOC).",
       "scopes": {
         "website": "Site Web Beauté",
@@ -968,7 +968,7 @@
     "nailsDesc": "Logiciel Windows 100% hors-ligne avec mises à jour automatiques et essai gratuit 7 jours : catalogue, stock capsules & flacons Vernis UV, étiquettes colis 58 Wilayas, trésorerie bilatérale et accès mobile.",
     "nailsDirectDownloadCta": "Télécharger Nails DZ Tech (.exe)",
     "nailsCta": "Tarifs & Détails",
-    "nailsGuideCta": "Guide PDF",
+    "nailsGuideCta": "Guide Nails DZ Tech",
     "nailsMetaNote": "Windows 10 / 11 (64-bit) · nailsdztech-setup.exe · 28 000 DA à vie ou 3 × 11 000 DA",
     "upcomingSectionBadge": "Prochaines sorties de l'écosystème DZ Tech",
     "upcomingSectionTitle": "Applications à venir — Bientôt",
@@ -1064,7 +1064,7 @@
     "fullHdBadge": "Qualité Full HD 1080p",
     "shortsBadge": "Format Court Shorts",
     "guidePrompt": "Vous préférez lire le guide avec captures d'écran ?",
-    "viewGuide": "Guide d'utilisation PDF",
+    "viewGuide": "Guide Salon DZ Tech",
     "downloadApp": "Télécharger l'application",
     "backHome": "Retour à l'accueil",
     "videos": [
@@ -1075,7 +1075,7 @@
         "duration": "0:37",
         "title": "Lancement de la formation vidéo (Salon DZ Tech)",
         "desc": "Vidéo promotionnelle présentant les atouts majeurs de Salon DZ Tech pour salons de coiffure et l'automatisation intelligente des alertes WhatsApp.",
-        "youtubeUrl": "https://youtube.com/shorts/7BZ7nqZUWSs?feature=share"
+        "youtubeUrl": "https://www.youtube.com/watch?v=7BZ7nqZUWSs"
       },
       {
         "id": "2aAGp-V9TII",
@@ -1084,7 +1084,7 @@
         "duration": "2:52",
         "title": "Épisode 01 : Site web officiel & Téléchargement",
         "desc": "Guide complet pour naviguer sur le site officiel, choisir votre licence et installer l'application sur Windows en quelques minutes.",
-        "youtubeUrl": "https://youtu.be/2aAGp-V9TII"
+        "youtubeUrl": "https://www.youtube.com/watch?v=2aAGp-V9TII"
       },
       {
         "id": "tV0Lj7xr3no",
@@ -1093,7 +1093,7 @@
         "duration": "4:58",
         "title": "Épisode 02 : Paramètres, Tableau de bord & Rapports",
         "desc": "Configuration initiale du salon, lecture des indicateurs clés de performance et génération des bilans financiers détaillés.",
-        "youtubeUrl": "https://youtu.be/tV0Lj7xr3no"
+        "youtubeUrl": "https://www.youtube.com/watch?v=tV0Lj7xr3no"
       },
       {
         "id": "0de9Q_4BJx4",
@@ -1102,7 +1102,7 @@
         "duration": "3:13",
         "title": "Épisode 03 : Gestion du Stock & Produits 📦",
         "desc": "Suivi des consommables et produits de revente, enregistrement des entrées et alertes visuelles de rupture de stock.",
-        "youtubeUrl": "https://youtu.be/0de9Q_4BJx4"
+        "youtubeUrl": "https://www.youtube.com/watch?v=0de9Q_4BJx4"
       },
       {
         "id": "Jrv37kZNew8",
@@ -1111,7 +1111,7 @@
         "duration": "1:55",
         "title": "Épisode 04 : Configuration des Prestations & Soins 💇🏻‍♀️",
         "desc": "Ajout des catégories de soins, tarification des prestations et calcul instantané et transparent des commissions des coiffeurs.",
-        "youtubeUrl": "https://youtu.be/Jrv37kZNew8"
+        "youtubeUrl": "https://www.youtube.com/watch?v=Jrv37kZNew8"
       },
       {
         "id": "KAPy9bm93AI",
@@ -1120,7 +1120,7 @@
         "duration": "4:44",
         "title": "Épisode 05 : Gestion du Personnel & Coiffeurs 👨‍💼👩‍💼",
         "desc": "Ajout des coiffeurs et employés, suivi des présences, calcul automatisé des commissions et gestion des avances.",
-        "youtubeUrl": "https://youtu.be/KAPy9bm93AI"
+        "youtubeUrl": "https://www.youtube.com/watch?v=KAPy9bm93AI"
       },
       {
         "id": "L3l-Fkgsf9k",
@@ -1129,7 +1129,7 @@
         "duration": "2:05",
         "title": "Épisode 06 : Répertoire Clients & Fidélité 👥️",
         "desc": "Enregistrement des fiches clients, historique des visites, points de fidélité et notifications WhatsApp automatiques.",
-        "youtubeUrl": "https://youtu.be/L3l-Fkgsf9k"
+        "youtubeUrl": "https://www.youtube.com/watch?v=L3l-Fkgsf9k"
       }
     ]
   },

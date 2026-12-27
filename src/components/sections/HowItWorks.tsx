@@ -101,23 +101,8 @@ export default function HowItWorks() {
                   onClick={() => setActiveIndex(index)}
                   className="relative grid grid-cols-[40px_1fr] md:grid-cols-[1fr_auto_1fr] items-start md:items-center gap-3.5 sm:gap-5 md:gap-8"
                 >
-                  {/* Desktop Alternating Start Slot (Steps 01 & 03) */}
-                  <div className="hidden md:block md:order-1">
-                    {isEven && (
-                      <TimelineCard
-                        step={step}
-                        Icon={Icon}
-                        index={index}
-                        isActive={isActive}
-                        isLast={isLast}
-                        durationLabel={t("durationLabel")}
-                        side="start"
-                      />
-                    )}
-                  </div>
-
-                  {/* Unclipped Milestone Node (Explicit Grid Column 1 on Mobile, Column 2 on Desktop) */}
-                  <div className="relative md:order-2 z-20 flex items-center justify-center pt-3.5 md:pt-0">
+                  {/* Unclipped Milestone Node (Col 1 on Mobile, Col 2 on Desktop) */}
+                  <div className="relative col-start-1 row-start-1 md:col-start-2 z-20 flex items-center justify-center pt-3.5 md:pt-0">
                     <motion.div
                       initial={{ scale: 0.9 }}
                       whileInView={{ scale: 1 }}
@@ -155,19 +140,21 @@ export default function HowItWorks() {
                     </motion.div>
                   </div>
 
-                  {/* Mobile Card Slot (All Steps) + Desktop Alternating End Slot (Step 02) */}
-                  <div className="min-w-0 md:order-3">
-                    <div className={isEven ? "md:hidden" : "block"}>
-                      <TimelineCard
-                        step={step}
-                        Icon={Icon}
-                        index={index}
-                        isActive={isActive}
-                        isLast={isLast}
-                        durationLabel={t("durationLabel")}
-                        side="end"
-                      />
-                    </div>
+                  {/* Single Semantic Card Slot (Col 2 on Mobile; Alternates Col 1 / Col 3 on Desktop) */}
+                  <div
+                    className={`min-w-0 col-start-2 row-start-1 ${
+                      isEven ? "md:col-start-1" : "md:col-start-3"
+                    }`}
+                  >
+                    <TimelineCard
+                      step={step}
+                      Icon={Icon}
+                      index={index}
+                      isActive={isActive}
+                      isLast={isLast}
+                      durationLabel={t("durationLabel")}
+                      side={isEven ? "start" : "end"}
+                    />
                   </div>
                 </li>
               );

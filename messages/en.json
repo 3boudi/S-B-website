@@ -729,7 +729,7 @@
     },
     "customProject": {
       "eyebrow": "CUSTOM PROJECTS · ANY IDEA · 100% YOUR OWNERSHIP",
-      "title": "Any Idea That Comes to Your Mind — Built From Scratch & 100% Owned by You",
+      "title": "Custom Digital Projects Built From Scratch & 100% Yours",
       "subtitle": "Have a unique vision for your beauty salon, aesthetic clinic, brand store, or any tailored software idea? Whether it's a website, desktop system, or mobile app, we engineer it step by step under an official contract and hand over 100% full ownership, rights, and complete documentation (DOC).",
       "scopes": {
         "website": "Custom Beauty Website",
@@ -963,7 +963,7 @@
     "nailsDesc": "100% offline Windows desktop app with automatic updates and a 7-day free trial: product catalog, capsules & UV Vernis bottle tracking, 58-Wilaya thermal labels, bilateral finance, and mobile remote control.",
     "nailsDirectDownloadCta": "Download Nails DZ Tech (.exe)",
     "nailsCta": "Pricing & Details",
-    "nailsGuideCta": "User Guide PDF",
+    "nailsGuideCta": "Nails DZ Tech Guide",
     "nailsMetaNote": "Windows 10 / 11 (64-bit) · nailsdztech-setup.exe · 28,000 DA lifetime or 3 × 11,000 DA",
     "upcomingSectionBadge": "Upcoming DZ Tech Ecosystem Releases",
     "upcomingSectionTitle": "Coming Soon Applications",
@@ -1059,7 +1059,7 @@
     "fullHdBadge": "Full HD 1080p",
     "shortsBadge": "YouTube Shorts",
     "guidePrompt": "Prefer reading the manual with screenshots?",
-    "viewGuide": "User Guide PDF",
+    "viewGuide": "Salon DZ Tech Guide",
     "downloadApp": "Download App",
     "backHome": "Back to Home",
     "videos": [
@@ -1070,7 +1070,7 @@
         "duration": "0:37",
         "title": "Official Intro & Promo (Salon DZ Tech)",
         "desc": "Showcase highlighting key features of the Salon DZ Tech system, smart WhatsApp notifications, and VIP edition perks.",
-        "youtubeUrl": "https://youtube.com/shorts/7BZ7nqZUWSs?feature=share"
+        "youtubeUrl": "https://www.youtube.com/watch?v=7BZ7nqZUWSs"
       },
       {
         "id": "2aAGp-V9TII",
@@ -1079,7 +1079,7 @@
         "duration": "2:52",
         "title": "Episode 01: Official Website & App Download",
         "desc": "Step-by-step walkthrough on browsing the official website, selecting your plan, and installing the software on Windows.",
-        "youtubeUrl": "https://youtu.be/2aAGp-V9TII"
+        "youtubeUrl": "https://www.youtube.com/watch?v=2aAGp-V9TII"
       },
       {
         "id": "tV0Lj7xr3no",
@@ -1088,7 +1088,7 @@
         "duration": "4:58",
         "title": "Episode 02: Settings, Dashboard & Financial Reports",
         "desc": "Configuring initial salon preferences, understanding dashboard metrics, and exporting detailed financial profit & loss statements.",
-        "youtubeUrl": "https://youtu.be/tV0Lj7xr3no"
+        "youtubeUrl": "https://www.youtube.com/watch?v=tV0Lj7xr3no"
       },
       {
         "id": "0de9Q_4BJx4",
@@ -1097,7 +1097,7 @@
         "duration": "3:13",
         "title": "Episode 03: Inventory & Supplies Management 📦",
         "desc": "Managing salon consumables and retail products, tracking stock levels, and automated low-inventory alerts.",
-        "youtubeUrl": "https://youtu.be/0de9Q_4BJx4"
+        "youtubeUrl": "https://www.youtube.com/watch?v=0de9Q_4BJx4"
       },
       {
         "id": "Jrv37kZNew8",
@@ -1106,7 +1106,7 @@
         "duration": "1:55",
         "title": "Episode 04: Services & Haircut Catalog Setup 💇🏻‍♀️",
         "desc": "Adding service categories, setting haircut prices, and automated staff commission tracking with zero friction.",
-        "youtubeUrl": "https://youtu.be/Jrv37kZNew8"
+        "youtubeUrl": "https://www.youtube.com/watch?v=Jrv37kZNew8"
       },
       {
         "id": "KAPy9bm93AI",
@@ -1115,7 +1115,7 @@
         "duration": "4:44",
         "title": "Episode 05: Staff & Barbers Management 👨‍💼👩‍💼",
         "desc": "Adding staff and barbers, attendance tracking, automated commission calculations, and managing advances and withdrawals.",
-        "youtubeUrl": "https://youtu.be/KAPy9bm93AI"
+        "youtubeUrl": "https://www.youtube.com/watch?v=KAPy9bm93AI"
       },
       {
         "id": "L3l-Fkgsf9k",
@@ -1124,7 +1124,7 @@
         "duration": "2:05",
         "title": "Episode 06: Customers & Client Directory 👥️",
         "desc": "Registering customer profiles, tracking visit histories, loyalty points rewards, and automated WhatsApp messaging.",
-        "youtubeUrl": "https://youtu.be/L3l-Fkgsf9k"
+        "youtubeUrl": "https://www.youtube.com/watch?v=L3l-Fkgsf9k"
       }
     ]
   },

@@ -3,10 +3,9 @@ import { NextIntlClientProvider, useTranslations } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import Pricing from "@/components/sections/Pricing";
 import ShymessDownloadSection from "@/components/sections/ShymessDownloadSection";
 import { NAILS_DOWNLOAD_URL } from "@/data/nailsApp";
-import { buildLocalizedMetadata, normalizeLocale, SITE_URL } from "@/lib/seo";
+import { buildLocalizedMetadata, normalizeLocale, SITE_URL, type SiteLocale } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/structuredData";
 import { LAYOUT_NAMESPACES, pickMessages } from "@/lib/i18nNamespaces";
 import { Button } from "@/components/ui/button";
@@ -79,7 +78,6 @@ export default async function DownloadPage({
   const pageMessages = pickMessages(allMessages, [
     ...LAYOUT_NAMESPACES,
     "downloadPage",
-    "pricing",
   ]);
   const meta = DOWNLOAD_META[locale];
   const breadcrumb = buildBreadcrumbSchema([
@@ -95,15 +93,134 @@ export default async function DownloadPage({
       />
       <Navbar />
       <main className="relative min-h-screen pt-24 sm:pt-28 pb-16 z-10">
-        <DownloadContent />
+        <DownloadContent locale={locale} />
       </main>
       <Footer />
     </NextIntlClientProvider>
   );
 }
 
-function DownloadContent() {
+const INSTALL_SPECS: Record<
+  SiteLocale,
+  {
+    heading: string;
+    intro: string;
+    reqsTitle: string;
+    reqs: string[];
+    stepsTitle: string;
+    steps: Array<{ title: string; detail: string }>;
+    pricingHeading: string;
+    pricingBody: string;
+    fullPricingCta: string;
+  }
+> = {
+  ar: {
+    heading: "متطلبات التشغيل وتثبيت برنامج Salon DZ Tech على ويندوز",
+    intro:
+      "تعمل نسخ برنامج salondztech (Salon DZ Tech Standard و VIP) وتطبيق Nails DZ Tech محلياً 100% على حواسيب ويندوز في الجزائر دون خادم خارجي، وتستغرق عملية التثبيت أقل من دقيقتين.",
+    reqsTitle: "متطلبات الحاسوب المدعومة",
+    reqs: [
+      "نظام التشغيل: Windows 10 أو Windows 11 (نواة 64-bit) على أي حاسوب مكتبي أو محمول.",
+      "الذاكرة والتخزين: 4 جيجابايت RAM و 250 ميجابايت مساحة حرة مع قاعدة SQLite مدمجة.",
+      "الطابعات والشاشات: دعم طابعات الوصولات الحرارية 58mm و 80mm، طابعات A4، وشاشات Smart TV عبر Wi-Fi أو HDMI.",
+      "الاتصال: يعمل الكاش والمواعيد والطابور أوفلاين، ويُستخدم الإنترنت فقط لتفعيل الكود وبوت واتساب والمتابعة عن بُعد.",
+    ],
+    stepsTitle: "خطوات بدء التجربة المجانية لمدة 7 أيام",
+    steps: [
+      {
+        title: "1. اختر النسخة وحمّل المثبّت الرسمي (.exe)",
+        detail:
+          "حمّل Salon DZ Tech VIP للصالونات التي تريد بوت واتساب وتطبيق الزبائن، أو نسخة Standard للصالونات الخفيفة حتى 5 عمال، أو Nails DZ Tech لمتاجر الأظافر.",
+      },
+      {
+        title: "2. التثبيت الآمن وتشغيل التجربة فوراً",
+        detail:
+          "افتح ملف التثبيت واتبع الخطوات السريعة؛ في حال ظهور نافذة Windows SmartScreen اضغط «معلومات إضافية» ثم «تشغيل على أي حال» لتبدأ تجربتك الكاملة لـ 7 أيام مجاناً.",
+      },
+      {
+        title: "3. التفعيل الفوري بعد التجربة عبر واتساب",
+        detail:
+          "بعد التأكد من ملاءمة البرنامج لصالونك، اختر باقتك وسدّد عبر BaridiMob أو CCP أو Visa لاستلام كود التفعيل مباشرة عبر واتساب 0660 99 67 54 دون فقدان أي بيانات أدخلتها.",
+      },
+    ],
+    pricingHeading: "نظرة سريعة على باقات التفعيل",
+    pricingBody:
+      "تبدأ نسخة Salon DZ Tech Standard من 1,500 دج/شهر (أو 10,990 دج/سنة أو 31,000 دج مدى الحياة)، ونسخة VIP من 2,000 دج/شهر (أو 13,990 دج/سنة)، بينما يتوفر Nails DZ Tech برخصة دائمة 28,000 دج أو 3 دفعات × 11,000 دج.",
+    fullPricingCta: "مقارنة جميع الباقات والأسعار بالتفصيل",
+  },
+  fr: {
+    heading: "Configuration requise et installation de Salon DZ Tech sur Windows",
+    intro:
+      "Les logiciels salondztech (Salon DZ Tech Standard et VIP) ainsi que Nails DZ Tech tournent 100% en local sur PC Windows en Algérie avec une installation guidée en moins de 2 minutes.",
+    reqsTitle: "Configuration PC recommandée",
+    reqs: [
+      "Système : Windows 10 ou Windows 11 (64 bits) sur ordinateur portable ou fixe.",
+      "Mémoire et disque : 4 Go de RAM et 250 Mo d'espace libre avec base SQLite locale intégrée.",
+      "Périphériques : imprimantes thermiques 58 mm / 80 mm, imprimantes A4 et Smart TV (Wi-Fi ou HDMI).",
+      "Connexion : caisse, rendez-vous et file TV 100% hors ligne ; internet requis uniquement pour l'activation, WhatsApp et l'accès mobile.",
+    ],
+    stepsTitle: "Démarrer votre essai gratuit de 7 jours en 3 étapes",
+    steps: [
+      {
+        title: "1. Téléchargez l'installateur Windows officiel (.exe)",
+        detail:
+          "Choisissez Salon DZ Tech VIP pour le chatbot WhatsApp et l'application clients, Standard pour une gestion légère jusqu'à 5 employés, ou Nails DZ Tech pour les boutiques d'onglerie.",
+      },
+      {
+        title: "2. Installez et testez avec vos vraies données",
+        detail:
+          "Lancez le fichier .exe sur votre PC. Si Windows SmartScreen s'affiche, cliquez sur « Informations complémentaires » puis « Exécuter quand même » pour ouvrir vos 7 jours gratuits.",
+      },
+      {
+        title: "3. Activez votre licence en 2 minutes sans perte de données",
+        detail:
+          "Une fois convaincu, réglez par BaridiMob, CCP ou Visa et recevez votre code d'activation instantané sur WhatsApp (0660 99 67 54) tout en conservant 100% de vos données saisies.",
+      },
+    ],
+    pricingHeading: "Aperçu rapide des formules d'activation",
+    pricingBody:
+      "Salon DZ Tech Standard démarre à 1 500 DA/mois (10 990 DA/an ou 31 000 DA à vie), Salon DZ Tech VIP à 2 000 DA/mois (13 990 DA/an), et Nails DZ Tech est proposé à 28 000 DA à vie ou en 3 tranches de 11 000 DA.",
+    fullPricingCta: "Voir le comparatif complet des tarifs",
+  },
+  en: {
+    heading: "Windows System Requirements & Installation Guide for Salon DZ Tech",
+    intro:
+      "All salondztech desktop apps (Salon DZ Tech Standard, VIP, and Nails DZ Tech) run 100% locally on Windows PCs across Algeria with a clean guided setup taking under 2 minutes.",
+    reqsTitle: "Supported Hardware & System Specs",
+    reqs: [
+      "Operating System: Windows 10 or Windows 11 (64-bit) on any desktop or laptop computer.",
+      "Memory & Storage: 4 GB RAM and 250 MB free disk space powered by an embedded local SQLite database.",
+      "Hardware Support: 58mm & 80mm thermal receipt printers, A4 printers, barcode scanners, and Wi-Fi / HDMI Lounge TV displays.",
+      "Connectivity: POS, appointments, and queue run offline; internet is only needed for code activation, WhatsApp AI, and mobile remote access.",
+    ],
+    stepsTitle: "Start Your Full 7-Day Free Trial in 3 Steps",
+    steps: [
+      {
+        title: "1. Download the official Windows installer (.exe)",
+        detail:
+          "Pick Salon DZ Tech VIP for WhatsApp automation and the client booking portal, Standard for compact offline salons up to 5 workers, or Nails DZ Tech for nail studios.",
+      },
+      {
+        title: "2. Install and test with live salon data",
+        detail:
+          "Run the setup file on your salon PC. If Windows SmartScreen appears, click 'More info' then 'Run anyway' to unlock all features free for 7 full days.",
+      },
+      {
+        title: "3. Activate seamlessly via BaridiMob, CCP, or Visa",
+        detail:
+          "When ready, pay locally and receive your activation code immediately via WhatsApp (+213 660 99 67 54) while keeping 100% of the services and clients you already created.",
+      },
+    ],
+    pricingHeading: "Quick Licensing Summary",
+    pricingBody:
+      "Salon DZ Tech Standard starts at 1,500 DZD/mo (10,990 DZD/yr or 31,000 DZD lifetime), VIP starts at 2,000 DZD/mo (13,990 DZD/yr), and Nails DZ Tech offers a 28,000 DZD lifetime license or 3 × 11,000 DZD installments.",
+    fullPricingCta: "Compare Full Pricing & Features",
+  },
+};
+
+function DownloadContent({ locale }: { locale: SiteLocale }) {
   const t = useTranslations("downloadPage");
+  const specs = INSTALL_SPECS[locale];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
@@ -297,6 +414,7 @@ function DownloadContent() {
                   <a
                     href={NAILS_DOWNLOAD_URL}
                     download="nailsdztech-setup.exe"
+                    rel="nofollow noopener noreferrer"
                     className="flex items-center justify-center gap-2"
                   >
                     <Download className="w-4 h-4 shrink-0" />
@@ -435,33 +553,78 @@ function DownloadContent() {
       </section>
 
       {/* ===================================================================== */}
-      {/* 5. PRICING SECTION                                                    */}
+      {/* 5. SYSTEM REQUIREMENTS, INSTALLATION GUIDE & LICENSING SUMMARY        */}
       {/* ===================================================================== */}
-      <section id="download-pricing">
-        <div className="relative my-16 text-center">
-          <div className="absolute inset-0 flex items-center" aria-hidden="true">
-            <div className="w-full border-t border-black/[0.08] dark:border-white/[0.1]" />
+      <section id="download-specs" className="max-w-5xl mx-auto my-16 space-y-8">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-[var(--font-display)] text-foreground">
+            {specs.heading}
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            {specs.intro}
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="apple-card rounded-3xl p-6 sm:p-7 border border-black/[0.08] dark:border-white/[0.1] text-start space-y-4">
+            <h3 className="text-lg font-extrabold font-[var(--font-display)] text-foreground">
+              {specs.reqsTitle}
+            </h3>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              {specs.reqs.map((req) => (
+                <li key={req} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-green shrink-0"
+                  />
+                  <span>{req}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="relative flex justify-center">
-            <span className="apple-card px-6 py-2 rounded-full text-lg sm:text-xl font-bold font-[var(--font-display)] text-foreground border border-black/[0.08] dark:border-white/[0.1] shadow-xs">
-              {t("pricingTitle")}
-            </span>
+
+          <div className="apple-card rounded-3xl p-6 sm:p-7 border border-black/[0.08] dark:border-white/[0.1] text-start space-y-4">
+            <h3 className="text-lg font-extrabold font-[var(--font-display)] text-foreground">
+              {specs.stepsTitle}
+            </h3>
+            <div className="space-y-3.5">
+              {specs.steps.map((step) => (
+                <div key={step.title}>
+                  <p className="text-xs sm:text-sm font-bold text-foreground">
+                    {step.title}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {step.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="rounded-3xl overflow-x-clip bg-transparent">
-          <Pricing />
-        </div>
-
-        {/* Crisp cross-link to Nails DZ Tech Pricing */}
-        <div className="mt-8 text-center">
-          <Link
-            href="/nails#nails-pricing"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full apple-glass border border-pink-500/30 text-pink-600 dark:text-pink-400 hover:bg-pink-500/10 text-xs sm:text-sm font-bold transition-colors"
-          >
-            <span>{t("nailsPricingLink")}</span>
-            <ArrowUpRight className="w-4 h-4 shrink-0" />
-          </Link>
+        <div className="apple-card rounded-3xl p-6 sm:p-8 border border-brand-green/30 text-center space-y-4">
+          <h3 className="text-xl font-extrabold font-[var(--font-display)] text-foreground">
+            {specs.pricingHeading}
+          </h3>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-3xl mx-auto leading-relaxed">
+            {specs.pricingBody}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              href="/#pricing"
+              className="apple-btn-primary apple-press inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold"
+            >
+              <span>{specs.fullPricingCta}</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </Link>
+            <Link
+              href="/nails#nails-pricing"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full apple-glass border border-pink-500/30 text-pink-600 dark:text-pink-400 hover:bg-pink-500/10 text-xs sm:text-sm font-bold transition-colors"
+            >
+              <span>{t("nailsPricingLink")}</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -494,7 +657,7 @@ function WindowsDownloadSection({
         variant={variant === "outline" ? "outline" : "default"}
         asChild
       >
-        <a href={exeUrl}>
+        <a href={exeUrl} rel="nofollow">
           <Download className="h-4 w-4 shrink-0" />
           <span>{ctaText}</span>
         </a>

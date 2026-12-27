@@ -8,6 +8,7 @@ import Dashboard from "@/components/sections/Dashboard";
 import Features from "@/components/sections/Features";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Pricing from "@/components/sections/Pricing";
+import AeoKnowledgeSection from "@/components/sections/AeoKnowledgeSection";
 import FAQ from "@/components/sections/FAQ";
 import CTA from "@/components/sections/CTA";
 import Footer from "@/components/layout/Footer";
@@ -69,6 +70,9 @@ export default async function HomePage({
         </div>
         <div className="cv-auto">
           <Pricing />
+        </div>
+        <div className="cv-auto">
+          <AeoKnowledgeSection locale={locale} />
         </div>
         <div className="cv-auto">
           <FAQ />

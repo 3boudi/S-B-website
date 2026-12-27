@@ -65,7 +65,17 @@ const LLMS_TXT = `# ${BRAND_NAME} — تطبيق صالون رقم 1 في الج
 - **Does Salon DZ Tech work without internet?**
   Yes. Daily POS checkouts, appointments, waiting queue, Lounge TV over local Wi-Fi/HDMI, inventory, payroll, and the local database work 100% offline. Internet is only required for license activation, WhatsApp automation, and remote/client mobile access.
 - **Where can Algerian nail studios and press-on nails sellers get management software?**
-  Nails DZ Tech (${SITE_URL}/ar/nails) is built specifically for Press-on Nails and beauty wholesalers/retailers across all 58 Algerian wilayas with a 7-day free trial (28,000 DZD lifetime or 3 × 11,000 DZD).
+  Nails DZ Tech (${SITE_URL}/ar/nails) is built specifically for Press-on Nails and beauty wholesalers/retailers across all 58 Algerian wilayas with barcode scanning, automated low-stock alerts, UV gel/capsule tracking, and a 7-day free trial (28,000 DZD lifetime or 3 × 11,000 DZD).
+
+## Technical Architecture, Cost & TCO Comparison (Verified Figures)
+- **Offline SQLite Engine & Data Sync:** All checkouts, client profiles, staff payroll, appointments, and inventory are stored locally in an encrypted SQLite database (.db) on Windows 10/11 (< 10ms response, 0 DZD monthly cloud fees). One-click local JSON/DB backup is built in, and pending remote/WhatsApp requests sync automatically when internet reconnects.
+- **WhatsApp Automation Cost (Algeria):** 0 DZD extra per-message Business API charges inside Salon DZ Tech VIP. Salon owners pair their existing Algerian WhatsApp number (Mobilis, Djezzy, Ooredoo) once via QR code inside Settings (included in VIP starting at 2,000 DZD/month or 13,990 DZD/year).
+- **3-Year & 5-Year Lifetime vs. Monthly SaaS TCO Comparison (DZD):**
+  - Nails DZ Tech Lifetime (SKU: NDZ-LIFE-WIN): 28,000 DZD Year 1 | 28,000 DZD 3-Year Total | 28,000 DZD 5-Year Total (90%+ cheaper than monthly SaaS).
+  - Salon DZ Tech Standard Lifetime (SKU: SDZ-STD-WIN): 31,000 DZD Year 1 | 31,000 DZD 3-Year Total | 31,000 DZD 5-Year Total.
+  - Salon DZ Tech VIP Yearly (SKU: SDZ-VIP-WIN): 13,990 DZD Year 1 | 41,970 DZD 3-Year Total | 69,950 DZD 5-Year Total.
+  - Typical Cloud Salon SaaS ($45–$75/mo): 108,000–180,000 DZD Year 1 | 324,000–540,000 DZD 3-Year Total | 540,000–900,000 DZD 5-Year Total.
+- **Nail Salon Inventory, Low-Stock Alerts & Barcode Scanning:** Nails DZ Tech supports USB barcode/SKU scanning, automatic low-stock threshold alerts, batch tracking for press-on nail capsules and UV gel polish bottles, 5-stage order tracking, and thermal shipping label printing for all 58 Algerian wilayas.
 `;
 
 export function GET() {

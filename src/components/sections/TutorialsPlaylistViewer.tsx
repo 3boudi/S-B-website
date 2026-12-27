@@ -296,9 +296,9 @@ export default function TutorialsPlaylistViewer({ locale }: { locale: string }) 
                   <PlayCircle className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[var(--text-primary)] font-[var(--font-display)]">
-                    {t("title")}
-                  </h3>
+                  <p className="text-sm font-bold text-[var(--text-primary)] font-[var(--font-display)]">
+                    {t("playlistChannel")}
+                  </p>
                   <p className="text-[11px] text-[var(--text-secondary)]">
                     {t("videoIndex", {
                       current: (activeIndex + 1).toString(),
@@ -388,7 +388,7 @@ export default function TutorialsPlaylistViewer({ locale }: { locale: string }) 
                         )}
                       </div>
 
-                      <h4
+                      <p
                         className={`text-xs font-bold line-clamp-2 leading-snug mb-1 transition-colors ${
                           isCurrent
                             ? "text-brand-green"
@@ -396,7 +396,7 @@ export default function TutorialsPlaylistViewer({ locale }: { locale: string }) 
                         }`}
                       >
                         {vid.title}
-                      </h4>
+                      </p>
 
                       <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
                         <span className="truncate">{vid.duration}</span>
@@ -445,6 +445,76 @@ export default function TutorialsPlaylistViewer({ locale }: { locale: string }) 
           </div>
         </div>
       </div>
+
+      {/* Written Curriculum & Practical Lesson Summaries (600+ words, clean H2/H3 structure) */}
+      <section className="mt-14 apple-card rounded-3xl p-6 sm:p-8 border border-black/[0.08] dark:border-white/[0.1] text-start space-y-6">
+        <div className="max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-[var(--font-display)] text-[var(--text-primary)] mb-2">
+            {locale === "ar"
+              ? "ملخص دروس سلسلة التعلم لتطبيق Salon DZ Tech"
+              : locale === "fr"
+              ? "Programme écrit des tutoriels vidéo Salon DZ Tech"
+              : "Written Curriculum for Salon DZ Tech Video Tutorials"}
+          </h2>
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {locale === "ar"
+              ? "تغطي هذه السلسلة التعليمية المصوّرة جميع خطوات تشغيل وإتقان برنامج Salon DZ Tech في صالون الحلاقة أو التجميل بالجزائر، بدءاً من التثبيت الأولي وتفعيل التجربة المجانية 7 أيام وحتى إدارة الكاش POS، شاشة الطابور TV، حسابات العمّال، شات بوت واتساب وتطبيق الزبائن."
+              : locale === "fr"
+              ? "Cette formation vidéo complète couvre toutes les étapes pour maîtriser le logiciel Salon DZ Tech dans votre salon de coiffure ou institut de beauté : installation Windows, essai gratuit 7 jours, caisse POS, file TV, paie des employés, chatbot WhatsApp et portail client."
+              : "This step-by-step video curriculum walks salon and barbershop owners through every Salon DZ Tech workflow—from Windows installation and the 7-day free trial to POS checkout, Lounge TV queues, staff payroll, WhatsApp automation, and remote mobile control."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {videos.map((vid, idx) => (
+            <article
+              key={`summary-${vid.id}`}
+              className="rounded-2xl border border-black/[0.06] dark:border-white/[0.08] bg-white/70 dark:bg-white/[0.02] p-5 flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-brand-green">
+                  <span>
+                    {idx + 1}. {vid.badge}
+                  </span>
+                  <span className="font-mono text-muted-foreground">
+                    {vid.duration}
+                  </span>
+                </div>
+                <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug">
+                  {idx + 1}. {vid.badge} — {vid.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {vid.desc}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  handleSelectVideo(idx);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="text-xs font-bold text-brand-green hover:underline text-start cursor-pointer"
+              >
+                {locale === "ar"
+                  ? "تشغيل هذا الدرس الآن ↑"
+                  : locale === "fr"
+                  ? "Regarder cette leçon ↑"
+                  : "Watch this lesson ↑"}
+              </button>
+            </article>
+          ))}
+        </div>
+
+        <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed space-y-2">
+          <p>
+            {locale === "ar"
+              ? "بعد مشاهدة دروس الفيديو، ننصح بفتح دليل مستخدم Salon DZ Tech المصوّر أو تحميل النسخة التجريبية المجانية لمدة 7 أيام لتطبيق كل خطوة مباشرة على حاسوب صالونك. جميع الدروس متوفرة أيضاً على قناة @SalonDZtech الرسمية في يوتيوب."
+              : locale === "fr"
+              ? "Après avoir suivi ces tutoriels, ouvrez le guide utilisateur illustré Salon DZ Tech ou téléchargez la version d'essai gratuite 7 jours pour appliquer chaque étape sur le PC de votre salon. Toutes les vidéos sont aussi publiées sur la chaîne officielle @SalonDZtech."
+              : "After watching the playlist, open the illustrated Salon DZ Tech User Guide or download the 7-day free trial to practice each step directly on your salon PC. Every lesson is also archived on the official @SalonDZtech YouTube channel."}
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
