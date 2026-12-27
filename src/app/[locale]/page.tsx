@@ -1,29 +1,61 @@
-import { setRequestLocale } from "next-intl/server";
-import dynamic from "next/dynamic";
+import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
+import WhatsNewV2 from "@/components/sections/WhatsNewV2";
+import Dashboard from "@/components/sections/Dashboard";
+import Features from "@/components/sections/Features";
+import HowItWorks from "@/components/sections/HowItWorks";
+import Pricing from "@/components/sections/Pricing";
+import FAQ from "@/components/sections/FAQ";
+import CTA from "@/components/sections/CTA";
+import Footer from "@/components/layout/Footer";
+import DemoButton from "@/components/ui/DemoButton";
+import { buildLocalizedMetadata, HOME_SEO, normalizeLocale } from "@/lib/seo";
+import { buildFaqSchema } from "@/lib/structuredData";
+import { HOME_NAMESPACES, pickMessages } from "@/lib/i18nNamespaces";
 
-// Code-split below-the-fold sections while preserving full SSR HTML for SEO & zero CLS
-const WhatsNewV2 = dynamic(() => import("@/components/sections/WhatsNewV2"), { ssr: true });
-const Dashboard = dynamic(() => import("@/components/sections/Dashboard"), { ssr: true });
-const Features = dynamic(() => import("@/components/sections/Features"), { ssr: true });
-const HowItWorks = dynamic(() => import("@/components/sections/HowItWorks"), { ssr: true });
-const Pricing = dynamic(() => import("@/components/sections/Pricing"), { ssr: true });
-const FAQ = dynamic(() => import("@/components/sections/FAQ"), { ssr: true });
-const CTA = dynamic(() => import("@/components/sections/CTA"), { ssr: true });
-const Footer = dynamic(() => import("@/components/layout/Footer"), { ssr: true });
-const DemoButton = dynamic(() => import("@/components/ui/DemoButton"), { ssr: true });
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
+  const seo = HOME_SEO[locale];
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "",
+    title: seo.title,
+    description: seo.description,
+    ogTitle: seo.ogTitle,
+    ogDescription: seo.ogDescription,
+  });
+}
 
 export default async function HomePage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   setRequestLocale(locale);
+  const allMessages = await getMessages();
+  const homeMessages = pickMessages(allMessages, HOME_NAMESPACES);
+
+  const faqItems =
+    (allMessages as { faq?: { items?: Array<{ q: string; a: string }> } }).faq
+      ?.items || [];
+  const faqSchema = buildFaqSchema(faqItems);
 
   return (
-    <>
+    <NextIntlClientProvider locale={locale} messages={homeMessages}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Navbar />
       <main>
         <Hero />
@@ -49,6 +81,6 @@ export default async function HomePage({
         <Footer />
       </div>
       <DemoButton />
-    </>
+    </NextIntlClientProvider>
   );
 }

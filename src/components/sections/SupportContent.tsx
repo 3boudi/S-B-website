@@ -104,7 +104,7 @@ export default function SupportContent() {
       ? "Bonjour l'équipe support salondztech, j'ai besoin d'aide concernant :"
       : "Hello salondztech Support Team, I need help with:";
 
-  const whatsappUrl = `https://wa.me/213782549228?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/213660996754?text=${encodeURIComponent(
     whatsappText
   )}`;
 

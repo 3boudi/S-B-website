@@ -1,4 +1,41 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
+import { buildLocalizedMetadata, normalizeLocale } from "@/lib/seo";
+
+const PRIVACY_META = {
+  ar: {
+    title: "سياسة الخصوصية وشروط الاستخدام | Salon DZ Tech",
+    description:
+      "سياسة الخصوصية واتفاقية ترخيص برنامج Salon DZ Tech و Nails DZ Tech: تخزين محلي 100% على جهازك بدون جمع بيانات وشروط التفعيل.",
+  },
+  fr: {
+    title: "Politique de confidentialité & CGU | Salon DZ Tech",
+    description:
+      "Politique de confidentialité et conditions de licence Salon DZ Tech et Nails DZ Tech : stockage 100% local sans collecte de données.",
+  },
+  en: {
+    title: "Privacy Policy & Terms of Service | Salon DZ Tech",
+    description:
+      "Salon DZ Tech & Nails DZ Tech license agreement and privacy policy: 100% local offline data storage with zero user tracking.",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
+  const meta = PRIVACY_META[locale];
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/privacy",
+    title: meta.title,
+    description: meta.description,
+  });
+}
 
 export default async function PrivacyPolicyPage({
   params,
@@ -14,10 +51,12 @@ export default async function PrivacyPolicyPage({
         
         {/* Header with Logo */}
         <div style={{ textAlign: "center", marginBottom: "45px" }}>
-          <img 
-            src="/logo2.png" 
-            alt="Company Logo" 
-            style={{ maxWidth: "180px", height: "auto", display: "inline-block", marginBottom: "20px" }} 
+          <Image
+            src="/logo2.png"
+            alt="Salon DZ Tech Logo"
+            width={180}
+            height={183}
+            style={{ maxWidth: "180px", height: "auto", display: "inline-block", marginBottom: "20px" }}
           />
           <h1 style={{ fontSize: "2.4rem", fontWeight: "800", letterSpacing: "-0.5px", margin: "0 0 10px 0", color: "#000000" }}>
             Privacy Policy & Terms of Service
@@ -136,10 +175,10 @@ export default async function PrivacyPolicyPage({
           {/* Section 5: As-Is Warranty & Limitation of Liability */}
           <section style={{ marginBottom: "35px", borderBottom: "1px solid #e5e5e5", paddingBottom: "30px" }}>
             <h2 style={{ fontSize: "1.45rem", fontWeight: "700", marginBottom: "14px", color: "#000000" }}>
-              5. "As-Is" Warranty & Total Limitation of Liability
+              5. &ldquo;As-Is&rdquo; Warranty &amp; Total Limitation of Liability
             </h2>
             <p style={{ margin: "0 0 12px 0" }}>
-              All software, activation codes, websites, and integrations are provided strictly on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, or statutory.
+              All software, activation codes, websites, and integrations are provided strictly on an <strong>&ldquo;AS IS&rdquo;</strong> and <strong>&ldquo;AS AVAILABLE&rdquo;</strong> basis without warranties of any kind, whether express, implied, or statutory.
             </p>
             <p style={{ margin: 0 }}>
               To the maximum extent permitted by applicable law, the software creators, owners, and developers shall under no circumstances be held liable for any direct, indirect, incidental, punitive, special, or consequential damages (including, but not limited to, loss of business revenue, lost profits, lost appointments, business interruption, or data corruption) arising out of the use or inability to use our software, activation codes, or chatbot services.

@@ -1,14 +1,20 @@
 "use client";
 // Design intent: Site footer with compact 2-column mobile links grid, 40px+ touch targets,
-// full AR/FR/EN localization, and bottom thumb-dock safe-area clearance.
+// full AR/FR/EN localization, verified official external social links, and internal hub links.
 
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { MessageSquare, Camera } from "lucide-react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { Link, usePathname } from "@/i18n/routing";
-import { FaYoutube, FaTiktok } from "react-icons/fa";
+import { SOCIAL_LINKS } from "@/lib/seo";
+import {
+  FaFacebook,
+  FaInstagram,
+  FaTiktok,
+  FaWhatsapp,
+  FaYoutube,
+} from "react-icons/fa";
 
 const FOOTER_NAV = [
   { key: "features", href: "#features" },
@@ -19,6 +25,7 @@ const FOOTER_NAV = [
   { key: "guide", href: "guide" },
   { key: "tutorials", href: "tutorials" },
   { key: "support", href: "support" },
+  { key: "contactPage", href: "contact" },
 ] as const;
 
 export default function Footer() {
@@ -38,18 +45,18 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {/* Brand Column (Full Width on Mobile) */}
           <div className="col-span-2 lg:col-span-1 space-y-3 text-start">
-            <div className="flex items-center gap-2.5">
+            <Link href="/" className="inline-flex items-center gap-2.5">
               <Image
                 src="/logo.png"
-                alt="salondztech logo"
+                alt="Salon DZ Tech logo"
                 width={38}
                 height={38}
                 className="rounded-xl shadow-sm"
               />
               <span className="text-xl font-bold font-[var(--font-display)]">
-                salondztech
+                Salon DZ Tech
               </span>
-            </div>
+            </Link>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
               {t("tagline")}
             </p>
@@ -75,33 +82,48 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Column */}
+          {/* Official Social & Contact Column */}
           <div className="text-start">
             <h3 className="mb-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">
               {t("contact.title")}
             </h3>
             <ul className="space-y-0.5">
               <li>
-                <Link
-                  href="/contact"
+                <a
+                  href={SOCIAL_LINKS.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 min-h-[40px] py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer"
                 >
-                  <MessageSquare className="h-4 w-4 shrink-0" />
-                  <span>{t("contact.facebook")}</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 min-h-[40px] py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer"
-                >
-                  <Camera className="h-4 w-4 shrink-0" />
-                  <span>{t("contact.instagram")}</span>
-                </Link>
+                  <FaWhatsapp className="h-4 w-4 shrink-0 text-[#25D366]" />
+                  <span>{t("contact.whatsapp")}</span>
+                </a>
               </li>
               <li>
                 <a
-                  href="https://www.youtube.com/@SalonDZtech"
+                  href={SOCIAL_LINKS.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 min-h-[40px] py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer"
+                >
+                  <FaFacebook className="h-4 w-4 shrink-0 text-[#1877F2]" />
+                  <span>{t("contact.facebook")}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 min-h-[40px] py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer"
+                >
+                  <FaInstagram className="h-4 w-4 shrink-0 text-[#E4405F]" />
+                  <span>{t("contact.instagram")}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SOCIAL_LINKS.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 min-h-[40px] py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer"
@@ -112,7 +134,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.tiktok.com/@salondztech"
+                  href={SOCIAL_LINKS.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 min-h-[40px] py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer"

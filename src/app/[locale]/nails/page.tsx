@@ -4,6 +4,11 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import NailsLandingView from "@/components/sections/nails/NailsLandingView";
 import { NAILS_CONTENT, resolveNailsLocale } from "@/data/nailsApp";
+import { buildLocalizedMetadata, SITE_URL } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildNailsAppSchema,
+} from "@/lib/structuredData";
 
 export async function generateMetadata({
   params,
@@ -14,18 +19,12 @@ export async function generateMetadata({
   const resolved = resolveNailsLocale(locale);
   const content = NAILS_CONTENT[resolved];
 
-  return {
+  return buildLocalizedMetadata({
+    locale: resolved,
+    pathname: "/nails",
     title: content.metaTitle,
-    description: content.metaDesc,
-    alternates: {
-      canonical: `https://salondz.tech/${resolved}/nails`,
-      languages: {
-        ar: "https://salondz.tech/ar/nails",
-        fr: "https://salondz.tech/fr/nails",
-        en: "https://salondz.tech/en/nails",
-      },
-    },
-  };
+    description: content.metaDesc.slice(0, 155),
+  });
 }
 
 export default async function NailsAppPage({
@@ -36,9 +35,24 @@ export default async function NailsAppPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const resolved = resolveNailsLocale(locale);
+  const nailsSchema = buildNailsAppSchema(resolved);
+  const homeCrumb =
+    resolved === "ar" ? "الرئيسية" : resolved === "fr" ? "Accueil" : "Home";
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: homeCrumb, url: `${SITE_URL}/${resolved}` },
+    { name: "Nails DZ Tech", url: `${SITE_URL}/${resolved}/nails` },
+  ]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(nailsSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <Navbar />
       <NailsLandingView locale={resolved} />
       <Footer />

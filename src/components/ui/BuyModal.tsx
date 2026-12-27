@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import { FaWhatsapp, FaFacebook, FaInstagram, FaCcVisa, FaCcMastercard } from "react-icons/fa";
 import { X, Zap } from "lucide-react";
+import { buildWhatsAppUrl, SOCIAL_LINKS } from "@/lib/seo";
 
 interface BuyModalContextValue {
   open: boolean;
@@ -94,9 +95,9 @@ function BuyModalDialog({
       : "Hello! I am interested in buying the Coiffeur app license (salondztech)";
   }
 
-  const whatsappUrl = `https://wa.me/213782549228?text=${encodeURIComponent(message)}`;
-  const instagramUrl = "https://www.instagram.com/salontech.dz/";
-  const facebookUrl = "https://www.facebook.com/profile.php?id=61589216799202";
+  const whatsappUrl = buildWhatsAppUrl(message);
+  const instagramUrl = SOCIAL_LINKS.instagram;
+  const facebookUrl = SOCIAL_LINKS.facebook;
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>

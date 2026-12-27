@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+
+export const metadata: Metadata = {
+  title: "SHEYMSS — Private Client Offer | Salon DZ Tech",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+  },
+};
 import {
   Sparkles,
   ShieldCheck,

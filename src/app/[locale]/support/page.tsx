@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SupportContent from "@/components/sections/SupportContent";
+import { buildLocalizedMetadata, normalizeLocale, SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbSchema } from "@/lib/structuredData";
+import { LAYOUT_NAMESPACES, pickMessages } from "@/lib/i18nNamespaces";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const t = await getTranslations({ locale, namespace: "supportPage" });
 
-  return {
-    title: t("title"),
-    description: t("subtitle"),
-  };
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/support",
+    title: `${t("title")} | Salon DZ Tech`,
+    description: t("subtitle").slice(0, 155),
+  });
 }
 
 export default async function SupportPage({
@@ -23,16 +30,38 @@ export default async function SupportPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   setRequestLocale(locale);
+  const allMessages = await getMessages();
+  const pageMessages = pickMessages(allMessages, [
+    ...LAYOUT_NAMESPACES,
+    "supportPage",
+  ]);
+  const homeCrumb =
+    locale === "ar" ? "الرئيسية" : locale === "fr" ? "Accueil" : "Home";
+  const crumb =
+    locale === "ar"
+      ? "الدعم الفني"
+      : locale === "fr"
+      ? "Support"
+      : "Support";
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: homeCrumb, url: `${SITE_URL}/${locale}` },
+    { name: crumb, url: `${SITE_URL}/${locale}/support` },
+  ]);
 
   return (
-    <>
+    <NextIntlClientProvider locale={locale} messages={pageMessages}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <Navbar />
       <main className="min-h-screen pt-24 pb-20">
         <SupportContent />
       </main>
       <Footer />
-    </>
+    </NextIntlClientProvider>
   );
 }

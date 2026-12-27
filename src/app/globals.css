@@ -381,6 +381,84 @@ a,
   touch-action: manipulation;
 }
 
+/* Compact semantic classes for Pricing Comparison Matrix (reduces SSR HTML size) */
+.cm-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.8fr) 1fr 1fr 1fr;
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+  transition: background-color 150ms ease;
+}
+.dark .cm-row {
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+.cm-row:last-child {
+  border-bottom: 0;
+}
+.cm-row:hover {
+  background-color: rgb(0 0 0 / 0.015);
+}
+.dark .cm-row:hover {
+  background-color: rgb(255 255 255 / 0.02);
+}
+.cm-feat {
+  padding: 0.875rem 1.25rem;
+  text-align: start;
+  background-color: #ffffff;
+}
+.dark .cm-feat {
+  background-color: #050505;
+}
+.cm-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 0.75rem;
+}
+.cm-vip {
+  border-inline: 1px solid rgb(37 211 102 / 0.5);
+  background-color: rgb(244 251 247 / 0.6);
+}
+.dark .cm-vip {
+  border-inline-color: rgb(37 211 102 / 0.45);
+  background-color: rgb(8 19 13 / 0.65);
+}
+.cm-ok {
+  display: inline-flex;
+  height: 1.25rem;
+  width: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #059669;
+}
+.dark .cm-ok {
+  color: #25d366;
+}
+.cm-ok-vip {
+  background-color: rgb(37 211 102 / 0.15);
+  color: #047857;
+}
+.dark .cm-ok-vip {
+  color: #25d366;
+}
+.cm-no {
+  display: inline-flex;
+  height: 1.25rem;
+  width: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgb(0 0 0 / 0.25);
+}
+.dark .cm-no {
+  color: rgb(255 255 255 / 0.2);
+}
+
 /* Focus visible global */
 :focus-visible {
   outline: 2px solid hsl(var(--ring));

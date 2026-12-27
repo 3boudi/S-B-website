@@ -162,7 +162,7 @@ export interface NailsAppContent {
 export const NAILS_DOWNLOAD_URL =
   "https://github.com/3boudi/S-B-website/releases/download/installers-latest/nailsdztech-setup.exe";
 export const NAILS_GUIDE_PDF_URL = "/nails-guide.pdf";
-export const NAILS_WHATSAPP_NUMBER = "213782549228";
+export const NAILS_WHATSAPP_NUMBER = "213660996754";
 
 export const NAILS_CONTENT: Record<NailsLocale, NailsAppContent> = {
   ar: {

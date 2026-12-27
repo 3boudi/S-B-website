@@ -1,29 +1,38 @@
 "use client";
-// Design intent: 3 large, glowing cards for direct user messaging on contact page.
-// Hover effects translate cards upward and add platform-colored shadows.
+// Design intent: Direct official messaging cards + verified social media links on /contact.
 // Accessibility: proper labeling, targets open in new tabs with rel="noopener noreferrer".
 
 import { useTranslations, useLocale } from "next-intl";
-import { FaWhatsapp, FaFacebook, FaInstagram } from "react-icons/fa";
+import {
+  FaWhatsapp,
+  FaFacebook,
+  FaInstagram,
+  FaYoutube,
+  FaTiktok,
+} from "react-icons/fa";
 import { motion } from "framer-motion";
+import {
+  buildWhatsAppUrl,
+  OFFICIAL_WHATSAPP_DISPLAY,
+  SOCIAL_LINKS,
+} from "@/lib/seo";
 
 export default function ContactContent() {
   const t = useTranslations("buyModal");
   const locale = useLocale();
 
-  // Create custom WhatsApp pre-filled text
   let message = "";
   if (locale === "ar") {
-    message = "مرحباً! أنا مهتم بالاستفسار عن برنامج صالون الحلاقة (salondztech)";
+    message =
+      "مرحباً! أنا مهتم بالاستفسار عن برنامج صالون الحلاقة (Salon DZ Tech)";
   } else if (locale === "fr") {
-    message = "Bonjour ! Je souhaite obtenir des informations sur l'application Coiffeur (salondztech)";
+    message =
+      "Bonjour ! Je souhaite obtenir des informations sur le logiciel Salon DZ Tech";
   } else {
-    message = "Hello! I would like to inquire about the Coiffeur app (salondztech)";
+    message = "Hello! I would like to inquire about Salon DZ Tech software";
   }
 
-  const whatsappUrl = `https://wa.me/213782549228?text=${encodeURIComponent(message)}`;
-  const facebookUrl = "https://www.facebook.com/profile.php?id=61589216799202";
-  const instagramUrl = "https://www.instagram.com/salontech.dz/";
+  const whatsappUrl = buildWhatsAppUrl(message);
 
   return (
     <section className="mx-auto max-w-4xl px-4 md:px-6">
@@ -51,6 +60,9 @@ export default function ContactContent() {
             <FaWhatsapp className="h-12 w-12" />
           </div>
           <span className="text-xl font-bold">{t("whatsapp")}</span>
+          <span className="text-sm font-semibold tracking-wide" dir="ltr">
+            {OFFICIAL_WHATSAPP_DISPLAY}
+          </span>
           <span className="text-sm text-white/90 text-center">
             {t("chatDescription")}
           </span>
@@ -61,7 +73,7 @@ export default function ContactContent() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.2 }}
-          href={facebookUrl}
+          href={SOCIAL_LINKS.facebook}
           target="_blank"
           rel="noopener noreferrer"
           className="group flex flex-col items-center gap-4 rounded-2xl bg-[#1877F2] p-6 sm:p-8 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#1877F2]/20 cursor-pointer"
@@ -80,7 +92,7 @@ export default function ContactContent() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          href={instagramUrl}
+          href={SOCIAL_LINKS.instagram}
           target="_blank"
           rel="noopener noreferrer"
           className="group flex flex-col items-center gap-4 rounded-2xl bg-gradient-to-tr from-[#FFDC80] via-[#F56040] to-[#833AB4] p-6 sm:p-8 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#F56040]/20 cursor-pointer"
@@ -93,6 +105,28 @@ export default function ContactContent() {
             {t("chatDescription")}
           </span>
         </motion.a>
+      </div>
+
+      {/* Official Video & Community Channels */}
+      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a
+          href={SOCIAL_LINKS.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="apple-card flex items-center justify-center gap-3 rounded-2xl p-4 font-bold text-foreground hover:border-[#FF0000]/50 transition-colors"
+        >
+          <FaYoutube className="h-6 w-6 text-[#FF0000]" />
+          <span>YouTube — @SalonDZtech</span>
+        </a>
+        <a
+          href={SOCIAL_LINKS.tiktok}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="apple-card flex items-center justify-center gap-3 rounded-2xl p-4 font-bold text-foreground hover:border-brand-green/50 transition-colors"
+        >
+          <FaTiktok className="h-6 w-6 text-foreground" />
+          <span>TikTok — @salondztech</span>
+        </a>
       </div>
     </section>
   );

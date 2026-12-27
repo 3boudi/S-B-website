@@ -18,10 +18,10 @@
     "nailsApp": "App Nails"
   },
   "hero": {
-    "badge": "Système intelligent de Chatbot WhatsApp et de gestion de salon",
-    "title": "Passez au niveau supérieur de gestion de salon",
-    "titleHighlight": "avec un assistant WhatsApp intelligent",
-    "subtitle": "Découvrez une façon révolutionnaire de gérer vos rendez-vous et de développer votre activité. salondztech intègre un chatbot WhatsApp intelligent qui discute avec vos clients et enregistre leurs rendez-vous automatiquement, en plus des rappels et reçus. Rejoignez le top 1% des salons d'élite.",
+    "badge": "Salon DZ Tech · Logiciel Salon de Coiffure N°1 en Algérie",
+    "title": "Logiciel Salon de Coiffure N°1 en Algérie",
+    "titleHighlight": "avec assistant WhatsApp intelligent",
+    "subtitle": "Découvrez une gestion moderne avec Salon DZ Tech pour votre salon de coiffure, barbier ou institut de beauté en Algérie : logiciel hors ligne rapide, chatbot WhatsApp 24h/24, file d'attente TV et portail client mobile. Rejoignez le top 1% des salons d'élite.",
     "tryFree": "Essai Gratuit",
     "buyNow": "Rejoindre le top 1%",
     "downloadApp": "Obtenir l'accès maintenant",
@@ -863,6 +863,16 @@
         "category": "plans",
         "q": "Que se passe-t-il immédiatement après le paiement ?",
         "a": "Nous envoyons votre code d'activation immédiatement sur WhatsApp et vous accompagnons à distance pour l'installation, le paramétrage des services et de l'imprimante en moins de 15 minutes."
+      },
+      {
+        "category": "features",
+        "q": "Quel est le meilleur logiciel de caisse pour salon de coiffure et barbier en Algérie (DZ) ?",
+        "a": "Salon DZ Tech est l'application salon N°1 en Algérie (58 wilayas) : un logiciel bureau Windows 100% hors ligne conçu pour les coiffeurs, barbiers et instituts de beauté avec caisse POS, tickets thermiques, file d'attente TV, chatbot WhatsApp, suivi mobile à distance et paiement local par BaridiMob ou CCP dès 1 500 DA/mois (essai gratuit 7 jours)."
+      },
+      {
+        "category": "plans",
+        "q": "Proposez-vous aussi un logiciel dédié aux boutiques d'onglerie et Press-on Nails en Algérie ?",
+        "a": "Oui ! Nails DZ Tech (disponible sur salondz.tech/fr/nails) est notre logiciel bureau dédié aux studios d'onglerie et vendeurs de Press-on Nails et cosmétiques en Algérie, avec essai gratuit de 7 jours et paiement unique (28 000 DA) ou en 3 tranches (3 × 11 000 DA). Contact WhatsApp direct : 0660 99 67 54."
       }
     ]
   },
@@ -888,17 +898,19 @@
       "guide": "Guide de l'utilisateur",
       "tutorials": "Tutoriels",
       "support": "Support",
+      "contactPage": "Contact",
       "nailsApp": "Logiciel Nails DZ Tech",
       "nailsGuide": "Guide Nails DZ Tech"
     },
     "contact": {
       "title": "Contact",
-      "facebook": "Facebook Messenger",
+      "whatsapp": "WhatsApp (0660 99 67 54)",
+      "facebook": "Facebook",
       "instagram": "Instagram",
       "youtube": "YouTube",
       "tiktok": "TikTok"
     },
-    "copyright": "© 2026 salondztech. Tous droits réservés.",
+    "copyright": "© 2026 Salon DZ Tech. Tous droits réservés.",
     "settingsTitle": "Paramètres",
     "privacy": "Politique de confidentialité & CGU"
   },
@@ -909,9 +921,9 @@
     "facebook": "Message sur Facebook",
     "instagram": "Message sur Instagram",
     "chatDescription": "Discutez avec nous pour rejoindre le top 1%",
-    "whatsappUrl": "https://wa.me/213782549228",
-    "facebookUrl": "https://www.facebook.com/share/1FuxcTwdHM/",
-    "instagramUrl": "https://www.instagram.com/salontech.dz/"
+    "whatsappUrl": "https://wa.me/213660996754",
+    "facebookUrl": "https://www.facebook.com/profile.php?id=61589267194870",
+    "instagramUrl": "https://www.instagram.com/salondz.tech/"
   },
   "demoBar": {
     "label": "Essayez la démo en direct — sans inscription",

@@ -23,6 +23,9 @@ const NO_INDEX_HEADERS = [
 const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
+  // Emit <title>, meta description, canonical, hreflang, and Open Graph tags directly inside <head>
+  // for all crawlers, link-preview scrapers (WhatsApp/Facebook/X), and audit tools (zero streamed S:0 head).
+  htmlLimitedBots: /.*/,
   turbopack: {
     root: path.resolve(__dirname),
   },
@@ -50,6 +53,8 @@ const nextConfig: NextConfig = {
       { source: '/videos/:path*', headers: IMMUTABLE_CACHE },
       { source: '/loading.gif', headers: IMMUTABLE_CACHE },
       { source: '/logo.png', headers: IMMUTABLE_CACHE },
+      { source: '/logo2.png', headers: IMMUTABLE_CACHE },
+      { source: '/og-salondztech.png', headers: IMMUTABLE_CACHE },
       { source: '/download/:path*', headers: IMMUTABLE_CACHE },
       { source: '/images/aylora-logo.png', headers: IMMUTABLE_CACHE },
       { source: '/aylora-contract', headers: NO_INDEX_HEADERS },

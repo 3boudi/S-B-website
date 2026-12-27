@@ -1,10 +1,14 @@
-import { setRequestLocale } from "next-intl/server";
-import { useTranslations } from "next-intl";
+import type { Metadata } from "next";
+import { NextIntlClientProvider, useTranslations } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Pricing from "@/components/sections/Pricing";
 import ShymessDownloadSection from "@/components/sections/ShymessDownloadSection";
 import { NAILS_DOWNLOAD_URL } from "@/data/nailsApp";
+import { buildLocalizedMetadata, normalizeLocale, SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbSchema } from "@/lib/structuredData";
+import { LAYOUT_NAMESPACES, pickMessages } from "@/lib/i18nNamespaces";
 import { Button } from "@/components/ui/button";
 import {
   Download,
@@ -23,22 +27,78 @@ import { Link } from "@/i18n/routing";
 
 const MICROSOFT_STORE_URL = "";
 
+const DOWNLOAD_META = {
+  ar: {
+    title: "تحميل Salon DZ Tech و Nails DZ Tech (تجربة 7 أيام مجاناً)",
+    description:
+      "حمّل تطبيق صالون رقم 1 في الجزائر (Salon DZ Tech VIP و Standard) وتطبيق Nails DZ Tech لويندوز مع تجربة مجانية كاملة لمدة 7 أيام.",
+    crumb: "تحميل التطبيق",
+    homeCrumb: "الرئيسية",
+  },
+  fr: {
+    title: "Télécharger Salon DZ Tech & Nails DZ Tech (Essai 7 jours)",
+    description:
+      "Téléchargez l'application salon N°1 en Algérie (Salon DZ Tech VIP et Standard) ainsi que Nails DZ Tech pour Windows avec essai gratuit 7 jours.",
+    crumb: "Télécharger",
+    homeCrumb: "Accueil",
+  },
+  en: {
+    title: "Download Salon DZ Tech & Nails DZ Tech (7-Day Free Trial)",
+    description:
+      "Download Algeria's #1 salon management software (Salon DZ Tech VIP & Standard) and Nails DZ Tech for Windows 10/11 with a full 7-day free trial.",
+    crumb: "Download",
+    homeCrumb: "Home",
+  },
+} as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
+  const meta = DOWNLOAD_META[locale];
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/download",
+    title: meta.title,
+    description: meta.description,
+  });
+}
+
 export default async function DownloadPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   setRequestLocale(locale);
+  const allMessages = await getMessages();
+  const pageMessages = pickMessages(allMessages, [
+    ...LAYOUT_NAMESPACES,
+    "downloadPage",
+    "pricing",
+  ]);
+  const meta = DOWNLOAD_META[locale];
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: meta.homeCrumb, url: `${SITE_URL}/${locale}` },
+    { name: meta.crumb, url: `${SITE_URL}/${locale}/download` },
+  ]);
 
   return (
-    <>
+    <NextIntlClientProvider locale={locale} messages={pageMessages}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <Navbar />
       <main className="relative min-h-screen pt-24 sm:pt-28 pb-16 z-10">
         <DownloadContent />
       </main>
       <Footer />
-    </>
+    </NextIntlClientProvider>
   );
 }
 

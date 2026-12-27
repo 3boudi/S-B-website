@@ -1,6 +1,9 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useSyncExternalStore } from "react";
+import Image from "next/image";
+
+const emptySubscribe = () => () => {};
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Monitor, Tv, Users } from "lucide-react";
@@ -218,6 +221,11 @@ export default function SalonSimulation3D() {
   const t = useTranslations("hero.simulation");
   const containerRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = Boolean(useReducedMotion());
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const { sim, lerpActor, lerpPacket } = useSalonSimulation(
     containerRef,
@@ -414,6 +422,31 @@ export default function SalonSimulation3D() {
       : sim.activeWhatsappMsg === "receipt"
         ? t("whatsappReceipt")
         : t("whatsappBooking");
+
+  if (!hydrated) {
+    return (
+      <div
+        ref={containerRef}
+        className="relative w-full max-w-[780px] mx-auto select-none"
+        aria-label={t("ariaLabel")}
+      >
+        <div
+          className="relative w-full overflow-hidden rounded-3xl"
+          style={{ aspectRatio: `${SCENE_WIDTH} / ${SCENE_HEIGHT}` }}
+        >
+          {/* Lightweight SSR hero visual: cuts 41 kB of inline SVG from initial HTML while hydrating into the live 3D simulation */}
+          <Image
+            src="/images/hero/salon-hero-desktop.webp"
+            alt={t("ariaLabel")}
+            width={SCENE_WIDTH}
+            height={SCENE_HEIGHT}
+            priority
+            className="w-full h-full object-contain"
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

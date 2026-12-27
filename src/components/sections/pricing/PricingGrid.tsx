@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import * as Tooltip from "@radix-ui/react-tooltip";
-import { ArrowDown, ArrowUpRight, Info, Sparkles, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Sparkles, Zap } from "lucide-react";
 import { FaCcMastercard, FaCcVisa } from "react-icons/fa";
 import type {
   BillingCycle,
@@ -94,7 +94,12 @@ function FeatureCategoryList({
                               : "text-black/40 dark:text-white/40 hover:text-black/85 dark:hover:text-white/85"
                               }`}
                           >
-                            <Info className="h-3.5 w-3.5" />
+                            <span
+                              aria-hidden="true"
+                              className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-current text-[9px] font-bold leading-none"
+                            >
+                              i
+                            </span>
                           </button>
                         </Tooltip.Trigger>
                         <Tooltip.Portal>

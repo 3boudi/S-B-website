@@ -4,6 +4,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import NailsGuidePdfViewer from "@/components/sections/nails/NailsGuidePdfViewer";
 import { NAILS_CONTENT, resolveNailsLocale } from "@/data/nailsApp";
+import { buildLocalizedMetadata, SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbSchema } from "@/lib/structuredData";
 
 export async function generateMetadata({
   params,
@@ -14,18 +16,12 @@ export async function generateMetadata({
   const resolved = resolveNailsLocale(locale);
   const content = NAILS_CONTENT[resolved];
 
-  return {
+  return buildLocalizedMetadata({
+    locale: resolved,
+    pathname: "/nails/guide",
     title: `${content.guideSection.title} | Salon DZ Tech`,
-    description: content.guideSection.desc,
-    alternates: {
-      canonical: `https://salondz.tech/${resolved}/nails/guide`,
-      languages: {
-        ar: "https://salondz.tech/ar/nails/guide",
-        fr: "https://salondz.tech/fr/nails/guide",
-        en: "https://salondz.tech/en/nails/guide",
-      },
-    },
-  };
+    description: content.guideSection.desc.slice(0, 155),
+  });
 }
 
 export default async function NailsGuidePage({
@@ -36,9 +32,26 @@ export default async function NailsGuidePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const resolved = resolveNailsLocale(locale);
+  const homeCrumb =
+    resolved === "ar" ? "الرئيسية" : resolved === "fr" ? "Accueil" : "Home";
+  const guideCrumb =
+    resolved === "ar"
+      ? "دليل المستخدم"
+      : resolved === "fr"
+      ? "Guide"
+      : "User Guide";
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: homeCrumb, url: `${SITE_URL}/${resolved}` },
+    { name: "Nails DZ Tech", url: `${SITE_URL}/${resolved}/nails` },
+    { name: guideCrumb, url: `${SITE_URL}/${resolved}/nails/guide` },
+  ]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <Navbar />
       <main className="relative min-h-screen pt-24 sm:pt-28 pb-16 bg-[#FAF9F8] dark:bg-[#0B090C] z-10">
         <NailsGuidePdfViewer locale={resolved} />
