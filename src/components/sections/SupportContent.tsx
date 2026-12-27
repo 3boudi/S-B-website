@@ -444,10 +444,10 @@ export default function SupportContent() {
         <div>
           <h2 className="text-2xl sm:text-3xl font-extrabold font-[var(--font-display)] text-[var(--text-primary)] mb-2">
             {locale === "ar"
-              ? "دليل حل المشاكل السريع للدعم الفني لنظام salondztech"
+              ? "دليل حل المشاكل السريع لنظام salondztech"
               : locale === "fr"
-              ? "Base de connaissances et dépannage rapide du support technique salondztech"
-              : "Self-Service Troubleshooting & Technical Support Knowledge Base for salondztech"}
+              ? "Dépannage rapide et support technique salondztech"
+              : "Quick Troubleshooting & Technical Support Hub"}
           </h2>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             {locale === "ar"
@@ -553,6 +553,14 @@ export default function SupportContent() {
             </div>
           ))}
         </div>
+
+        <p className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          {locale === "ar"
+            ? "لأي عطل تقني إضافي أو استفسار حول تحديثات Salon DZ Tech أو Nails DZ Tech، تواصل مباشرة مع فريق الدعم الفني بالجزائر عبر واتساب 0660 99 67 54 أو أرفق لقطة شاشة في النموذج أعلاه وسنتدخل معك عن بُعد في أسرع وقت لضمان استمرار عمل صالونك دون توقف."
+            : locale === "fr"
+            ? "Pour toute question technique supplémentaire sur Salon DZ Tech ou Nails DZ Tech, contactez notre support technique en Algérie via WhatsApp au 0660 99 67 54 ou envoyez votre demande via le formulaire ci-dessus pour une prise en charge rapide à distance."
+            : "Need hands-on technical support for Salon DZ Tech or Nails DZ Tech? Message our Algerian engineering team directly on WhatsApp (+213 660 99 67 54) or submit the support form above with your Windows version and error details for fast remote assistance across all 58 wilayas."}
+        </p>
       </div>
     </section>
   );

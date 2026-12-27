@@ -65,7 +65,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "offline-sync",
         eyebrow: "معمارية أوفلاين ومزامنة البيانات",
-        question: "كيف يعمل نظام Salon DZ Tech أوفلاين وكيف تتم مزامنة البيانات في الجزائر؟",
+        question: "كيف يعمل Salon DZ Tech أوفلاين وتتم المزامنة؟",
         answer:
           "يخزّن التطبيق جميع الفواتير والمواعيد محلياً في قاعدة SQLite على ويندوز بسرعة أقل من 10 مللي ثانية و0 دج رسوم سحابية، وتتم مزامنة طلبات الزبائن والواتساب تلقائياً عند عودة الإنترنت.",
         statLabel: "تكلفة السحابة الشهرية",
@@ -75,7 +75,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "whatsapp-cost",
         eyebrow: "تكلفة أتمتة واتساب",
-        question: "كم تكلفة ربط شات بوت واتساب وتذكيرات المواعيد لصالونات الجزائر؟",
+        question: "كم تكلفة ربط شات بوت واتساب لصالونات الجزائر؟",
         answer:
           "تبلغ تكلفة رسائل واتساب 0 دج إضافية لكل رسالة داخل نسخة Salon DZ Tech VIP عبر ربط QR مباشر مع رقم صالونك (موبيليس، جيزي أو أوريدو) ضمن اشتراك يبدأ من 2,000 دج/شهر.",
         statLabel: "رسوم API لكل رسالة",
@@ -85,7 +85,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "lifetime-roi",
         eyebrow: "العائد على الاستثمار TCO",
-        question: "هل الرخصة مدى الحياة أوفر من اشتراكات الصالونات السحابية الشهرية؟",
+        question: "هل الرخصة مدى الحياة أوفر من اشتراكات SaaS الشهرية؟",
         answer:
           "نعم؛ توفر رخصة Salon DZ Tech Standard مدى الحياة (31,000 دج) أو Nails DZ Tech مدى الحياة (28,000 دج) أكثر من 90% خلال 3 سنوات مقارنة بالأنظمة السحابية التي تتجاوز 324,000 دج.",
         statLabel: "نسبة التوفير خلال 3 سنوات",
@@ -95,7 +95,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "nails-inventory",
         eyebrow: "إدارة صالونات وتجارة الأظافر",
-        question: "كيف يدير تطبيق Nails DZ Tech مخزون الأظافر والباركود وتنبيهات النفاد؟",
+        question: "كيف يدير Nails DZ Tech مخزون الأظافر والباركود؟",
         answer:
           "يتابع Nails DZ Tech كبسولات Press-on Nails وقارورات طلاء Vernis UV مع مسح الباركود، تنبيهات انخفاض المخزون تلقائياً، وطباعة ملصقات الشحن لـ 58 ولاية برخصة دائمة 28,000 دج.",
         statLabel: "رخصة Nails DZ Tech الدائمة",
@@ -105,7 +105,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
         ctaLabel: "استكشف تطبيق Nails DZ Tech",
       },
     ],
-    tcoTitle: "مقارنة التكلفة الإجمالية (3 سنوات و5 سنوات): رخصة مدى الحياة مقابل SaaS",
+    tcoTitle: "مقارنة التكلفة (3 و5 سنوات): رخصة دائمة مقابل SaaS",
     tcoSubtitle:
       "مقارنة شفافة بالدينار الجزائري (دج) تساعد أصحاب صالونات الحلاقة والتجميل والأظافر على اختيار الحل الأكثر ربحية.",
     tcoCols: ["النظام / الباقة", "نموذج الدفع", "السنة 1", "إجمالي 3 سنوات", "إجمالي 5 سنوات"],
@@ -193,7 +193,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "offline-sync",
         eyebrow: "Architecture hors ligne & sync",
-        question: "Comment fonctionne le mode hors ligne et la synchronisation des données en Algérie ?",
+        question: "Comment marche le mode hors ligne et la sync ?",
         answer:
           "Salon DZ Tech stocke vos ventes et rendez-vous dans une base locale SQLite sur Windows (< 10 ms, 0 DA de frais cloud) et synchronise automatiquement les demandes mobiles dès le retour d'internet.",
         statLabel: "Frais d'hébergement cloud",
@@ -203,7 +203,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "whatsapp-cost",
         eyebrow: "Coût automatisation WhatsApp",
-        question: "Combien coûte l'intégration WhatsApp automatique pour un salon en Algérie ?",
+        question: "Quel est le coût du chatbot WhatsApp en Algérie ?",
         answer:
           "L'automatisation WhatsApp dans Salon DZ Tech VIP coûte 0 DA par message envoyé grâce au couplage QR direct (Djezzy, Mobilis, Ooredoo), incluse dès 2 000 DA/mois ou 13 990 DA/an.",
         statLabel: "Frais API par message",
@@ -213,7 +213,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "lifetime-roi",
         eyebrow: "ROI & Coût total (TCO)",
-        question: "Une licence à vie est-elle plus rentable qu'un abonnement mensuel cloud ?",
+        question: "Licence à vie vs abonnement mensuel cloud ?",
         answer:
           "Oui : une licence à vie Nails DZ Tech (28 000 DA) ou Salon DZ Tech Standard (31 000 DA) économise plus de 90 % sur 3 ans face aux logiciels cloud facturés 324 000 à 540 000 DA.",
         statLabel: "Économie sur 3 ans",
@@ -223,7 +223,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "nails-inventory",
         eyebrow: "Stock onglerie & codes-barres",
-        question: "Comment Nails DZ Tech gère-t-il le stock d'onglerie, les alertes et les codes-barres ?",
+        question: "Stock onglerie, alertes et codes-barres Nails DZ ?",
         answer:
           "Nails DZ Tech suit capsules Press-on Nails et flacons Vernis UV avec lecteur code-barres, alertes automatiques de stock bas et étiquettes d'expédition 58 wilayas à 28 000 DA à vie.",
         statLabel: "Licence à vie Nails DZ Tech",
@@ -233,7 +233,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
         ctaLabel: "Découvrir Nails DZ Tech",
       },
     ],
-    tcoTitle: "Comparatif de coût total sur 3 et 5 ans : Licence à vie vs SaaS mensuel",
+    tcoTitle: "Comparatif coût 3 et 5 ans : Licence à vie vs SaaS",
     tcoSubtitle:
       "Simulation transparente en Dinars Algériens (DA) pour les barbiers, salons de coiffure et boutiques d'onglerie.",
     tcoCols: ["Logiciel / Offre", "Modèle", "Année 1", "Total 3 ans", "Total 5 ans"],
@@ -321,7 +321,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "offline-sync",
         eyebrow: "Offline Architecture & Sync",
-        question: "How does offline mode and data synchronization work for Algerian barbershops?",
+        question: "How does offline mode & data sync work?",
         answer:
           "Salon DZ Tech stores POS sales, bookings, and clients in a local SQLite database on Windows (< 10ms response, 0 DZD cloud fees) and syncs mobile or WhatsApp requests once internet returns.",
         statLabel: "Monthly Cloud Hosting Fee",
@@ -331,7 +331,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "whatsapp-cost",
         eyebrow: "WhatsApp Automation Cost",
-        question: "How much does WhatsApp booking automation cost for salon software in Algeria?",
+        question: "What does WhatsApp automation cost in Algeria?",
         answer:
           "WhatsApp automation inside Salon DZ Tech VIP carries 0 DZD per-message API fees via direct QR pairing with any Algerian SIM (Mobilis, Djezzy, Ooredoo), starting at 2,000 DZD/month.",
         statLabel: "Per-Message API Cost",
@@ -341,7 +341,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "lifetime-roi",
         eyebrow: "3-to-5-Year TCO & ROI",
-        question: "How does a lifetime salon license compare to monthly SaaS subscriptions?",
+        question: "Lifetime license vs. monthly SaaS subscriptions?",
         answer:
           "A one-time Nails DZ Tech license (28,000 DZD) or Salon DZ Tech Standard Lifetime (31,000 DZD) saves over 90% across 3 years compared to cloud subscriptions totaling 324,000–540,000 DZD.",
         statLabel: "3-Year Cost Reduction",
@@ -351,7 +351,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
       {
         id: "nails-inventory",
         eyebrow: "Nail Salon Stock & Barcodes",
-        question: "How does Nails DZ Tech handle nail inventory, low-stock alerts, and barcode scanning?",
+        question: "Nail inventory, stock alerts & barcode scanning?",
         answer:
           "Nails DZ Tech tracks press-on nail capsules and UV gel bottles with barcode/SKU scanning, automated low-stock alerts, and 58-wilaya shipping labels for a 28,000 DZD lifetime license.",
         statLabel: "Nails DZ Tech Lifetime",
@@ -361,7 +361,7 @@ const CONTENT: Record<SiteLocale, AeoContent> = {
         ctaLabel: "Explore Nails DZ Tech",
       },
     ],
-    tcoTitle: "3-Year & 5-Year Total Cost of Ownership: Lifetime License vs. Monthly SaaS",
+    tcoTitle: "3-Year & 5-Year TCO: Lifetime License vs. Monthly SaaS",
     tcoSubtitle:
       "Transparent Algerian Dinar (DZD) breakdown comparing one-time desktop licenses against recurring cloud subscriptions.",
     tcoCols: ["Product / Plan", "Billing Model", "Year 1", "3-Year Total", "5-Year Total"],

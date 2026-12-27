@@ -460,8 +460,8 @@ export default function TutorialsPlaylistViewer({ locale }: { locale: string }) 
             {locale === "ar"
               ? "تغطي هذه السلسلة التعليمية المصوّرة جميع خطوات تشغيل وإتقان برنامج Salon DZ Tech في صالون الحلاقة أو التجميل بالجزائر، بدءاً من التثبيت الأولي وتفعيل التجربة المجانية 7 أيام وحتى إدارة الكاش POS، شاشة الطابور TV، حسابات العمّال، شات بوت واتساب وتطبيق الزبائن."
               : locale === "fr"
-              ? "Cette formation vidéo complète couvre toutes les étapes pour maîtriser le logiciel Salon DZ Tech dans votre salon de coiffure ou institut de beauté : installation Windows, essai gratuit 7 jours, caisse POS, file TV, paie des employés, chatbot WhatsApp et portail client."
-              : "This step-by-step video curriculum walks salon and barbershop owners through every Salon DZ Tech workflow—from Windows installation and the 7-day free trial to POS checkout, Lounge TV queues, staff payroll, WhatsApp automation, and remote mobile control."}
+              ? "Cette série d'apprentissage vidéo complète couvre toutes les étapes pour maîtriser Salon DZ Tech dans votre salon de coiffure ou institut de beauté : installation Windows, essai gratuit 7 jours, caisse POS, file TV, paie des employés, chatbot WhatsApp et portail client."
+              : "This step-by-step Salon DZ Tech learning series walks salon and barbershop owners through every workflow—from Windows installation and the 7-day free trial to POS checkout, Lounge TV queues, staff payroll, WhatsApp automation, and remote mobile control."}
           </p>
         </div>
 
@@ -473,19 +473,22 @@ export default function TutorialsPlaylistViewer({ locale }: { locale: string }) 
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-brand-green">
-                  <span>
-                    {idx + 1}. {vid.badge}
-                  </span>
+                  <span>{vid.badge}</span>
                   <span className="font-mono text-muted-foreground">
                     {vid.duration}
                   </span>
                 </div>
                 <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug">
-                  {idx + 1}. {vid.badge} — {vid.title}
+                  {idx + 1}. {vid.badge}
                 </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {vid.desc}
+                <p className="text-xs sm:text-sm font-semibold text-foreground/90 leading-snug">
+                  {vid.title}
                 </p>
+                {idx !== activeIndex && (
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {vid.desc}
+                  </p>
+                )}
               </div>
               <button
                 type="button"

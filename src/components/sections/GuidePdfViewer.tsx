@@ -461,10 +461,10 @@ export default function GuidePdfViewer() {
       <section className="mt-14 apple-card rounded-3xl p-6 sm:p-8 border border-black/[0.08] dark:border-white/[0.1] text-start space-y-5">
         <h2 className="text-2xl sm:text-3xl font-extrabold font-[var(--font-display)] text-[var(--text-primary)]">
           {locale === "ar"
-            ? "المرجع السريع لتشغيل دليل المستخدم الشامل والمصوّر لبرنامج Salon DZ Tech"
+            ? "المرجع السريع لدليل المستخدم الشامل لـ Salon DZ Tech"
             : locale === "fr"
-            ? "Référence rapide du guide utilisateur complet Salon DZ Tech"
-            : "Quick Reference for the Comprehensive Salon DZ Tech User Guide"}
+            ? "Référence rapide du guide utilisateur Salon DZ Tech"
+            : "Quick Reference for the Salon DZ Tech User Guide"}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
           <p>

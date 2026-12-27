@@ -41,7 +41,7 @@ const CONTACT_GUIDE: Record<SiteLocale, ContactGuideCopy> = {
   ar: {
     guideTitle: "دليل الطلب والتفعيل السريع لبرنامج Salon DZ Tech في الجزائر",
     guideIntro:
-      "يمكنك التواصل معنا مباشرة لطلب رخصة وشراء برنامج Salon DZ Tech أو تطبيق Nails DZ Tech من أي ولاية من ولايات الجزائر الـ 58. نرافقك من التجربة المجانية وحتى استلام كود التفعيل وضبط الطابعة في أقل من 15 دقيقة.",
+      "يمكنك التواصل معنا مباشرة لشراء وطلب رخصة برنامج Salon DZ Tech أو تطبيق Nails DZ Tech من أي ولاية من ولايات الجزائر الـ 58. نرافقك من التجربة المجانية 7 أيام وحتى استلام كود التفعيل وضبط طابعة الوصولات الحرارية 58mm و80mm وربط شاشة الطابور TV في أقل من 15 دقيقة دون أي تعقيد تقني.",
     stepsTitle: "كيف تطلب وتفعّل نسختك في 3 خطوات بسيطة؟",
     steps: [
       {
@@ -78,6 +78,10 @@ const CONTACT_GUIDE: Record<SiteLocale, ContactGuideCopy> = {
       {
         q: "هل يمكن طلب موقع إلكتروني أو تطبيق مخصص باسم صالوني؟",
         a: "نعم، عبر خدمة المشاريع المخصصة (Custom) نناقش فكرتك ونجهّز عرض سعر شفاف بعقد رسمي وتسليم كامل بالملكية والتوثيق.",
+      },
+      {
+        q: "هل يشمل سعر الرخصة التحديثات التلقائية والدعم الفني بعد الشراء؟",
+        a: "نعم، تشمل رخصتك لشراء Salon DZ Tech أو Nails DZ Tech وصول التحديثات التلقائية الصامتة في الخلفية ودعماً فنياً مباشراً عبر واتساب 0660 99 67 54 للإجابة على استفسارات فريقك ومساعدتك في النسخ الاحتياطي ونقل البيانات متى احتجت لذلك.",
       },
     ],
     linksHeading: "تصفّح الصفحات المهمة قبل الطلب",
@@ -120,11 +124,11 @@ const CONTACT_GUIDE: Record<SiteLocale, ContactGuideCopy> = {
         a: "Après vérification de votre reçu BaridiMob ou CCP, nous générons et envoyons votre code officiel sur WhatsApp en moins de 10 minutes durant nos horaires d'ouverture.",
       },
       {
-        q: "L'aide à l'installation et au réglage de l'imprimante thermique est-elle incluse ?",
+        q: "L'aide à l'installation thermique est-elle incluse ?",
         a: "Oui, notre équipe vous assiste gratuitement à distance pour installer Salon DZ Tech, calibrer votre imprimante 58 mm / 80 mm et connecter l'écran TV ou WhatsApp.",
       },
       {
-        q: "Pouvez-vous développer un site web ou une application sur mesure pour mon salon ?",
+        q: "Développez-vous des projets sur mesure pour salons ?",
         a: "Oui, contactez-nous pour discuter de votre idée : nous établissons un devis détaillé avec contrat officiel et livraison complète clé en main.",
       },
     ],
