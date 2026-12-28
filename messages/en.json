@@ -1218,6 +1218,8 @@
     "ariaLabel": "Interactive 3D showcase of the Salon DZ Tech ecosystem",
     "stageNavAria": "Jump between 3D showcase chapters",
     "dragHint": "Drag to rotate 3D devices",
+    "loadingTitle": "Loading 3D experience...",
+    "loadingSubtitle": "Preparing high-definition 3D devices and screens",
     "stageLabels": [
       "Full Ecosystem",
       "Management & Owner",

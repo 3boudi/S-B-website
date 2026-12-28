@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -248,15 +248,19 @@ function buildPhoneRig(
 }
 
 /**
- * Loads the 4 lightweight compressed WebP screen textures once, sets crisp anisotropy,
- * calls invalidate() on each load, and cleanly disposes GPU memory on unmount.
+ * Loads all 4 compressed WebP screen textures, uploads them eagerly to the GPU via gl.initTexture,
+ * tracks completion progress (0..1), and signals `texturesReady` ONLY when ALL 4 screens are loaded
+ * so users NEVER see pitch-black 3D screens.
  */
 function useShowcaseTextures(
+  gl: THREE.WebGLRenderer,
   anisotropy: number,
-  invalidate: () => void
+  invalidate: () => void,
+  onTextureProgress?: (ratio: number) => void
 ): {
   fallback: THREE.DataTexture;
   texturesRef: React.RefObject<Record<"desktop" | PhoneScreenKey, THREE.Texture>>;
+  texturesReady: boolean;
 } {
   const fallback = useMemo(() => createFallbackTexture(), []);
   const texturesRef = useRef<Record<"desktop" | PhoneScreenKey, THREE.Texture>>({
@@ -265,22 +269,44 @@ function useShowcaseTextures(
     client: fallback,
     worker: fallback,
   });
+  const [texturesReady, setTexturesReady] = useState(false);
 
   useEffect(() => {
     const loader = new THREE.TextureLoader();
     const owned: THREE.Texture[] = [];
     let cancelled = false;
+    let settledCount = 0;
 
     const entries = Object.entries(SCREEN_TEXTURES) as Array<
       ["desktop" | PhoneScreenKey, string]
     >;
+    const total = entries.length;
+
+    const markSettled = (tex?: THREE.Texture) => {
+      if (cancelled) return;
+      if (tex) {
+        tex.needsUpdate = true;
+        try {
+          gl.initTexture(tex);
+        } catch {
+          // Ignore if WebGL context is already lost
+        }
+      }
+      settledCount += 1;
+      onTextureProgress?.(settledCount / total);
+      invalidate();
+      if (settledCount >= total) {
+        setTexturesReady(true);
+      }
+    };
 
     for (const [key, url] of entries) {
-      const tex = loader.load(url, () => {
-        if (cancelled) return;
-        tex.needsUpdate = true;
-        invalidate();
-      });
+      const tex = loader.load(
+        url,
+        () => markSettled(tex),
+        undefined,
+        () => markSettled()
+      );
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = anisotropy;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -298,7 +324,7 @@ function useShowcaseTextures(
         tex.dispose();
       }
     };
-  }, [anisotropy, invalidate]);
+  }, [gl, anisotropy, invalidate, onTextureProgress]);
 
   useEffect(() => {
     return () => {
@@ -306,7 +332,7 @@ function useShowcaseTextures(
     };
   }, [fallback]);
 
-  return { fallback, texturesRef };
+  return { fallback, texturesRef, texturesReady };
 }
 
 export interface EcosystemRigProps {
@@ -316,6 +342,7 @@ export interface EcosystemRigProps {
   isRtl: boolean;
   prefersReducedMotion: boolean;
   isVisible: boolean;
+  onTextureProgress?: (ratio: number) => void;
   onReady?: () => void;
 }
 
@@ -324,6 +351,22 @@ interface FrameHandles {
   heroScreenMat: THREE.ShaderMaterial;
   clientScreenMat: THREE.ShaderMaterial;
   workerScreenMat: THREE.ShaderMaterial;
+}
+
+function bindLoadedScreenTextures(
+  handles: FrameHandles | null,
+  textures: Record<"desktop" | PhoneScreenKey, THREE.Texture>
+) {
+  if (!handles) return;
+  handles.laptopRig.screenMat.map = textures.desktop;
+  handles.laptopRig.screenMat.needsUpdate = true;
+  handles.heroScreenMat.uniforms.uTexA.value = textures.manager;
+  handles.heroScreenMat.uniforms.uTexB.value = textures.manager;
+  handles.heroScreenMat.uniforms.uMix.value = 0;
+  handles.clientScreenMat.uniforms.uTexA.value = textures.client;
+  handles.clientScreenMat.uniforms.uTexB.value = textures.client;
+  handles.workerScreenMat.uniforms.uTexA.value = textures.worker;
+  handles.workerScreenMat.uniforms.uTexB.value = textures.worker;
 }
 
 function applyEcosystemFrame(
@@ -481,6 +524,7 @@ export function EcosystemRig({
   isRtl,
   prefersReducedMotion,
   isVisible,
+  onTextureProgress,
   onReady,
 }: EcosystemRigProps) {
   const { gl, invalidate } = useThree();
@@ -491,7 +535,12 @@ export function EcosystemRig({
 
   // Full hardware anisotropic filtering (up to 16x) so angled 3D Arabic text stays razor-sharp on mobile & desktop
   const maxAniso = Math.min(gl.capabilities.getMaxAnisotropy(), 16);
-  const { fallback, texturesRef } = useShowcaseTextures(maxAniso, invalidate);
+  const { fallback, texturesRef, texturesReady } = useShowcaseTextures(
+    gl,
+    maxAniso,
+    invalidate,
+    onTextureProgress
+  );
 
   // Per-instance screen materials (shared geometry across all 3 phones!)
   const heroScreenMat = useMemo(
@@ -558,12 +607,35 @@ export function EcosystemRig({
     };
   }, [laptopRig, heroScreenMat, clientScreenMat, workerScreenMat]);
 
-  // Notify host once both GLBs are mounted & trigger initial demand frame
+  // Notify host ONLY after BOTH GLBs are mounted, ALL 4 screen textures are uploaded to GPU,
+  // and 2 real WebGL frames have rendered with the bright screen textures (ZERO black screen flash!)
+  const readySignaledRef = useRef(false);
   useEffect(() => {
     frameStateRef.current.scroll = scrollProgressRef.current;
-    onReady?.();
     invalidate();
-  }, [onReady, invalidate, scrollProgressRef]);
+    if (!texturesReady || readySignaledRef.current) return;
+
+    // Bind all 4 loaded screen textures via module helper right before painting the reveal frames
+    bindLoadedScreenTextures(handlesRef.current, texturesRef.current);
+    invalidate();
+
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      invalidate();
+      raf2 = window.requestAnimationFrame(() => {
+        if (!readySignaledRef.current) {
+          readySignaledRef.current = true;
+          onReady?.();
+        }
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [texturesReady, onReady, invalidate, scrollProgressRef, texturesRef]);
 
   // Soft baked radial contact shadow texture (1 draw call, zero shadow-map overhead!)
   const shadowTex = useMemo(() => {

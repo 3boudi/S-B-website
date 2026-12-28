@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
+import { Environment, Lightformer, PerformanceMonitor, useProgress } from "@react-three/drei";
 import * as THREE from "three";
 import { EcosystemRig, preloadShowcaseModels } from "./DeviceModels";
 
@@ -21,6 +21,18 @@ function InvalidateBridge({ invalidateRef }: InvalidateBridgeProps) {
   return null;
 }
 
+function LoadProgressBridge({
+  onModelProgress,
+}: {
+  onModelProgress?: (pct: number) => void;
+}) {
+  const { progress } = useProgress();
+  useEffect(() => {
+    onModelProgress?.(Math.max(0, Math.min(100, progress)));
+  }, [progress, onModelProgress]);
+  return null;
+}
+
 export interface DeviceStageCanvasProps {
   scrollProgressRef: React.RefObject<number>;
   isMobile: boolean;
@@ -29,6 +41,7 @@ export interface DeviceStageCanvasProps {
   prefersReducedMotion: boolean;
   isVisible: boolean;
   invalidateRef: React.MutableRefObject<(() => void) | null>;
+  onProgress?: (pct: number) => void;
   onReady: () => void;
   onFallback: () => void;
 }
@@ -41,10 +54,42 @@ export default function DeviceStageCanvas({
   prefersReducedMotion,
   isVisible,
   invalidateRef,
+  onProgress,
   onReady,
   onFallback,
 }: DeviceStageCanvasProps) {
   const [dpr, setDpr] = useState<number>(maxDpr);
+  const modelPctRef = useRef(0);
+  const texPctRef = useRef(0);
+
+  const emitCombinedProgress = useCallback(() => {
+    // 10% base -> 65% GLB models -> 98% all 4 screen textures uploaded
+    const combined = Math.round(
+      10 + (modelPctRef.current / 100) * 55 + texPctRef.current * 33
+    );
+    onProgress?.(Math.min(98, combined));
+  }, [onProgress]);
+
+  const handleModelProgress = useCallback(
+    (pct: number) => {
+      modelPctRef.current = Math.max(modelPctRef.current, pct);
+      emitCombinedProgress();
+    },
+    [emitCombinedProgress]
+  );
+
+  const handleTextureProgress = useCallback(
+    (ratio: number) => {
+      texPctRef.current = Math.max(texPctRef.current, Math.min(1, ratio));
+      emitCombinedProgress();
+    },
+    [emitCombinedProgress]
+  );
+
+  const handleRigReady = useCallback(() => {
+    onProgress?.(100);
+    onReady();
+  }, [onProgress, onReady]);
   const pointerDragRef = useRef<{ yaw: number; pitch: number; active: boolean }>({
     yaw: 0,
     pitch: 0,
@@ -157,6 +202,7 @@ export default function DeviceStageCanvas({
         onCreated={handleCreated}
       >
         <InvalidateBridge invalidateRef={invalidateRef} />
+        <LoadProgressBridge onModelProgress={handleModelProgress} />
 
         {/* Adaptive GPU quality: gently steps down DPR only on sustained frame pressure while preserving clarity */}
         <PerformanceMonitor
@@ -208,7 +254,8 @@ export default function DeviceStageCanvas({
             isRtl={isRtl}
             prefersReducedMotion={prefersReducedMotion}
             isVisible={isVisible}
-            onReady={onReady}
+            onTextureProgress={handleTextureProgress}
+            onReady={handleRigReady}
           />
         </Suspense>
       </Canvas>

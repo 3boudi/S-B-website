@@ -38,8 +38,11 @@ export default async function HomePage({
 
   return (
     <NextIntlClientProvider locale={locale} messages={homeMessages}>
+      {/* Start fetching both 3D GLB models in parallel with initial JS chunks so the loading screen finishes as fast as possible */}
+      <link rel="preload" href="/models/laptop.glb" as="fetch" crossOrigin="anonymous" />
+      <link rel="preload" href="/models/smartphone.glb" as="fetch" crossOrigin="anonymous" />
       <Navbar />
-      <main className="page-enter">
+      <main>
         <EcosystemShowcase3D />
       </main>
       <Footer />
