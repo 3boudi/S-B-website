@@ -1223,8 +1223,6 @@
     "ariaLabel": "Présentation 3D interactive de l'écosystème Salon DZ Tech",
     "stageNavAria": "Navigation entre les étapes du showcase 3D",
     "dragHint": "Glissez pour pivoter en 3D",
-    "loadingTitle": "Chargement de l'expérience 3D...",
-    "loadingSubtitle": "Préparation des appareils et écrans en haute définition",
     "stageLabels": [
       "Écosystème complet",
       "Gestion & Gérant",

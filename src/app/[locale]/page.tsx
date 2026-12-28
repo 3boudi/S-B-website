@@ -38,7 +38,8 @@ export default async function HomePage({
 
   return (
     <NextIntlClientProvider locale={locale} messages={homeMessages}>
-      {/* Start fetching both 3D GLB models in parallel with initial JS chunks so the loading screen finishes as fast as possible */}
+      {/* Preload original scissors loader & both 3D GLB models in parallel on millisecond 1 */}
+      <link rel="preload" href="/loading.webp" as="image" type="image/webp" />
       <link rel="preload" href="/models/laptop.glb" as="fetch" crossOrigin="anonymous" />
       <link rel="preload" href="/models/smartphone.glb" as="fetch" crossOrigin="anonymous" />
       <Navbar />

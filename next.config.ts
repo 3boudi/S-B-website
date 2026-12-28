@@ -53,6 +53,7 @@ const nextConfig: NextConfig = {
       { source: '/videos/:path*', headers: IMMUTABLE_CACHE },
       { source: '/models/:path*', headers: IMMUTABLE_CACHE },
       { source: '/images/:path*', headers: IMMUTABLE_CACHE },
+      { source: '/loading.webp', headers: IMMUTABLE_CACHE },
       { source: '/loading.gif', headers: IMMUTABLE_CACHE },
       { source: '/logo.png', headers: IMMUTABLE_CACHE },
       { source: '/logo2.png', headers: IMMUTABLE_CACHE },

@@ -249,14 +249,12 @@ function buildPhoneRig(
 
 /**
  * Loads all 4 compressed WebP screen textures, uploads them eagerly to the GPU via gl.initTexture,
- * tracks completion progress (0..1), and signals `texturesReady` ONLY when ALL 4 screens are loaded
- * so users NEVER see pitch-black 3D screens.
+ * and signals `texturesReady` ONLY when ALL 4 screens are loaded so users NEVER see black 3D screens.
  */
 function useShowcaseTextures(
   gl: THREE.WebGLRenderer,
   anisotropy: number,
-  invalidate: () => void,
-  onTextureProgress?: (ratio: number) => void
+  invalidate: () => void
 ): {
   fallback: THREE.DataTexture;
   texturesRef: React.RefObject<Record<"desktop" | PhoneScreenKey, THREE.Texture>>;
@@ -293,7 +291,6 @@ function useShowcaseTextures(
         }
       }
       settledCount += 1;
-      onTextureProgress?.(settledCount / total);
       invalidate();
       if (settledCount >= total) {
         setTexturesReady(true);
@@ -324,7 +321,7 @@ function useShowcaseTextures(
         tex.dispose();
       }
     };
-  }, [gl, anisotropy, invalidate, onTextureProgress]);
+  }, [gl, anisotropy, invalidate]);
 
   useEffect(() => {
     return () => {
@@ -342,7 +339,6 @@ export interface EcosystemRigProps {
   isRtl: boolean;
   prefersReducedMotion: boolean;
   isVisible: boolean;
-  onTextureProgress?: (ratio: number) => void;
   onReady?: () => void;
 }
 
@@ -524,7 +520,6 @@ export function EcosystemRig({
   isRtl,
   prefersReducedMotion,
   isVisible,
-  onTextureProgress,
   onReady,
 }: EcosystemRigProps) {
   const { gl, invalidate } = useThree();
@@ -538,8 +533,7 @@ export function EcosystemRig({
   const { fallback, texturesRef, texturesReady } = useShowcaseTextures(
     gl,
     maxAniso,
-    invalidate,
-    onTextureProgress
+    invalidate
   );
 
   // Per-instance screen materials (shared geometry across all 3 phones!)

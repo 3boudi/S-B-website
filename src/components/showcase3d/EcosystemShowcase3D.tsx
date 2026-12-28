@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { useBuyModal } from "@/components/ui/BuyModal";
+import BrandedLoader from "@/components/ui/BrandedLoader";
 import DeviceFallback2D from "./DeviceFallback2D";
 import { useDeviceCapability } from "./useDeviceCapability";
 
@@ -119,9 +120,9 @@ export default function EcosystemShowcase3D() {
   const [sceneReady, setSceneReady] = useState<boolean>(false);
   const [hidePoster, setHidePoster] = useState<boolean>(false);
   const [forceFallback, setForceFallback] = useState<boolean>(false);
-  const [loadProgress, setLoadProgress] = useState<number>(12);
   const [splashDismissed, setSplashDismissed] = useState<boolean>(false);
   const [splashUnmounted, setSplashUnmounted] = useState<boolean>(false);
+  const mountedAtRef = useRef<number>(0);
 
   const section2Bullets = t.raw("section2.bullets") as string[];
   const section3Bullets = t.raw("section3.bullets") as string[];
@@ -130,11 +131,14 @@ export default function EcosystemShowcase3D() {
   // useDeviceCapability returns "fallback" on SSR and "high"|"mobile" immediately on client hydration
   const use3D = !forceFallback && capability.tier !== "fallback";
 
-  // Dismiss loading screen immediately on client if device falls back to 2D (no WebGL / save-data)
+  useEffect(() => {
+    mountedAtRef.current = performance.now();
+  }, []);
+
+  // Dismiss loading screen cleanly on client if device falls back to 2D (no WebGL / save-data)
   useEffect(() => {
     if (use3D) return;
     const rafId = window.requestAnimationFrame(() => {
-      setLoadProgress(100);
       setSplashDismissed(true);
     });
     return () => window.cancelAnimationFrame(rafId);
@@ -144,16 +148,15 @@ export default function EcosystemShowcase3D() {
   useEffect(() => {
     if (splashDismissed) return;
     const failsafe = window.setTimeout(() => {
-      setLoadProgress(100);
       setSplashDismissed(true);
     }, 9000);
     return () => window.clearTimeout(failsafe);
   }, [splashDismissed]);
 
-  // Unmount loading overlay cleanly after its 450ms fade-out animation finishes
+  // Unmount loading overlay cleanly after its 400ms fade-out finishes
   useEffect(() => {
     if (!splashDismissed) return;
-    const tId = window.setTimeout(() => setSplashUnmounted(true), 480);
+    const tId = window.setTimeout(() => setSplashUnmounted(true), 420);
     return () => window.clearTimeout(tId);
   }, [splashDismissed]);
 
@@ -640,21 +643,34 @@ export default function EcosystemShowcase3D() {
     };
   }, [animateToStage, getStageAnchors]);
 
-  const handleLoadProgress = useCallback((pct: number) => {
-    setLoadProgress((prev) => (pct > prev ? pct : prev));
+  const dismissTimerRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => window.clearTimeout(dismissTimerRef.current);
   }, []);
 
   const handleSceneReady = useCallback(() => {
-    setLoadProgress(100);
     setSceneReady(true);
-    setSplashDismissed(true);
+    // Keep a gentle 450ms minimum display floor on cold load so cached reloads never flash awkwardly for 1 frame
+    const elapsed = mountedAtRef.current
+      ? performance.now() - mountedAtRef.current
+      : 450;
+    const remaining = Math.max(0, 450 - elapsed);
+    if (remaining <= 16) {
+      setSplashDismissed(true);
+    } else {
+      window.clearTimeout(dismissTimerRef.current);
+      dismissTimerRef.current = window.setTimeout(
+        () => setSplashDismissed(true),
+        remaining
+      );
+    }
   }, []);
 
   const handleFallback = useCallback(() => {
     setForceFallback(true);
     setSceneReady(false);
     setHidePoster(false);
-    setLoadProgress(100);
     setSplashDismissed(true);
   }, []);
 
@@ -687,80 +703,18 @@ export default function EcosystemShowcase3D() {
       aria-label={t("ariaLabel")}
       className="relative overflow-x-clip min-h-[560svh] lg:min-h-0 pt-16 lg:pt-20 lg:pb-12"
     >
-      {/* Fullscreen Branded 3D Loading Curtain — stays up until ALL 3D models + 4 screen textures are 100% rendered */}
+      {/* Original Salon DZ Tech Scissors Loading Screen — pure, seamless #f7f4f8, stays until all 3D models + 4 screen textures render */}
       {!splashUnmounted && (
         <div
           role="status"
           aria-live="polite"
           aria-busy={!splashDismissed}
-          className={`fixed inset-0 h-[100dvh] w-screen z-[100] flex flex-col items-center justify-center px-6 bg-[#f5faf7] dark:bg-[#030d08] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            splashDismissed
-              ? "opacity-0 scale-[1.02] pointer-events-none"
-              : "opacity-100 scale-100"
+          aria-label="Loading Salon DZ Tech"
+          className={`fixed inset-0 h-[100dvh] w-screen z-[100] bg-[#f7f4f8] transition-opacity duration-400 ease-out ${
+            splashDismissed ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
         >
-          {/* Ambient radial emerald glow */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 45%, rgba(37,211,102,0.16) 0%, transparent 62%)",
-            }}
-          />
-
-          <div className="relative z-10 flex flex-col items-center text-center max-w-xs w-full">
-            {/* Orbital emerald spinner ring + cached Salon DZ Tech logo */}
-            <div className="relative flex h-24 w-24 items-center justify-center mb-6">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full border-2 border-brand-green/20"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full border-2 border-transparent border-t-brand-green border-r-emerald-400 animate-spin"
-                style={{ animationDuration: "1.15s" }}
-              />
-              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-white dark:bg-[#091710] shadow-lg shadow-brand-green/15 border border-black/[0.06] dark:border-white/[0.1] p-2">
-                <Image
-                  src="/logo.png"
-                  alt="Salon DZ Tech"
-                  width={48}
-                  height={48}
-                  priority
-                  className="rounded-xl object-contain"
-                />
-              </div>
-            </div>
-
-            {/* Brand Title + Signature Scissors */}
-            <div className="inline-flex items-center justify-center gap-1 text-2xl font-extrabold font-[var(--font-display)] tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-brand-green via-emerald-500 to-teal-400">
-              <span>Salon DZ Tech</span>
-              <AnimatedScissorsMark className="h-6 w-6" />
-            </div>
-
-            <p className="mt-2 text-sm font-bold text-foreground">
-              {t("loadingTitle")}
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {t("loadingSubtitle")}
-            </p>
-
-            {/* Real Asset Progress Bar (0% -> 100%) */}
-            <div className="mt-6 w-full max-w-[220px]">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.1]">
-                <div
-                  className="h-full w-full origin-left rtl:origin-right rounded-full bg-gradient-to-r from-brand-green via-emerald-400 to-teal-400 transition-transform duration-300 ease-out"
-                  style={{
-                    transform: `scaleX(${Math.max(0.08, Math.min(1, loadProgress / 100))})`,
-                  }}
-                />
-              </div>
-              <p className="mt-2 text-[11px] font-bold tabular-nums text-emerald-700 dark:text-brand-green">
-                {loadProgress}%
-              </p>
-            </div>
-          </div>
+          <BrandedLoader />
         </div>
       )}
       {/* Subtle architectural hairline grid preserving BarberBackground underneath */}
@@ -815,7 +769,6 @@ export default function EcosystemShowcase3D() {
                   prefersReducedMotion={capability.prefersReducedMotion}
                   isVisible={isVisible}
                   invalidateRef={invalidateRef}
-                  onProgress={handleLoadProgress}
                   onReady={handleSceneReady}
                   onFallback={handleFallback}
                 />
