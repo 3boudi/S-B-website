@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
-import { Link, usePathname } from "@/i18n/routing";
+import { Link } from "@/i18n/routing";
 import { SOCIAL_LINKS } from "@/lib/seo";
 import {
   FaFacebook,
@@ -17,8 +17,9 @@ import {
 } from "react-icons/fa";
 
 const FOOTER_NAV = [
-  { key: "features", href: "#features" },
-  { key: "pricing", href: "#pricing" },
+  { key: "features", href: "features" },
+  { key: "pricing", href: "pricing" },
+  { key: "faq", href: "faq" },
   { key: "nailsApp", href: "nails" },
   { key: "nailsGuide", href: "nails/guide" },
   { key: "downloadPage", href: "download" },
@@ -30,14 +31,6 @@ const FOOTER_NAV = [
 
 export default function Footer() {
   const t = useTranslations("footer");
-  const pathname = usePathname();
-
-  const handleNavClick = (e: React.MouseEvent, href: string) => {
-    if (href.startsWith("#") && pathname === "/") {
-      e.preventDefault();
-      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   return (
     <footer className="border-t border-black/[0.06] dark:border-white/[0.08] bg-background/85 backdrop-blur-xl scroll-mt-20">
@@ -72,7 +65,7 @@ export default function Footer() {
                 <li key={item.key}>
                   <Link
                     href={`/${item.href}`}
-                    onClick={(e) => handleNavClick(e, item.href)}
+                    prefetch={true}
                     className="inline-flex items-center min-h-[40px] py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                   >
                     {t(`links.${item.key}`)}

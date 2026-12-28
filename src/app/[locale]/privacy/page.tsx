@@ -41,7 +41,7 @@ const PRIVACY_COPY: Record<SiteLocale, PrivacyCopy> = {
   ar: {
     metaTitle: "سياسة الخصوصية وشروط الاستخدام لبرنامج | Salon DZ Tech",
     metaDesc:
-      "سياسة الخصوصية وشروط الاستخدام لبرامج Salon DZ Tech وNails DZ Tech: تخزين محلي 100% أوفلاين، قواعد أكواد التفعيل، والنسخ الاحتياطي.",
+      "سياسة الخصوصية وشروط الاستخدام لبرامج Salon DZ Tech وNails DZ Tech: تخزين محلي آمن 100%، قواعد أكواد التفعيل، والنسخ الاحتياطي.",
     homeCrumb: "الرئيسية",
     crumb: "سياسة الخصوصية",
     h1: "سياسة الخصوصية وشروط الاستخدام",
@@ -211,18 +211,18 @@ const PRIVACY_COPY: Record<SiteLocale, PrivacyCopy> = {
   en: {
     metaTitle: "Privacy Policy & Software License Terms | Salon DZ Tech",
     metaDesc:
-      "Salon DZ Tech & Nails DZ Tech privacy policy and terms of service: 100% local offline SQLite storage, activation license rules, and backups.",
+      "Salon DZ Tech & Nails DZ Tech privacy policy and terms of service: 100% local SQLite storage, activation license rules, and backups.",
     homeCrumb: "Home",
     crumb: "Privacy Policy",
     h1: "Privacy Policy & Terms of Service",
     subtitle:
-      "Master license agreement, 100% offline local data privacy, and liability terms for Salon DZ Tech and Nails DZ Tech.",
+      "Master license agreement, 100% local data privacy, and liability terms for Salon DZ Tech and Nails DZ Tech.",
     noticeTitle: "Mandatory User Agreement Before Activation",
     noticeBody:
       "By downloading, installing, or purchasing an activation license for Salon DZ Tech or Nails DZ Tech, you agree to this Privacy Policy and Terms of Service. We provide a complete 7-day free trial on Windows so you can verify every feature before paying.",
     sections: [
       {
-        title: "1. Zero Data Collection & 100% Local Offline Storage",
+        title: "1. Zero Data Collection & 100% Local Storage",
         lead: "We do not collect, track, sell, or access your salon client records or financial revenue.",
         bullets: [
           {

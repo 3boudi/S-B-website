@@ -51,12 +51,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/videos/:path*', headers: IMMUTABLE_CACHE },
+      { source: '/models/:path*', headers: IMMUTABLE_CACHE },
+      { source: '/images/:path*', headers: IMMUTABLE_CACHE },
       { source: '/loading.gif', headers: IMMUTABLE_CACHE },
       { source: '/logo.png', headers: IMMUTABLE_CACHE },
       { source: '/logo2.png', headers: IMMUTABLE_CACHE },
+      { source: '/baridimob.png', headers: IMMUTABLE_CACHE },
       { source: '/og-salondztech.png', headers: IMMUTABLE_CACHE },
       { source: '/download/:path*', headers: IMMUTABLE_CACHE },
-      { source: '/images/aylora-logo.png', headers: IMMUTABLE_CACHE },
       { source: '/aylora-contract', headers: NO_INDEX_HEADERS },
       { source: '/:locale/aylora-contract', headers: NO_INDEX_HEADERS },
       { source: '/:locale/aylora-contract/signed/:path*', headers: NO_INDEX_HEADERS },

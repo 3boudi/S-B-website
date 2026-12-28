@@ -164,25 +164,88 @@ export const HOME_SEO: Record<
   ar: {
     title: "Salon DZ Tech — تطبيق صالون رقم 1 لتسيير صالونات الحلاقة",
     description:
-      "تطبيق صالون رقم 1 في الجزائر: برنامج تسيير صالونات الحلاقة والتجميل أوفلاين مع شات بوت واتساب ذكي، طابور TV وتطبيق الزبائن. تجربة 7 أيام مجاناً.",
+      "تطبيق صالون رقم 1 في الجزائر: برنامج تسيير صالونات الحلاقة والتجميل مع شات بوت واتساب ذكي، طابور TV، تطبيق الزبائن وتحكم عن بُعد. تجربة 7 أيام مجاناً.",
     ogTitle: "Salon DZ Tech — تطبيق صالون رقم 1",
     ogDescription:
-      "تطبيق صالون رقم 1 في الجزائر لتسيير صالونات الحلاقة والتجميل أوفلاين مع شات بوت واتساب ذكي وطابور TV وتطبيق الزبائن.",
+      "تطبيق صالون رقم 1 في الجزائر لتسيير صالونات الحلاقة والتجميل مع شات بوت واتساب ذكي وطابور TV وتطبيق الزبائن.",
   },
   fr: {
     title: "Salon DZ Tech — Logiciel Salon de Coiffure N°1 en Algérie",
     description:
-      "Application salon N°1 en Algérie : logiciel hors ligne pour coiffeurs et beauté avec chatbot WhatsApp, file TV et appli clients. Essai gratuit 7 jours.",
+      "Application salon N°1 en Algérie : logiciel complet pour coiffeurs et beauté avec chatbot WhatsApp, file TV et appli clients. Essai gratuit 7 jours.",
     ogTitle: "Salon DZ Tech — Application Salon N°1",
     ogDescription:
-      "Application salon N°1 en Algérie : gestion hors ligne pour salons de coiffure et beauté, chatbot WhatsApp et contrôle mobile.",
+      "Application salon N°1 en Algérie : gestion complète pour salons de coiffure et beauté, chatbot WhatsApp et contrôle mobile.",
   },
   en: {
     title: "Salon DZ Tech — #1 Barber & Salon Management Software",
     description:
-      "#1 salon app in Algeria: offline barbershop & beauty salon software with WhatsApp AI booking, TV queue display & client booking app. Free 7-day trial.",
+      "#1 salon app in Algeria: complete barbershop & beauty salon software with WhatsApp AI booking, TV queue display & client booking app. Free 7-day trial.",
     ogTitle: "Salon DZ Tech — #1 Salon Management App",
     ogDescription:
-      "#1 Salon App in Algeria — Offline barbershop & beauty salon software with WhatsApp AI booking, TV queue & mobile remote control.",
+      "#1 Salon App in Algeria — Complete barbershop & beauty salon software with WhatsApp AI booking, TV queue & mobile remote control.",
+  },
+};
+
+export const FEATURES_SEO: Record<
+  SiteLocale,
+  { title: string; description: string }
+> = {
+  ar: {
+    title: "مزايا Salon DZ Tech — لوحة التحكم، الكاش، الطابور وواتساب الذكي",
+    description:
+      "اكتشف كل الأدوات التي يحتاجها صالونك في مكان واحد: لوحة تحكم مباشرة، نقطة البيع POS، حجز المواعيد، طابور شاشة TV، شات بوت واتساب وتطبيق الزبائن والعمال.",
+  },
+  fr: {
+    title: "Fonctionnalités Salon DZ Tech — Caisse, File TV, WhatsApp & Mobile",
+    description:
+      "Découvrez tous les outils pour votre salon en un seul endroit : tableau de bord, caisse POS, rendez-vous, file TV, bot WhatsApp et applications mobiles.",
+  },
+  en: {
+    title: "Salon DZ Tech Features — Dashboard, POS, TV Queue & WhatsApp AI",
+    description:
+      "Explore every tool your barbershop or beauty salon needs in one place: live dashboard, fast POS, appointments, TV queue display, WhatsApp AI & mobile apps.",
+  },
+};
+
+export const PRICING_SEO: Record<
+  SiteLocale,
+  { title: string; description: string }
+> = {
+  ar: {
+    title: "أسعار Salon DZ Tech — خطط شفافة وتجربة مجانية 7 أيام",
+    description:
+      "اختر الخطة المناسبة لنمو صالونك: Standard أو VIP شهرياً أو سنوياً بدون تكاليف مخفية، مع خطوات تفعيل بسيطة في دقائق وتجربة مجانية لمدة 7 أيام.",
+  },
+  fr: {
+    title: "Tarifs Salon DZ Tech — Offres Transparentes & Essai Gratuit 7 Jours",
+    description:
+      "Découvrez les tarifs Standard et VIP de Salon DZ Tech en Algérie : abonnement mensuel ou annuel sans frais cachés, démarrage en quelques minutes et essai gratuit 7 jours.",
+  },
+  en: {
+    title: "Salon DZ Tech Pricing — Transparent Plans & Free 7-Day Trial",
+    description:
+      "Compare Standard and VIP plans for Salon DZ Tech: monthly or yearly pricing with zero hidden fees, fast setup in minutes, and a free 7-day trial.",
+  },
+};
+
+export const FAQ_SEO: Record<
+  SiteLocale,
+  { title: string; description: string }
+> = {
+  ar: {
+    title: "الأسئلة الشائعة — Salon DZ Tech | كل ما تحتاج معرفته قبل البدء",
+    description:
+      "إجابات واضحة ومباشرة حول التثبيت، شات بوت واتساب، شاشة الطابور TV، تطبيق الزبائن، التحديثات التلقائية والاشتراكات في Salon DZ Tech.",
+  },
+  fr: {
+    title: "FAQ Salon DZ Tech — Tout ce qu'il faut savoir avant de commencer",
+    description:
+      "Réponses claires sur l'installation Windows, le chatbot WhatsApp, l'écran TV de file d'attente, l'application clients, les mises à jour et les tarifs.",
+  },
+  en: {
+    title: "Salon DZ Tech FAQ — Everything You Need to Know Before Starting",
+    description:
+      "Clear answers on Windows setup, WhatsApp AI booking, TV queue screens, client and worker mobile apps, automatic updates, and plans.",
   },
 };

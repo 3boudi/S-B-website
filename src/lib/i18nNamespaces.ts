@@ -12,12 +12,33 @@ export const HOME_NAMESPACES = [
   "footer",
   "buyModal",
   "demoBar",
-  "hero",
-  "whatsNewV2",
+  "showcase3d",
+] as const;
+
+export const FEATURES_NAMESPACES = [
+  "nav",
+  "footer",
+  "buyModal",
+  "demoBar",
   "dashboard",
   "features",
+  "cta",
+] as const;
+
+export const PRICING_NAMESPACES = [
+  "nav",
+  "footer",
+  "buyModal",
+  "demoBar",
   "howItWorks",
   "pricing",
+] as const;
+
+export const FAQ_NAMESPACES = [
+  "nav",
+  "footer",
+  "buyModal",
+  "demoBar",
   "faq",
   "cta",
 ] as const;

@@ -6,8 +6,13 @@
 import { useTranslations } from "next-intl";
 import DashboardMotionShowcase from "@/components/dashboard/DashboardMotionShowcase";
 
-export default function Dashboard() {
+export default function Dashboard({
+  headingLevel = "h2",
+}: {
+  headingLevel?: "h1" | "h2";
+}) {
   const t = useTranslations("dashboard");
+  const Heading = headingLevel;
 
   return (
     <section
@@ -21,9 +26,9 @@ export default function Dashboard() {
             <span className="h-1.5 w-1.5 rounded-full bg-brand-green animate-pulse" />
             <span>{t("livePreview")}</span>
           </span>
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl font-[var(--font-display)] text-[var(--text-primary)] px-2">
+          <Heading className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl font-[var(--font-display)] text-[var(--text-primary)] px-2">
             {t("title")}
-          </h2>
+          </Heading>
           <p className="mx-auto max-w-2xl text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
             {t("subtitle")}
           </p>

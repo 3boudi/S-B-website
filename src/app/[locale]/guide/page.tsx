@@ -26,7 +26,7 @@ const GUIDE_META = {
   en: {
     title: "Complete Illustrated Salon User Guide | Salon DZ Tech",
     description:
-      "Step-by-step manual for Salon DZ Tech: Windows setup, offline POS checkout, Lounge TV queue, WhatsApp AI booking bot, and remote access.",
+      "Step-by-step manual for Salon DZ Tech: Windows setup, POS checkout, Lounge TV queue, WhatsApp AI booking bot, and remote access.",
     crumb: "User Guide",
     homeCrumb: "Home",
   },

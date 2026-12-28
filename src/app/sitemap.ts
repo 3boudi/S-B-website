@@ -8,6 +8,9 @@ const PUBLIC_ROUTES: Array<{
   priority: number;
 }> = [
   { path: "", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/features", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/pricing", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.85 },
   { path: "/download", changeFrequency: "weekly", priority: 0.9 },
   { path: "/nails", changeFrequency: "weekly", priority: 0.9 },
   { path: "/guide", changeFrequency: "monthly", priority: 0.8 },

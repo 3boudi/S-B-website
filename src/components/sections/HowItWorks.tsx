@@ -22,8 +22,13 @@ interface WorkflowStep {
 
 const STEP_ICONS = [Download, SlidersHorizontal, TrendingUp];
 
-export default function HowItWorks() {
+export default function HowItWorks({
+  headingLevel = "h2",
+}: {
+  headingLevel?: "h1" | "h2";
+}) {
   const t = useTranslations("howItWorks");
+  const Heading = headingLevel;
   const steps = t.raw("steps") as WorkflowStep[];
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
@@ -63,9 +68,9 @@ export default function HowItWorks() {
             <span>{t("eyebrow")}</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-[var(--font-display)] text-black dark:text-white">
+          <Heading className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-[var(--font-display)] text-black dark:text-white">
             {t("title")}
-          </h2>
+          </Heading>
 
           <p className="text-sm sm:text-lg text-black/65 dark:text-white/65 max-w-xl mx-auto leading-relaxed">
             {t("subtitle")}

@@ -123,7 +123,7 @@ const INSTALL_SPECS: Record<
       "نظام التشغيل: Windows 10 أو Windows 11 (نواة 64-bit) على أي حاسوب مكتبي أو محمول.",
       "الذاكرة والتخزين: 4 جيجابايت RAM و 250 ميجابايت مساحة حرة مع قاعدة SQLite مدمجة.",
       "الطابعات والشاشات: دعم طابعات الوصولات الحرارية 58mm و 80mm، طابعات A4، وشاشات Smart TV عبر Wi-Fi أو HDMI.",
-      "الاتصال: يعمل الكاش والمواعيد والطابور أوفلاين، ويُستخدم الإنترنت فقط لتفعيل الكود وبوت واتساب والمتابعة عن بُعد.",
+      "الاتصال: الكاش والمواعيد والطابور محفوظة محلياً بسرعة فائقة، مع ربط مباشر لبوت واتساب وتطبيق الزبائن والمتابعة عن بُعد.",
     ],
     stepsTitle: "خطوات بدء التجربة المجانية لمدة 7 أيام",
     steps: [
@@ -157,7 +157,7 @@ const INSTALL_SPECS: Record<
       "Système : Windows 10 ou Windows 11 (64 bits) sur ordinateur portable ou fixe.",
       "Mémoire et disque : 4 Go de RAM et 250 Mo d'espace libre avec base SQLite locale intégrée.",
       "Périphériques : imprimantes thermiques 58 mm / 80 mm, imprimantes A4 et Smart TV (Wi-Fi ou HDMI).",
-      "Connexion : caisse, rendez-vous et file TV 100% hors ligne ; internet requis uniquement pour l'activation, WhatsApp et l'accès mobile.",
+      "Connexion : caisse, rendez-vous et file TV rapides en local, avec synchronisation directe pour WhatsApp et l'accès mobile.",
     ],
     stepsTitle: "Démarrer votre essai gratuit de 7 jours en 3 étapes",
     steps: [
@@ -191,14 +191,14 @@ const INSTALL_SPECS: Record<
       "Operating System: Windows 10 or Windows 11 (64-bit) on any desktop or laptop computer.",
       "Memory & Storage: 4 GB RAM and 250 MB free disk space powered by an embedded local SQLite database.",
       "Hardware Support: 58mm & 80mm thermal receipt printers, A4 printers, barcode scanners, and Wi-Fi / HDMI Lounge TV displays.",
-      "Connectivity: POS, appointments, and queue run offline; internet is only needed for code activation, WhatsApp AI, and mobile remote access.",
+      "Connectivity: POS, appointments, and queue run locally at full speed, connected seamlessly to WhatsApp AI and mobile remote access.",
     ],
     stepsTitle: "Start Your Full 7-Day Free Trial in 3 Steps",
     steps: [
       {
         title: "1. Download the official Windows installer (.exe)",
         detail:
-          "Pick Salon DZ Tech VIP for WhatsApp automation and the client booking portal, Standard for compact offline salons up to 5 workers, or Nails DZ Tech for nail studios.",
+          "Pick Salon DZ Tech VIP for WhatsApp automation and the client booking portal, Standard for compact salons up to 5 workers, or Nails DZ Tech for nail studios.",
       },
       {
         title: "2. Install and test with live salon data",
@@ -611,7 +611,7 @@ function DownloadContent({ locale }: { locale: SiteLocale }) {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <Link
-              href="/#pricing"
+              href="/pricing"
               className="apple-btn-primary apple-press inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold"
             >
               <span>{specs.fullPricingCta}</span>

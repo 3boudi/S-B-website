@@ -21,7 +21,7 @@
     "badge": "Salon DZ Tech · Logiciel Salon de Coiffure N°1 en Algérie",
     "title": "Logiciel Salon de Coiffure N°1 en Algérie",
     "titleHighlight": "et Bot WhatsApp",
-    "subtitle": "Découvrez une gestion moderne avec Salon DZ Tech pour votre salon de coiffure, barbier ou institut de beauté en Algérie : logiciel hors ligne rapide, chatbot WhatsApp 24h/24, file d'attente TV et portail client mobile. Rejoignez le top 1% des salons d'élite.",
+    "subtitle": "Découvrez une gestion moderne avec Salon DZ Tech pour votre salon de coiffure, barbier ou institut de beauté en Algérie : logiciel Windows rapide, chatbot WhatsApp 24h/24, file d'attente TV et portail client mobile. Rejoignez le top 1% des salons d'élite.",
     "tryFree": "Essai Gratuit",
     "buyNow": "Rejoindre le top 1%",
     "downloadApp": "Obtenir l'accès maintenant",
@@ -132,7 +132,7 @@
     "eyebrow": "Modules Complets",
     "title": "Tous les outils pour votre salon",
     "subtitle": "salondztech remplace les carnets papier, la paie manuelle et les cahiers désordonnés par un système rapide et élégant.",
-    "offlineBadge": "100% Hors ligne",
+    "offlineBadge": "100% Local",
     "includedBadge": "Inclus ✓",
     "tabs": {
       "all": "Tous les outils (14)",
@@ -204,7 +204,7 @@
       {
         "key": "clientPortal",
         "title": "Portail & App Client (Carte Fidélité 3D)",
-        "description": "Lien dédié (votre-nom.salondz.tech) et app iPhone/Android avec carte de fidélité 3D, réservation en 5 étapes, ticket file d'attente live, demande d'inscription et mode hors-ligne (VIP)."
+        "description": "Lien dédié (votre-nom.salondz.tech) et app iPhone/Android avec carte de fidélité 3D, réservation en 5 étapes, ticket file d'attente live, demande d'inscription et suivi instantané (VIP)."
       },
       {
         "key": "smartUpdates",
@@ -223,11 +223,11 @@
         "number": "01",
         "tag": "Étape 01 · Installation",
         "title": "Installez sur Votre PC Windows",
-        "description": "Téléchargez Standard ou VIP avec essai gratuit 7 jours et installez le logiciel sur le poste d’accueil. Base locale rapide et 100% hors ligne.",
+        "description": "Téléchargez Standard ou VIP avec essai gratuit 7 jours et installez le logiciel sur le poste d’accueil. Base locale rapide et 100% local.",
         "duration": "Moins de 3 min",
         "highlights": [
           "Essai gratuit 7 jours",
-          "Base locale hors ligne"
+          "Base locale"
         ]
       },
       {
@@ -275,7 +275,7 @@
         "id": "standard",
         "eyebrow": "OFFRE 01 · ESSENTIEL",
         "name": "Standard",
-        "subtitle": "Tout ce qu'un salon moderne requiert pour gérer la caisse hors ligne, les rendez-vous, la file d'attente, la fidélité et le personnel.",
+        "subtitle": "Tout ce qu'un salon moderne requiert pour gérer la caisse, les rendez-vous, la file d'attente, la fidélité et le personnel.",
         "cta": "Commencer",
         "pricing": {
           "DZD": {
@@ -295,7 +295,7 @@
               "price": "31 000 DA",
               "period": "paiement unique",
               "savingsBadge": "Payez 1 fois · À vie",
-              "subline": "Aucun renouvellement · Licence bureau hors ligne à vie"
+              "subline": "Aucun renouvellement · Licence bureau à vie"
             }
           },
           "USD": {
@@ -315,7 +315,7 @@
               "price": "$149",
               "period": "paiement unique",
               "savingsBadge": "Payez 1 fois · À vie",
-              "subline": "Aucun renouvellement · Licence bureau hors ligne à vie"
+              "subline": "Aucun renouvellement · Licence bureau à vie"
             }
           }
         },
@@ -356,7 +356,7 @@
                 "tooltip": "Notifications locales instantanées dans l'application pour les rendez-vous et le stock."
               },
               {
-                "label": "Base SQLite locale hors ligne chiffrée",
+                "label": "Base SQLite locale chiffrée",
                 "tooltip": "Fonctionne 100% hors connexion sous Windows ; internet requis uniquement à l'activation."
               },
               {
@@ -426,7 +426,7 @@
               },
               {
                 "label": "Portail & App Client (Carte Fidélité 3D + Lien dédié)",
-                "tooltip": "Lien personnalisé votre-nom.salondz.tech et app mobile avec carte 3D, prise de RDV 5 étapes, tickets file d'attente et consultation hors-ligne."
+                "tooltip": "Lien personnalisé votre-nom.salondz.tech et app mobile avec carte 3D, prise de RDV 5 étapes, tickets file d'attente et suivi en temps réel."
               },
               {
                 "label": "Dispatch intelligent des fauteuils & TV Salle",
@@ -585,7 +585,7 @@
               "custom": "Sync multi-salons"
             },
             {
-              "feature": "Base de données locale hors ligne",
+              "feature": "Base de données locale sécurisée",
               "subtitle": "Zéro latence en caisse même sans connexion internet",
               "standard": true,
               "vip": true,
@@ -600,7 +600,7 @@
             },
             {
               "feature": "Portail & App Client (Carte Fidélité 3D)",
-              "subtitle": "Sous-domaine *.salondz.tech, carte 3D, réservation 5 étapes, tickets et mode hors-ligne",
+              "subtitle": "Sous-domaine *.salondz.tech, carte 3D, réservation 5 étapes, tickets et suivi instantané",
               "standard": "Points classiques",
               "vip": "Portail complet + 3D",
               "custom": "App Store dédiée"
@@ -797,7 +797,7 @@
       {
         "category": "plans",
         "q": "Quelle est la différence exacte entre Standard et VIP ?",
-        "a": "Standard (1 500 DA/mois · 10 990 DA/an · 31 000 DA à vie) est une version bureau légère hors ligne jusqu'à 5 employés : caisse POS, rendez-vous, file d'attente en direct, écran TV salle, programme de fidélité par points, stock manuel, paie basique et statistiques à l'écran. VIP (2 000 DA/mois · 13 990 DA/an) ajoute : employés illimités, accès et contrôle à distance en temps réel depuis mobile et tablette via QR, Chatbot WhatsApp réservation 24h/24, reçus et relances hebdomadaires auto, alertes équipe WhatsApp (RDV et retraits salaire), déduction auto des consommables, paie avancée (avances/retraits) et bilans PDF P&L."
+        "a": "Standard (1 500 DA/mois · 10 990 DA/an · 31 000 DA à vie) est une version bureau légère et rapide jusqu'à 5 employés : caisse POS, rendez-vous, file d'attente en direct, écran TV salle, programme de fidélité par points, stock manuel, paie basique et statistiques à l'écran. VIP (2 000 DA/mois · 13 990 DA/an) ajoute : employés illimités, accès et contrôle à distance en temps réel depuis mobile et tablette via QR, Chatbot WhatsApp réservation 24h/24, reçus et relances hebdomadaires auto, alertes équipe WhatsApp (RDV et retraits salaire), déduction auto des consommables, paie avancée (avances/retraits) et bilans PDF P&L."
       },
       {
         "category": "plans",
@@ -811,8 +811,8 @@
       },
       {
         "category": "features",
-        "q": "Le logiciel fonctionne-t-il hors ligne sans connexion internet ?",
-        "a": "Oui, 100% hors ligne au quotidien ! La caisse, les rendez-vous, la file d'attente, le stock et votre base de données locale tournent directement sur votre PC Windows 10/11 sans frais cloud ni lenteurs. Internet est uniquement requis pour activer la licence et (en VIP) pour WhatsApp ou lorsque vous activez l'accès à distance mobile."
+        "q": "Où sont stockées les données de mon salon ?",
+        "a": "Oui, 100% local au quotidien ! La caisse, les rendez-vous, la file d'attente, le stock et votre base de données locale tournent directement sur votre PC Windows 10/11 sans frais cloud ni lenteurs. Internet est uniquement requis pour activer la licence et (en VIP) pour WhatsApp ou lorsque vous activez l'accès à distance mobile."
       },
       {
         "category": "features",
@@ -822,7 +822,7 @@
       {
         "category": "features",
         "q": "Comment fonctionne le Portail Client et la Carte de Fidélité 3D en VIP ?",
-        "a": "L'édition VIP inclut un lien dédié (ex. votre-nom.salondz.tech) et un QR code que vos clients installent en application sur iPhone ou Android aux couleurs du salon. Ils consultent leur carte de fidélité 3D (paramétrable, ex. 6 visites + 7ᵉ offerte), réservent un créneau en 5 étapes ou demandent un ticket de file d'attente sous votre validation, avec consultation hors-ligne lorsque le PC est éteint."
+        "a": "L'édition VIP inclut un lien dédié (ex. votre-nom.salondz.tech) et un QR code que vos clients installent en application sur iPhone ou Android aux couleurs du salon. Ils consultent leur carte de fidélité 3D (paramétrable, ex. 6 visites + 7ᵉ offerte), réservent un créneau en 5 étapes ou demandent un ticket de file d'attente sous votre validation, et la carte reste consultable sur le téléphone du client même lorsque le PC est éteint."
       },
       {
         "category": "features",
@@ -867,7 +867,7 @@
       {
         "category": "features",
         "q": "Quel est le meilleur logiciel de caisse pour salon de coiffure et barbier en Algérie (DZ) ?",
-        "a": "Salon DZ Tech est l'application salon N°1 en Algérie (58 wilayas) : un logiciel bureau Windows 100% hors ligne conçu pour les coiffeurs, barbiers et instituts de beauté avec caisse POS, tickets thermiques, file d'attente TV, chatbot WhatsApp, suivi mobile à distance et paiement local par BaridiMob ou CCP dès 1 500 DA/mois (essai gratuit 7 jours)."
+        "a": "Salon DZ Tech est l'application salon N°1 en Algérie (58 wilayas) : un logiciel bureau Windows 100% local conçu pour les coiffeurs, barbiers et instituts de beauté avec caisse POS, tickets thermiques, file d'attente TV, chatbot WhatsApp, suivi mobile à distance et paiement local par BaridiMob ou CCP dès 1 500 DA/mois (essai gratuit 7 jours)."
       },
       {
         "category": "plans",
@@ -938,7 +938,7 @@
     "vipCta": "Télécharger l'essai (7 jours gratuit)",
     "downloadLinkVip": "/download/salondztech-vip-setup.exe",
     "standardTitle": "Version Standard (Essai 7 jours gratuit)",
-    "standardDesc": "Version bureau légère hors ligne pour salons (jusqu’à 5 employés) — caisse POS, rendez-vous, file d’attente, écran TV et points de fidélité. Essai gratuit 7 jours inclus avant activation par code Standard.",
+    "standardDesc": "Version bureau légère et rapide pour salons (jusqu’à 5 employés) — caisse POS, rendez-vous, file d’attente, écran TV et points de fidélité. Essai gratuit 7 jours inclus avant activation par code Standard.",
     "standardCta": "Télécharger Standard (Essai 7 jours)",
     "downloadLinkStandard": "/download/salondztech-standard-setup.exe",
     "pricingTitle": "Bans de Tarifs & Activation de la licence",
@@ -965,7 +965,7 @@
     "nailsVersionBadge": "v1.0 · Essai 7 jours gratuit",
     "nailsTitle": "Nails DZ Tech",
     "nailsSubtitle": "Gestion Press-on Nails & Vente en Gros",
-    "nailsDesc": "Logiciel Windows 100% hors-ligne avec mises à jour automatiques et essai gratuit 7 jours : catalogue, stock capsules & flacons Vernis UV, étiquettes colis 58 Wilayas, trésorerie bilatérale et accès mobile.",
+    "nailsDesc": "Logiciel Windows 100% local avec mises à jour automatiques et essai gratuit 7 jours : catalogue, stock capsules & flacons Vernis UV, étiquettes colis 58 Wilayas, trésorerie bilatérale et accès mobile.",
     "nailsDirectDownloadCta": "Télécharger Nails DZ Tech (.exe)",
     "nailsCta": "Tarifs & Détails",
     "nailsGuideCta": "Guide Nails DZ Tech",
@@ -975,7 +975,7 @@
     "cosmeticSectionBadge": "03 · Boutiques Cosmétiques & Parfums",
     "cosmeticTitle": "Cosmetic DZ Tech",
     "cosmeticBadge": "Bientôt",
-    "cosmeticDesc": "Logiciel bureau dédié aux boutiques et grossistes en cosmétiques et parfumerie : caisse code-barres rapide, suivi des dates d'expiration, variantes/teintes et gestion de stock hors-ligne.",
+    "cosmeticDesc": "Logiciel bureau dédié aux boutiques et grossistes en cosmétiques et parfumerie : caisse code-barres rapide, suivi des dates d'expiration, variantes/teintes et gestion de stock locale.",
     "cosmeticNote": "Windows 10 / 11 · En cours de développement",
     "salonMobSectionBadge": "04 · Application Mobile",
     "salonMobTitle": "Salon DZ Mob",
@@ -990,7 +990,7 @@
       "title": "Télécharger SHEYMSS",
       "subtitle": "Logiciel bureau sur mesure réservé exclusivement à la boutique SHEYMSS (totalement indépendant de l'application principale Nails DZ Tech).",
       "metaWindows": "Windows 10 / 11 (64-bit)",
-      "metaOffline": "Base de données 100% locale hors-ligne",
+      "metaOffline": "Base de données 100% locale sécurisée",
       "cta": "Télécharger SHEYMSS (v2.2.2)",
       "detailsLink": "Page dédiée SHEYMSS",
       "versionNote": "Installateur privé : sheymss-vip-setup.exe · v2.2.2 · Usage exclusif SHEYMSS"
@@ -1040,7 +1040,7 @@
     "chapter12Title": "12. Chatbot WhatsApp 24/7 (3 langues + Darja)",
     "chapter12Desc": "Connexion QR en arrière-plan Windows, réservation autonome, rappels et protection anti-spam.",
     "chapter13Title": "13. Portail Clients 3D, App Mobile & RDV 5 étapes",
-    "chapter13Desc": "Lien dédié, carte 3D, installation de l'app & hors-ligne, réservation 5 étapes et comptes clients.",
+    "chapter13Desc": "Lien dédié, carte 3D, installation de l'app, réservation 5 étapes et comptes clients.",
     "chapter14Title": "14. Contrôle à distance depuis mobile & tablette (VIP)",
     "chapter14Desc": "Pilotez revenus, RDV, équipe et stock partout via QR, HTTPS chiffré et mot de passe dédié.",
     "chapter15Title": "15. Notifications arrière-plan, MAJ auto et activation",
@@ -1185,7 +1185,7 @@
       "bullets": [
         "Carte de fidélité 3D interactive (ex. 6 prestations, la 7ᵉ offerte) entièrement personnalisable",
         "Prise de rendez-vous en 5 étapes, ticket file d'attente en direct et demande de compte validée par le gérant",
-        "Mode hors-ligne intelligent : vos clients consultent leur carte même lorsque le PC du salon est éteint"
+        "Sauvegarde locale intelligente : vos clients consultent leur carte même lorsque le PC du salon est éteint"
       ]
     },
     "remote": {
@@ -1217,6 +1217,66 @@
       "desc": "Découvrez Nails DZ Tech : gestion catalogue, stock capsules & flacons Vernis UV, étiquettes colis 58 Wilayas et échéanciers — essai gratuit 7 jours et personnalisation nom/logo/thème offerte à l'achat.",
       "ctaPage": "Découvrir Nails DZ Tech",
       "ctaGuide": "Guide Nails (PDF)"
+    }
+  },
+  "showcase3d": {
+    "ariaLabel": "Présentation 3D interactive de l'écosystème Salon DZ Tech",
+    "stageNavAria": "Navigation entre les étapes du showcase 3D",
+    "dragHint": "Glissez pour pivoter en 3D",
+    "stageLabels": [
+      "Écosystème complet",
+      "Gestion & Gérant",
+      "App Clients",
+      "App Employés",
+      "Télécharger"
+    ],
+    "section1": {
+      "eyebrow": "Salon DZ Tech · Logiciel Salon de Coiffure N°1 en Algérie",
+      "titlePrefix": "Passez au niveau professionnel avec",
+      "titleBrand": "Salon DZ Tech",
+      "tagline": "Développez votre salon au même endroit",
+      "seoSubtitle": "Passez au niveau professionnel avec le logiciel salon de coiffure N°1 en Algérie : gestion complète sur PC, contrôle gérant à distance, application clients et application employés.",
+      "ctaDownload": "Téléchargez votre app",
+      "ctaBuy": "Rejoindre le top 1%",
+      "nailsPill": "Nails DZ Tech",
+      "scrollCue": "Faites défiler pour explorer chaque app"
+    },
+    "section2": {
+      "badge": "PC + Mobile Gérant",
+      "title": "Gestion complète du salon",
+      "bullets": [
+        "Statistiques des revenus et dépenses",
+        "File d'attente et réservations",
+        "Gestion des employés et clients"
+      ],
+      "remoteCallout": "Contrôlez votre salon de n'importe où"
+    },
+    "section3": {
+      "badge": "Application Clients",
+      "title": "Créez l'application de votre salon en un clic",
+      "bullets": [
+        "Carte de fidélité qui fidélise vos clients",
+        "Prise de rendez-vous rapide",
+        "Ticket numérique de file d'attente",
+        "Envoi de messages à tout moment"
+      ]
+    },
+    "section4": {
+      "badge": "Application Employés",
+      "title": "Une application pour vos employés en un clic",
+      "bullets": [
+        "Ouvrir ou fermer son fauteuil instantanément",
+        "File d'attente qui avance automatiquement",
+        "Suivi de ses statistiques et commissions",
+        "Réception des notifications du gérant"
+      ]
+    },
+    "section5": {
+      "title": "Tout cela au même endroit",
+      "brandLine": "dans Salon DZ Tech",
+      "subtitle": "Démarrez votre essai gratuit de 7 jours sur le PC du salon avec accès mobile gérant, clients et employés inclus.",
+      "ctaDownload": "Téléchargez votre app",
+      "ctaBuy": "Commander maintenant"
     }
   }
 }

@@ -340,8 +340,8 @@ export default function DashboardMotionShowcase() {
         {/* Subtle Bottom Gradient Vignette solely on sm+ where callout floats over video */}
         <div className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 via-black/10 to-transparent" />
 
-        {/* Hidden Preloader for Zero-Gap Next Scene Transition (only once visible) */}
-        {!reducedMotion && (isInView || expanded) && (
+        {/* Hidden Preloader for Zero-Gap Next Scene Transition (only once current clip passes 55% so initial load stays ultra-light) */}
+        {!reducedMotion && (isInView || expanded) && progress >= 0.55 && (
           <video
             key={`preload-${nextScene.videoSrc}`}
             src={nextScene.videoSrc}
@@ -354,11 +354,11 @@ export default function DashboardMotionShowcase() {
         )}
       </div>
 
-      {/* Continuous Razor-Thin Top Scrubber Bar at Bottom Edge of Video */}
+      {/* Continuous Razor-Thin Top Scrubber Bar at Bottom Edge of Video (GPU transform scaleX — zero layout reflow!) */}
       <div className="h-1 w-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-brand-green via-emerald-400 to-teal-400 transition-[width] duration-75"
-          style={{ width: `${Math.round(progress * 100)}%` }}
+          className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-brand-green via-emerald-400 to-teal-400 transition-transform duration-75 will-change-transform"
+          style={{ transform: `scaleX(${Math.max(0, Math.min(1, progress))})` }}
         />
       </div>
 

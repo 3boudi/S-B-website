@@ -476,10 +476,10 @@ export default function GuidePdfViewer() {
           </p>
           <p>
             {locale === "ar"
-              ? "يعمل البرنامج أوفلاين 100% لإدارة الكاش POS، جدول المواعيد، شاشة طابور الانتظار على التلفاز Smart TV، نقاط الولاء، حسابات ورواتب العمّال والمخزون. وفي نسخة VIP، يشرح الدليل ربط شات بوت واتساب بالباركود QR وتفعيل تطبيق الزبائن والمتابعة عن بُعد من الهاتف."
+              ? "يعمل البرنامج محلياً بسرعة فائقة لإدارة الكاش POS، جدول المواعيد، شاشة طابور الانتظار على التلفاز Smart TV، نقاط الولاء، حسابات ورواتب العمّال والمخزون. وفي نسخة VIP، يشرح الدليل ربط شات بوت واتساب بالباركود QR وتفعيل تطبيق الزبائن والمتابعة عن بُعد من الهاتف."
               : locale === "fr"
-              ? "Le logiciel fonctionne 100% hors ligne au quotidien pour la caisse POS, l'agenda, l'écran TV de file d'attente, la fidélité, les salaires et le stock. Pour l'édition VIP, le manuel explique aussi le couplage QR WhatsApp 24h/24, le portail clients et le contrôle à distance."
-              : "Daily operations run 100% offline in a local SQLite database for POS checkouts, appointments, Smart TV waiting queues, loyalty cards, payroll, and inventory. For VIP salons, the manual details WhatsApp QR pairing, the client booking portal, and real-time mobile remote access."}
+              ? "Le logiciel gère au quotidien la caisse POS, l'agenda, l'écran TV de file d'attente, la fidélité, les salaires et le stock directement sur votre PC Windows. Pour l'édition VIP, le manuel explique aussi le couplage QR WhatsApp 24h/24, le portail clients et le contrôle à distance."
+              : "Daily operations run locally in an encrypted SQLite database for POS checkouts, appointments, Smart TV waiting queues, loyalty cards, payroll, and inventory. For VIP salons, the manual details WhatsApp QR pairing, the client booking portal, and real-time mobile remote access."}
           </p>
         </div>
         <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-bold">

@@ -21,7 +21,7 @@
     "badge": "Salon DZ Tech · #1 Barber & Salon Management Software in Algeria",
     "title": "#1 Barber & Salon Management Software",
     "titleHighlight": "with Smart WhatsApp AI",
-    "subtitle": "Run your barbershop or beauty salon smoothly with Salon DZ Tech: 100% offline Windows POS software with an intelligent 24/7 WhatsApp booking chatbot, Lounge TV queue display, client mobile portal, and remote phone control. Join the top 1% of elite salons.",
+    "subtitle": "Run your barbershop or beauty salon smoothly with Salon DZ Tech: complete Windows POS software with an intelligent 24/7 WhatsApp booking chatbot, Lounge TV queue display, client mobile portal, and remote phone control. Join the top 1% of elite salons.",
     "tryFree": "Try Free Demo",
     "buyNow": "Join the Top 1%",
     "downloadApp": "Get Access Now",
@@ -132,7 +132,7 @@
     "eyebrow": "Modular Capabilities",
     "title": "Every Tool Your Salon Needs",
     "subtitle": "salondztech replaces paper schedules, manual payroll, and messy notebooks with one fast, beautiful system.",
-    "offlineBadge": "Native Offline",
+    "offlineBadge": "Native Windows",
     "includedBadge": "Included ✓",
     "tabs": {
       "all": "All Tools (14)",
@@ -204,7 +204,7 @@
       {
         "key": "clientPortal",
         "title": "Digital Client App & 3D Loyalty Card",
-        "description": "Custom salon link (yourname.salondz.tech) & iPhone/Android app featuring an interactive 3D loyalty card, 5-step booking, live queue tickets, account requests, and offline mode (VIP)."
+        "description": "Custom salon link (yourname.salondz.tech) & iPhone/Android app featuring an interactive 3D loyalty card, 5-step booking, live queue tickets, account requests, and instant sync (VIP)."
       },
       {
         "key": "smartUpdates",
@@ -223,11 +223,11 @@
         "number": "01",
         "tag": "Step 01 · Install",
         "title": "Install on Your Windows PC",
-        "description": "Download Standard or VIP with a 7-day free trial and install it on your reception computer. Your encrypted local SQLite database runs 100% offline.",
+        "description": "Download Standard or VIP with a 7-day free trial and install it on your reception computer. Your encrypted local SQLite database runs directly on your Windows PC at full speed.",
         "duration": "Under 3 min",
         "highlights": [
           "7-Day Free Trial",
-          "Offline Local Database"
+          "Encrypted Local Database"
         ]
       },
       {
@@ -275,7 +275,7 @@
         "id": "standard",
         "eyebrow": "TIER 01 · ESSENTIAL",
         "name": "Standard",
-        "subtitle": "Everything a modern barbershop or beauty salon needs to run offline POS, bookings, queue, loyalty points, and payroll cleanly.",
+        "subtitle": "Everything a modern barbershop or beauty salon needs to run fast POS, bookings, queue, loyalty points, and payroll cleanly.",
         "cta": "Get Started",
         "pricing": {
           "DZD": {
@@ -295,7 +295,7 @@
               "price": "31,000 DA",
               "period": "one-time",
               "savingsBadge": "Pay once · Own forever",
-              "subline": "Zero renewals · Offline lifetime desktop license"
+              "subline": "Zero renewals · Lifetime desktop license"
             }
           },
           "USD": {
@@ -315,7 +315,7 @@
               "price": "$149",
               "period": "one-time",
               "savingsBadge": "Pay once · Own forever",
-              "subline": "Zero renewals · Offline lifetime desktop license"
+              "subline": "Zero renewals · Lifetime desktop license"
             }
           }
         },
@@ -356,7 +356,7 @@
                 "tooltip": "In-app desktop alerts for upcoming bookings and low product inventory."
               },
               {
-                "label": "Offline-first encrypted SQLite database",
+                "label": "Encrypted local SQLite database",
                 "tooltip": "Runs 100% locally on Windows without internet dependency; online only for activation."
               },
               {
@@ -426,7 +426,7 @@
               },
               {
                 "label": "Digital Client Portal (3D Loyalty Card & Custom Link)",
-                "tooltip": "Custom yourname.salondz.tech link & mobile app with 3D loyalty card, 5-step booking, live queue tickets, and offline viewing."
+                "tooltip": "Custom yourname.salondz.tech link & mobile app with 3D loyalty card, 5-step booking, live queue tickets, and live updates."
               },
               {
                 "label": "Smart chair dispatching & Lounge TV mode",
@@ -585,11 +585,11 @@
               "custom": "Multi-Branch Sync"
             },
             {
-              "feature": "Offline-First Local Database",
+              "feature": "Local Encrypted Database",
               "subtitle": "Zero internet lag during daily cash & salon operations",
               "standard": true,
               "vip": true,
-              "custom": "Offline / Cloud"
+              "custom": "Local / Cloud"
             },
             {
               "feature": "Mobile & Tablet Real-Time Remote Access",
@@ -600,7 +600,7 @@
             },
             {
               "feature": "Digital Client Portal (3D Loyalty Card)",
-              "subtitle": "Custom *.salondz.tech link, 3D loyalty card, 5-step booking, live queue tickets & offline view",
+              "subtitle": "Custom *.salondz.tech link, 3D loyalty card, 5-step booking, live queue tickets & instant access",
               "standard": "Classic points",
               "vip": "Full Portal + 3D",
               "custom": "Custom store app"
@@ -797,7 +797,7 @@
       {
         "category": "plans",
         "q": "What is the exact difference between Standard and VIP?",
-        "a": "Standard (1,500 DA/mo · 10,990 DA/yr · 31,000 DA lifetime) is a lightweight offline desktop app for salons with up to 5 workers, covering POS checkout, appointments, live waiting queue, Lounge TV display, built-in loyalty points, manual inventory, basic payroll, and on-screen stats. VIP (2,000 DA/mo · 13,990 DA/yr) unlocks unlimited workers, real-time mobile & tablet remote access via QR, 24/7 Smart WhatsApp Booking Chatbot, automatic client receipts & weekly return reminders, worker WhatsApp alerts (bookings & salary withdrawals), auto consumables deduction, advanced payroll/withdrawals, and printable PDF P&L financial reports."
+        "a": "Standard (1,500 DA/mo · 10,990 DA/yr · 31,000 DA lifetime) is a lightweight native desktop app for salons with up to 5 workers, covering POS checkout, appointments, live waiting queue, Lounge TV display, built-in loyalty points, manual inventory, basic payroll, and on-screen stats. VIP (2,000 DA/mo · 13,990 DA/yr) unlocks unlimited workers, real-time mobile & tablet remote access via QR, 24/7 Smart WhatsApp Booking Chatbot, automatic client receipts & weekly return reminders, worker WhatsApp alerts (bookings & salary withdrawals), auto consumables deduction, advanced payroll/withdrawals, and printable PDF P&L financial reports."
       },
       {
         "category": "plans",
@@ -811,8 +811,8 @@
       },
       {
         "category": "features",
-        "q": "Does Salon DZ Tech work offline without internet?",
-        "a": "Yes — 100% offline-first! Your POS, appointments, queue, inventory, staff, and local database run directly on your Windows 10/11 PC with zero cloud fees and zero internet lag. Internet is only needed briefly when activating a license code and (in VIP) for automated WhatsApp messages or when you turn on mobile remote access."
+        "q": "Where is my salon data stored and how fast is it?",
+        "a": "Your POS, appointments, queue, inventory, staff, and encrypted SQLite database run directly on your Windows 10/11 PC with zero cloud fees and instant speed, connected smoothly to WhatsApp automation and your mobile apps."
       },
       {
         "category": "features",
@@ -822,7 +822,7 @@
       {
         "category": "features",
         "q": "How do the VIP Digital Client Portal and 3D Loyalty Card work?",
-        "a": "VIP gives your salon a permanent custom HTTPS link (e.g. yourname.salondz.tech) and QR code that clients can install as an app on iPhone or Android styled in your salon colors. Clients view their interactive 3D loyalty card (customizable, e.g. 6 visits + 7th free), request appointments in 5 steps or queue tickets subject to your approval, and still access their card offline when the salon PC is shut down."
+        "a": "VIP gives your salon a permanent custom HTTPS link (e.g. yourname.salondz.tech) and QR code that clients can install as an app on iPhone or Android styled in your salon colors. Clients view their interactive 3D loyalty card (customizable, e.g. 6 visits + 7th free), request appointments in 5 steps or queue tickets subject to your approval, and still access their saved card even when the salon PC is shut down."
       },
       {
         "category": "features",
@@ -867,7 +867,7 @@
       {
         "category": "features",
         "q": "Why is Salon DZ Tech rated Algeria's #1 salon & barbershop management app?",
-        "a": "Salon DZ Tech is built specifically for Algerian barbershops and beauty salons across all 58 wilayas: 100% offline Windows POS speed, BaridiMob and CCP local payment support starting at 1,500 DZD/month, a 7-day free trial, WhatsApp booking automation, Lounge TV queue displays, mobile remote control, and direct Algerian support on WhatsApp (+213 660 99 67 54)."
+        "a": "Salon DZ Tech is built specifically for Algerian barbershops and beauty salons across all 58 wilayas: instant native Windows POS speed, BaridiMob and CCP local payment support starting at 1,500 DZD/month, a 7-day free trial, WhatsApp booking automation, Lounge TV queue displays, mobile remote control, and direct Algerian support on WhatsApp (+213 660 99 67 54)."
       }
     ]
   },
@@ -933,7 +933,7 @@
     "vipCta": "Download Free Trial (7 Days)",
     "downloadLinkVip": "/download/salondztech-vip-setup.exe",
     "standardTitle": "Standard Edition (7-Day Free Trial)",
-    "standardDesc": "Lightweight offline desktop edition for salons (up to 5 workers) — POS, bookings, live queue, Lounge TV display, and loyalty points. Includes a 7-day free trial before activating with a Standard code.",
+    "standardDesc": "Lightweight native desktop edition for salons (up to 5 workers) — POS, bookings, live queue, Lounge TV display, and loyalty points. Includes a 7-day free trial before activating with a Standard code.",
     "standardCta": "Download Standard Trial (7 Days)",
     "downloadLinkStandard": "/download/salondztech-standard-setup.exe",
     "pricingTitle": "Pricing Plans & License Offers",
@@ -954,13 +954,13 @@
     "androidComingSoonNote": "Once released, you will be able to download it directly from the Google Play Store or as a standalone APK file.",
     "salonSectionBadge": "01 · Salon Management Suite",
     "salonSectionTitle": "Salon DZ Tech",
-    "salonSectionSubtitle": "Complete offline-first Windows software for barbershops and beauty salons — choose VIP Pro or Core Standard.",
+    "salonSectionSubtitle": "Complete Windows software for barbershops and beauty salons — choose VIP Pro or Core Standard.",
     "nailsSectionBadge": "02 · Nails & Beauty Wholesale Suite",
     "nailsBadge": "Flagship Press-on Nails & Beauty App",
     "nailsVersionBadge": "v1.0 · 7-Day Free Trial",
     "nailsTitle": "Nails DZ Tech",
     "nailsSubtitle": "Press-on Nails & Wholesale Management",
-    "nailsDesc": "100% offline Windows desktop app with automatic updates and a 7-day free trial: product catalog, capsules & UV Vernis bottle tracking, 58-Wilaya thermal labels, bilateral finance, and mobile remote control.",
+    "nailsDesc": "Complete Windows desktop app with automatic updates and a 7-day free trial: product catalog, capsules & UV Vernis bottle tracking, 58-Wilaya thermal labels, bilateral finance, and mobile remote control.",
     "nailsDirectDownloadCta": "Download Nails DZ Tech (.exe)",
     "nailsCta": "Pricing & Details",
     "nailsGuideCta": "Nails DZ Tech Guide",
@@ -970,7 +970,7 @@
     "cosmeticSectionBadge": "03 · Cosmetics & Fragrance Retail",
     "cosmeticTitle": "Cosmetic DZ Tech",
     "cosmeticBadge": "Soon",
-    "cosmeticDesc": "Dedicated offline desktop system for cosmetics shops and wholesale distributors: fast barcode POS, batch & expiry tracking, brand/shade inventory, and supplier accounting.",
+    "cosmeticDesc": "Dedicated Windows desktop system for cosmetics shops and wholesale distributors: fast barcode POS, batch & expiry tracking, brand/shade inventory, and supplier accounting.",
     "cosmeticNote": "Windows 10 / 11 · Under active development",
     "salonMobSectionBadge": "04 · Mobile Application",
     "salonMobTitle": "Salon DZ Mob",
@@ -985,7 +985,7 @@
       "title": "SHEYMSS Desktop Download",
       "subtitle": "Bespoke desktop software built exclusively for SHEYMSS (completely separated from our main Nails DZ Tech application).",
       "metaWindows": "Windows 10 / 11 (64-bit)",
-      "metaOffline": "100% Local Offline Database",
+      "metaOffline": "100% Local Encrypted Database",
       "cta": "Download SHEYMSS (v2.2.2)",
       "detailsLink": "SHEYMSS Edition Page",
       "versionNote": "Private installer: sheymss-vip-setup.exe · v2.2.2 · Dedicated to SHEYMSS only"
@@ -1035,7 +1035,7 @@
     "chapter12Title": "12. 24/7 WhatsApp AI Chatbot (3 Languages + Darja)",
     "chapter12Desc": "QR pairing with Windows background run, autonomous booking journey, reminders, and anti-spam.",
     "chapter13Title": "13. 3D Customer Portal, Mobile App & 5-Step Booking",
-    "chapter13Desc": "Custom salon link, 3D loyalty card, app install & offline mode, 5-step booking, and account approvals.",
+    "chapter13Desc": "Custom salon link, 3D loyalty card, app install, 5-step booking, and account approvals.",
     "chapter14Title": "14. Remote Control Anywhere from Phone & Tablet (VIP)",
     "chapter14Desc": "Monitor and manage revenue, bookings, staff, and stock via QR, encrypted HTTPS, and password.",
     "chapter15Title": "15. Background Notifications, Auto-Update & Activation",
@@ -1180,7 +1180,7 @@
       "bullets": [
         "Interactive 3D Loyalty Card (e.g. 6 visits + 7th free) customizable straight from Clients",
         "5-step appointment booking, live queue tickets, and owner-approved new client registration",
-        "Offline localStorage mode so clients can view their card even after your salon PC powers off"
+        "Local card caching so clients can view their loyalty card even after your salon PC powers off"
       ]
     },
     "remote": {
@@ -1212,6 +1212,66 @@
       "desc": "Explore Nails DZ Tech: nail product catalog, capsules & UV Vernis tracking, 58-Wilaya shipping labels, and bilateral finance — 7-day free trial and free custom name, logo & color branding upon purchase.",
       "ctaPage": "Explore Nails DZ Tech",
       "ctaGuide": "Nails Guide (PDF)"
+    }
+  },
+  "showcase3d": {
+    "ariaLabel": "Interactive 3D showcase of the Salon DZ Tech ecosystem",
+    "stageNavAria": "Jump between 3D showcase chapters",
+    "dragHint": "Drag to rotate 3D devices",
+    "stageLabels": [
+      "Full Ecosystem",
+      "Management & Owner",
+      "Client App",
+      "Worker App",
+      "Download"
+    ],
+    "section1": {
+      "eyebrow": "Salon DZ Tech · #1 Barber & Salon Management Software",
+      "titlePrefix": "Move to Pro Level with",
+      "titleBrand": "Salon DZ Tech",
+      "tagline": "Grow your salon in one place",
+      "seoSubtitle": "Move to pro level with the #1 barber & salon management software in Algeria — native desktop control, remote owner mobile access, client booking app, and staff mobile app.",
+      "ctaDownload": "Download Your App",
+      "ctaBuy": "Join the Top 1%",
+      "nailsPill": "Nails DZ Tech",
+      "scrollCue": "Scroll to explore each device"
+    },
+    "section2": {
+      "badge": "Desktop + Owner Mobile",
+      "title": "Complete Salon Management",
+      "bullets": [
+        "Income & expense analytics",
+        "Live queue & appointment bookings",
+        "Staff & client management"
+      ],
+      "remoteCallout": "Control from anywhere as the salon owner"
+    },
+    "section3": {
+      "badge": "Client Mobile App",
+      "title": "Create Your Salon's Own App in One Click",
+      "bullets": [
+        "Loyalty card that wins repeat clients",
+        "Instant appointment booking",
+        "Digital live queue ticket booking",
+        "Send messages anytime"
+      ]
+    },
+    "section4": {
+      "badge": "Staff Mobile App",
+      "title": "Dedicated App for Staff in One Click",
+      "bullets": [
+        "Open or close their chair anytime",
+        "Queue advances automatically",
+        "Personal daily stats & earnings",
+        "Receive instant manager notifications"
+      ]
+    },
+    "section5": {
+      "title": "All of This in One Place",
+      "brandLine": "in Salon DZ Tech",
+      "subtitle": "Start your free 7-day trial on your salon PC with instant mobile apps for owners, clients, and barbers.",
+      "ctaDownload": "Download Your App",
+      "ctaBuy": "Order Now"
     }
   }
 }

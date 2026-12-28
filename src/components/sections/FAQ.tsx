@@ -16,8 +16,13 @@ interface FaqItem {
 
 const CATEGORY_KEYS: FaqCategoryKey[] = ["all", "plans", "features", "custom"];
 
-export default function FAQ() {
+export default function FAQ({
+  headingLevel = "h2",
+}: {
+  headingLevel?: "h1" | "h2";
+}) {
   const t = useTranslations("faq");
+  const Heading = headingLevel;
   const [activeCategory, setActiveCategory] = useState<FaqCategoryKey>("all");
   const [openKey, setOpenKey] = useState<string | null>("0");
 
@@ -55,9 +60,9 @@ export default function FAQ() {
               <span className="h-1.5 w-1.5 bg-[#25d366]" />
               <span>{t("eyebrow")}</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-[var(--font-display)] text-black dark:text-white">
+            <Heading className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-[var(--font-display)] text-black dark:text-white">
               {t("title")}
-            </h2>
+            </Heading>
             <p className="text-sm sm:text-lg text-black/60 dark:text-white/60 max-w-xl leading-relaxed">
               {t("subtitle")}
             </p>
